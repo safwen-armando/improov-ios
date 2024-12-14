@@ -1,0 +1,16 @@
+version: '3.7'  # Use a suitable version for your needs
+
+services:
+  android-container:
+    image: budtmo/docker-android:emulator_11.0
+    container_name: android-galaxy-s10
+    ports:
+      - "6080:6080"  # For VNC access to the emulator
+      - "5555:5555"  # For ADB connection to the emulator
+    environment:
+      - EMULATOR_DEVICE=Samsung Galaxy S10
+      - WEB_VNC=true
+      - EMULATOR_ARGS=-no-audio -no-boot-anim
+    devices:
+      - "/dev/kvm:/dev/kvm"
+    restart: unless-stopped  # Optional: Ensures the container restarts if it crashes or the host is rebooted

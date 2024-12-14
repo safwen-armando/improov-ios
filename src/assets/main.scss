@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply text-base-default;
+}
+
+.text-xxs {
+  font-size: 0.7rem;
+  line-height: 0.8rem;
+}
+
+.listable {
+  ul {
+    @apply list-disc ps-4 marker:text-gray-400;
+  }
+  ol {
+    @apply list-decimal ps-4 marker:text-gray-400;
+  }
+}
+
+

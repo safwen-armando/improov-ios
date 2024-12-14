@@ -1,0 +1,157 @@
+<template>
+  <div class="h-screen">
+    <div v-if="activeMeta" class="header text-center py-3 sm:py-10">
+      <Logo size="40" />
+    </div>
+    <div class="px-3 sm:px-10 mb-5">
+      <div v-if="activeMeta" class="profile-header mt-3 sm:mt-0">
+        <ProgressBar :pad="1" max="100" :value="activeMeta.progress" />
+
+        <div class="flex justify mb-6 pt-4 sm:pt-9 items-center gap-3 sm:gap-4">
+          <span @click="backClick" class="cursor-pointer">
+            <FontAwesomeIcon icon="fa-solid fa-chevron-left" class="text-primary-800 sm:size-6" />
+          </span>
+          <div class="sm:text-xl text-black font-bold sm:-mt-2">
+            {{ typeof activeMeta.title === 'function' ? activeMeta.title() : activeMeta.title }}
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="flex flex-col justify-between h-[calc(100vh-250px)] sm:h-[calc(100vh-300px)] text-sm sm:text-base"
+      >
+        <Role v-if="pageIndex === 0" @on:next="onNext" />
+        <Address v-else-if="pageIndex === 5" @on:next="onNext" />
+        <BankSetup v-else-if="pageIndex === 6" @on:next="onNext" />
+        <BankAddress v-else-if="pageIndex === 7" @on:next="onNext" />
+        <ReviewScreen v-else-if="pageIndex === 8" @on:next="onNext" @on:edit="backClick" />
+        <ProfileComplete v-else-if="pageIndex === 9" />
+        <template v-if="profile.role === 'operator'">
+          <Company v-if="pageIndex === 1" @on:next="onNext" />
+          <PersonalInfo v-else-if="pageIndex === 2" @on:next="onNext" />
+          <Experience v-else-if="pageIndex === 3" @on:next="onNext" />
+        </template>
+        <template v-else-if="profile.role === 'contractor'">
+          <Trade v-if="pageIndex === 1" @on:next="onNext" />
+          <EmployeeScreen v-else-if="pageIndex === 2" @on:next="onNext" />
+          <template v-else-if="pageIndex === 3">
+            <PersonalInfo v-if="profile.business?.name === null" @on:next="onNext" />
+            <Company v-else @on:next="onNext" />
+          </template>
+          <template v-else-if="pageIndex === 4">
+            <BusinessType v-if="profile.business?.name" @on:next="onNext" />
+            <Address v-else @on:next="onNext" />
+          </template>
+        </template>
+      </div>
+    </div>
+  </div>
+  <!--   <pre class="w-full overflow-hidden mt-80">{{ profile }}</pre>-->
+</template>
+<script setup lang="ts">
+import Role from '@/views/profiles/Role.vue'
+import { useAuthStore } from '@/stores/auth'
+import ProgressBar from '@/components/ProgressBar.vue'
+import Logo from '@/components/Logo.vue'
+import { computed, inject, ref } from 'vue'
+import Company from '@/views/profiles/Company.vue'
+import PersonalInfo from '@/views/profiles/PersonalInfo.vue'
+import Experience from '@/views/profiles/Experience.vue'
+import BankSetup from '@/views/profiles/BankSetup.vue'
+import ProfileComplete from '@/views/profiles/ProfileComplete.vue'
+import { useRouter } from 'vue-router'
+import Trade from '@/views/profiles/Trade.vue'
+import EmployeeScreen from '@/views/profiles/EmployeeScreen.vue'
+import Address from '@/views/profiles/Address.vue'
+import axios from 'axios'
+import ReviewScreen from '@/views/profiles/ReviewScreen.vue'
+import { onMounted } from 'vue'
+import BusinessType from '../profiles/BusinessType.vue'
+import BankAddress from '@/views/profiles/BankAddress.vue'
+import type { UserResponseInterface } from '@/models/user.ts'
+
+const pageMeta: {
+  index: number
+  role: string | null
+  title: string | (() => string)
+  progress: number
+}[] = [
+  { index: 0, role: null, title: 'Tell us a little bit about yourself', progress: 15 },
+
+  { index: 1, role: 'operator', title: "Let's finish setting up your profile", progress: 30 },
+  { index: 2, role: 'operator', title: 'Just a few more things', progress: 45 },
+  { index: 3, role: 'operator', title: "Let's hear about your experience", progress: 60 },
+  {
+    index: 4,
+    role: 'contractor',
+    title: 'Tell us more about your business',
+    progress: 65,
+  },
+  { index: 5, role: null, title: "Let's Get Local", progress: 75 },
+  { index: 6, role: null, title: "Let's set up your direct deposit", progress: 80 },
+  { index: 7, role: null, title: 'Verify your address for direct deposit', progress: 85 },
+  { index: 8, role: null, title: 'Review your ACH and W9 details before signing', progress: 90 },
+
+  { index: 1, role: 'contractor', title: 'Which area are you specialized in?', progress: 30 },
+  { index: 2, role: 'contractor', title: 'Please select one of the below', progress: 45 },
+  { index: 3, role: 'contractor', title: dynamicMetaTitle, progress: 60 },
+]
+
+const processing = ref<boolean>(false)
+const store = useAuthStore()
+const profile = store.profile as UserResponseInterface
+
+onMounted(() => {
+  if (!profile.user) {
+    router.push({ name: 'register' })
+  }
+})
+
+const router = useRouter()
+const clearError = inject('alert') as () => void
+const pageIndex = ref<number>(0)
+const activeMeta = computed(() =>
+  pageMeta.find((m) => m.index === pageIndex.value && (m.role === null || m.role === profile.role)),
+)
+
+function dynamicMetaTitle(): string {
+  return profile.business?.name === null
+    ? 'Just a few more things'
+    : "Let's finish setting up your profile"
+}
+
+function onNext(): void {
+  clearError()
+  if (processing.value) return
+
+  window.scrollTo(0, 0)
+
+  if (pageIndex.value === 4) {
+    if (profile.business?.name === null) {
+      pageIndex.value += 2
+      return
+    }
+  }
+
+  if (pageIndex.value === 8) {
+    processing.value = true
+    axios
+      .post('auth/register', profile)
+      .then(({ data }) => store.login(data))
+      .catch(() => (processing.value = false))
+    return
+  }
+
+  pageIndex.value += 1
+}
+
+function backClick(): void {
+  window.scrollTo(0, 0)
+  if (pageIndex.value === 0) {
+    router.push({ name: 'register' })
+  } else {
+    pageIndex.value -= 1
+  }
+}
+</script>
+<style scoped></style>

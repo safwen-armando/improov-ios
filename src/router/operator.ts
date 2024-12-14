@@ -1,0 +1,55 @@
+import LayoutWrapper from '@/views/dashboard/operator/LayoutWrapper.vue';
+import Dashboard from '@/views/dashboard/operator/pages/Dashboard.vue';
+import DashboardLayout from '@/views/layouts/DashboardLayout.old.vue';
+import ScopeOfWork from '@/views/dashboard/components/property/scope-of-work/ScopeOfWork.vue';
+import Renovations from '@/views/dashboard/Renovations.vue';
+import InspectionPhase from '@/views/dashboard/operator/pages/inspection/InspectionPhase.vue';
+import InspectionPhaseDays from '@/views/dashboard/operator/pages/inspection/InspectionPhaseDays.vue';
+import InspectionPhaseTasks from '@/views/dashboard/operator/pages/inspection/InspectionPhaseTasks.vue';
+import ScopeOfWorkTrade from '@/views/dashboard/operator/components/scopes-of-work/ScopeOfWorkTrade.vue';
+import ScopeOfWorkDailyTask from '@/views/dashboard/components/property/scope-of-work/ScopeOfWorkDailyTask.vue';
+import ScopeOfWorkImages from '@/views/dashboard/components/property/scope-of-work/ScopeOfWorkImages.vue';
+import Permits from '@/views/dashboard/operator/pages/permits/Permits.vue';
+import PermitStatus from '@/views/dashboard/operator/pages/permits/PermitStatus.vue';
+import Renovation from '@/views/dashboard/Renovation.vue';
+
+export default {
+  path: '/',
+  component: LayoutWrapper,
+  name: 'operator-dashboard',
+  meta: {
+    requiresAuth: true,
+    role: 'operator'
+  },
+  children: [
+    { path: '', name: 'dashboard', component: Dashboard, meta: { layout: DashboardLayout } },
+    { path: 'scope-of-work/:property_id', name: 'scope-of-work', component: ScopeOfWork },
+    { path: 'scope-of-work-trade/:renovation_id/:phase', name: 'sow-trades', component: ScopeOfWorkTrade },
+    {
+      path: 'scope-of-work-daily-tasks/:property_id/:phase/:calendar_title_id',
+      name: 'sow-daily-task',
+      component: ScopeOfWorkDailyTask
+    },
+    { path: 'scope-of-work-images', name: 'sow-day-images', component: ScopeOfWorkImages },
+    {
+      path: 'renovations/:stage_id',
+      name: 'renovations',
+      component: Renovations,
+      meta: { layout: DashboardLayout }
+    },
+    {
+      path: 'inspection',
+      name: 'inspection',
+      component: InspectionPhase
+    },
+    { path: 'inspection-phase/:renovation_id/:phase', name: 'inspection-phase', component: InspectionPhaseDays },
+    {
+      path: 'inspection-tasks/:renovation_id/:phase/:day',
+      name: 'inspection-tasks',
+      component: InspectionPhaseTasks
+    },
+    { path: 'permits', name: 'permits', component: Permits },
+    { path: 'permit-status', name: 'permit-status', component: PermitStatus },
+    { path: 'renovation/:id', name: 'renovation', component: Renovation }
+  ]
+};
