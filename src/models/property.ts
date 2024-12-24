@@ -31,9 +31,10 @@ export interface IOperatorRenovation extends IRenovation {
   purchase_price: number;
 }
 
+export type ContractDates = { start_at: string, end_at: string }
+
 export interface IContractorRenovation extends IRenovation {
-  start_at: string;
-  end_at: string;
+  job_days: Record<string, ContractDates>;
   walk_date: string;
   revenue: ILabor[];
   sows: Record<string, string[]>;

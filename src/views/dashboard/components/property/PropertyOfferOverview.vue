@@ -38,18 +38,7 @@
                 {{ formatDate((renovation as IContractorRenovation).walk_date) }}
               </div>
             </div>
-            <div class="flex justify-between items-center">
-              <div>{{ e('job-start-date') }}</div>
-              <div class="font-semibold">
-                {{ formatDate((renovation as IContractorRenovation).start_at) }}
-              </div>
-            </div>
-            <div class="flex justify-between items-center">
-              <div>{{ e('job-end-date') }}</div>
-              <div class="font-semibold">
-                {{ formatDate((renovation as IContractorRenovation).end_at) }}
-              </div>
-            </div>
+            <DateView :dates="(renovation as IContractorRenovation).job_days" />
           </div>
           <div v-if="showSows" class="border-gray-200 border-2 rounded-md">
             <Expandable class="p-2 md:p-4">
@@ -110,6 +99,7 @@ import SignatureModal from '@/components/signature/SignatureModal.vue';
 import type { TAlert } from '@/models/generic.ts';
 import { e } from '@/models/lang.ts';
 import { useRouter } from 'vue-router';
+import DateView from "@/views/dashboard/components/property/components/DateView.vue";
 
 const emit = defineEmits<{
   (e: 'on:decline'): void;
@@ -122,7 +112,7 @@ const props = defineProps<{
 }>();
 
 const router = useRouter();
-const { isOperator } = useAuthStore();
+const { isOperator, roleName } = useAuthStore();
 const showSows = ref<boolean>(false);
 const signature = ref() as Ref<{ openModal: () => void }>;
 const showDeclineModal = ref<boolean>(false);
