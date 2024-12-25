@@ -127,7 +127,6 @@ import axios from "axios";
 import SignatureModal from "@/components/signature/SignatureModal.vue";
 import type { TAlert } from "@/models/generic.ts";
 import { e } from "@/models/lang.ts";
-import { useRouter } from "vue-router";
 import DateView from "@/views/dashboard/components/property/components/DateView.vue";
 
 const emit = defineEmits<{
@@ -140,7 +139,6 @@ const props = defineProps<{
   noGutters?: boolean;
 }>();
 
-const router = useRouter();
 const { isOperator } = useAuthStore();
 const showSows = ref<boolean>(false);
 const signature = ref() as Ref<{ openModal: () => void }>;
@@ -148,6 +146,7 @@ const showDeclineModal = ref<boolean>(false);
 const contractPath = ref<string | null>(null);
 const isBusy = ref<boolean>(false);
 const alert = inject("alert") as TAlert;
+const refreshPage = inject("refresh") as () => void;
 const isOfferView = props.renovation.address_raw === null;
 
 const price = isOperator
@@ -186,10 +185,7 @@ async function sign(data: { initial: string; signature: string }) {
 
   contractPath.value = null;
   alert(e("renovation-offer-signed-confirm-msg"), "success");
-  await router.push({
-    name: "task",
-    params: { renovation_id: props.renovation.renovation_id },
-  });
+  refreshPage();
 }
 
 function getRevenueSum(renovation: IContractorRenovation): number {

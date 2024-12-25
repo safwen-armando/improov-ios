@@ -42,7 +42,7 @@
     "i18next": "^24.1.0",
     "pinia": "^2.3.0",
     "signature_pad": "^5.0.4",
-    "tui-image-editor": "^3.7.2",
+    "tui-image-editor": "^3.15.3",
     "uniqid": "^5.4.0",
     "vue": "^3.5.13",
     "vue-router": "^4.5.0",

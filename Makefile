@@ -5,7 +5,7 @@ MAKEFLAGS += --no-print-directory
 
 #https://github.com/vuejs/language-tools/issues/5018
 dev:
-	ncu --upgrade && \
+	#ncu --upgrade && \
 	npm i && \
 	npm run dev
 
