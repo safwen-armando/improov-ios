@@ -3,6 +3,7 @@ export
 
 MAKEFLAGS += --no-print-directory
 
+#https://github.com/vuejs/language-tools/issues/5018
 dev:
 	ncu --upgrade && \
 	npm i && \
