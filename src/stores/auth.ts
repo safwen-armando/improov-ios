@@ -1,54 +1,54 @@
-import { defineStore } from 'pinia'
+import { defineStore } from 'pinia';
 import {
   type BankInterface,
   type BusinessInterface,
   type ExperienceInterface,
   type UserInterface,
-  type UserResponseInterface,
-} from '@/models/user'
-import { computed, ref } from 'vue'
-import type { IAddress } from '@/models/address'
-import type { TradeInterface } from '@/models/trade'
+  type UserResponseInterface
+} from '@/models/user';
+import { computed, ref } from 'vue';
+import type { IAddress } from '@/models/address';
+import type { TradeInterface } from '@/models/trade';
 
 interface Token {
-  type: string
-  token: string
+  type: string;
+  token: string;
 }
 
 export interface IAuthStore {
-  profile: UserResponseInterface | null
-  user: UserInterface | undefined
-  isAuthenticated: boolean
-  roleName: string | undefined | null
-  setUser: (response: UserResponseInterface) => UserResponseInterface
-  login: (token: Token) => void
-  logout: () => void
-  isOperator: boolean
-  requiresLicense: boolean
-  isContractor: boolean
+  profile: UserResponseInterface | null;
+  user: UserInterface | undefined;
+  isAuthenticated: boolean;
+  roleName: string | undefined | null;
+  setUser: (response: UserResponseInterface) => UserResponseInterface;
+  login: (token: Token) => void;
+  logout: () => void;
+  isOperator: boolean;
+  requiresLicense: boolean;
+  isContractor: boolean;
 }
 
 export const useAuthStore = defineStore('auth', () => {
   // @ts-ignore
-  const profile = ref<UserResponseInterface>({})
-  const user = computed<UserInterface | undefined>(() => profile.value?.user)
+  const profile = ref<UserResponseInterface>({});
+  const user = computed<UserInterface | undefined>(() => profile.value?.user);
   const isAuthenticated = computed<boolean>(() => {
-    return user.value !== undefined && user.value.id !== undefined
-  })
-  const roleName = computed<string | undefined | null>(() => profile.value?.role)
-  const isOperator = ref<boolean>(false)
-  const isContractor = ref<boolean>(false)
-  const requiresLicense = ref<boolean>(false)
+    return user.value !== undefined && user.value.id !== undefined;
+  });
+  const roleName = computed<string | undefined | null>(() => profile.value?.role);
+  const isOperator = ref<boolean>(false);
+  const isContractor = ref<boolean>(false);
+  const requiresLicense = ref<boolean>(false);
 
   function login(token: Token): void {
     //@todo: fix port cookie issue.
-    localStorage.setItem('auth-token', `${token.type} ${token.token}`)
-    document.location.href = '/'
+    localStorage.setItem('auth-token', `${token.type} ${token.token}`);
+    document.location.href = '/';
   }
 
   function logout(): void {
-    localStorage.removeItem('auth-token')
-    document.location.href = '/getting-started'
+    localStorage.removeItem('auth-token');
+    document.location.href = '/getting-started';
   }
 
   return {
@@ -60,42 +60,42 @@ export const useAuthStore = defineStore('auth', () => {
     requiresLicense,
     roleName,
     setUser: (user: UserInterface) => {
-      profile.value.user = user
+      profile.value.user = user;
     },
     setRole: (role: string) => {
-      profile.value.role = role
+      profile.value.role = role;
     },
     setTrade: (trade: TradeInterface) => {
-      profile.value.trade = trade
+      profile.value.trade = trade;
     },
     setBusiness: (business: BusinessInterface) => {
-      profile.value.business = business
+      profile.value.business = business;
     },
     setExperience: (experience: ExperienceInterface) => {
-      profile.value.experience = experience
+      profile.value.experience = experience;
     },
     setBanks: (banks: BankInterface[]) => {
-      profile.value.banks = banks
+      profile.value.banks = banks;
     },
     setHomeAddress: (homeAddress: IAddress) => {
-      profile.value.home_address = homeAddress
+      profile.value.home_address = homeAddress;
     },
     setBankAddress: (bankAddress: IAddress) => {
-      profile.value.bank_address = bankAddress
+      profile.value.bank_address = bankAddress;
     },
     setSignature: (signature: string, contractPaths: string[]) => {
-      profile.value.signature = signature
-      profile.value.contract_paths = contractPaths
+      profile.value.signature = signature;
+      profile.value.contract_paths = contractPaths;
     },
     login,
     setProfile: (response: UserResponseInterface): UserResponseInterface => {
-      profile.value = response
-      isOperator.value = response.role === 'operator'
-      isContractor.value = response.role === 'contractor'
-      requiresLicense.value = response.trade!.requires_license
+      profile.value = response;
+      isOperator.value = response.role === 'operator';
+      isContractor.value = response.role === 'contractor';
+      requiresLicense.value = response.trade?.requires_license;
 
-      return response
+      return response;
     },
-    logout,
-  }
-})
+    logout
+  };
+});

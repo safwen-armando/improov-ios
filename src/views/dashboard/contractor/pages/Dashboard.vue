@@ -1,9 +1,7 @@
 <template>
   <div class="p-2">
-    <h1
-      class="block text-3xl font-bold text-gray-800 sm:text-4xl md:text-5xl mt-4 mb-2"
-    >
-      {{ e("hi-name", { name: user!.first_name }) }}
+    <h1 class="block text-3xl font-bold text-gray-800 sm:text-4xl md:text-5xl mt-4 mb-2">
+      {{ e('hi-name', { name: user!.first_name }) }}
     </h1>
 
     <Permit
@@ -15,30 +13,20 @@
       @on:permit-uploaded="getOutstandingPermit"
     />
     <div v-else-if="renovationOffer" class="px-2 pb-10">
-      <PropertyOfferOverview
-        :renovation="renovationOffer"
-        @on:decline="declineOffer"
-      />
+      <PropertyOfferOverview :renovation="renovationOffer" @on:decline="declineOffer" />
     </div>
-    <div
-      v-else-if="activeRenovations === null || activeRenovations.length === 0"
-      class="mt-10"
-    >
+    <div v-else-if="activeRenovations === null || activeRenovations.length === 0" class="mt-10">
       <div class="font-semibold mb-3 sm:text-base">
-        {{ e("property-offer", { count: 0 }) }}
+        {{ e('property-offer', { count: 0 }) }}
       </div>
-      <div
-        class="p-7 sm:p-10 bg-white/50 text-center rounded-lg border-dashed border-2 border-gray-300"
-      >
+      <div class="p-7 sm:p-10 bg-white/50 text-center rounded-lg border-dashed border-2 border-gray-300">
         <Logo class="grayscale sm:text-4xl" img-class="sm:w-14 sm:h-16" />
       </div>
     </div>
 
     <div class="mt-10">
       <div
-        v-for="(
-          { id, address, image, calendar_titles }, i
-        ) in activeRenovations"
+        v-for="({ id, address, image, calendar_titles }, i) in activeRenovations"
         :key="i"
         class="flex rounded-xl items-center gap-x-3 bg-primary-800 mb-3 p-2"
       >
@@ -52,9 +40,7 @@
               {{ address.locality }}, {{ address.state!.abbreviation }}
               {{ address.zip }}
             </p>
-            <div
-              class="flex max-sm:flex-col gap-1 mt-1 text-gray-100 gap-x-3 mb-1"
-            >
+            <div class="flex max-sm:flex-col gap-1 mt-1 text-gray-100 gap-x-3 mb-1">
               <RouterLink
                 v-for="calendarTile in calendar_titles"
                 :key="calendarTile.id"
@@ -62,8 +48,8 @@
                   name: 'task',
                   params: {
                     renovation_id: id,
-                    calendar_title_id: calendarTile.id,
-                  },
+                    calendar_title_id: calendarTile.id
+                  }
                 }"
                 class="bg-primary-300 rounded-full px-3 py-1.5 w-full shadow-lg text-center"
               >
@@ -79,18 +65,18 @@
   </div>
 </template>
 <script setup lang="ts">
-import Logo from "@/components/Logo.vue";
-import axios from "axios";
-import { inject, onUnmounted, ref } from "vue";
-import Permit from "@/views/dashboard/contractor/pages/permit/Permit.vue";
-import type { IContractorRenovation, Image } from "@/models/property";
-import { useAuthStore } from "@/stores/auth";
-import PropertyOfferOverview from "@/views/dashboard/components/property/PropertyOfferOverview.vue";
-import { e } from "@/models/lang.ts";
-import type { IDashboardManager } from "@/models/generic.ts";
-import type { IAddress } from "@/models/address.ts";
-import { Throttle } from "@/helpers/throttle.ts";
-import type { CalendarTitle } from "@/models/calendar.ts";
+import Logo from '@/components/Logo.vue';
+import axios from 'axios';
+import { inject, onUnmounted, ref } from 'vue';
+import Permit from '@/views/dashboard/contractor/pages/permit/Permit.vue';
+import type { IContractorRenovation, Image } from '@/models/property';
+import { useAuthStore } from '@/stores/auth';
+import PropertyOfferOverview from '@/views/dashboard/components/property/PropertyOfferOverview.vue';
+import { e } from '@/models/lang.ts';
+import type { IDashboardManager } from '@/models/generic.ts';
+import type { IAddress } from '@/models/address.ts';
+import { Throttle } from '@/helpers/throttle.ts';
+import type { CalendarTitle } from '@/models/calendar.ts';
 
 type ActiveRenovationData = {
   id: number;
@@ -107,7 +93,7 @@ type OutstandingPermits = {
 };
 
 const { requiresLicense, user } = useAuthStore();
-const manager = inject("dashboard-manager") as IDashboardManager;
+const manager = inject('dashboard-manager') as IDashboardManager;
 const renovationOffer = ref<IContractorRenovation | null>(null);
 const activeRenovations = ref<ActiveRenovationData[] | null>(null);
 const outstandingPermits = ref<OutstandingPermits | null>(null);
@@ -129,13 +115,10 @@ function getActiveRenovations() {
    * Removes specific navigation items from the UI.
    * This is typically done when no active renovations are available.
    */
-  const removeNav = () =>
-    manager.addHidden(["renovations", "calendar", "invoices"]);
+  const removeNav = () => manager.addHidden(['renovations', 'calendar', 'invoices']);
 
-  // Send a GET request to fetch active renovations, disabling cache for a fresh response.
   axios
-    // @ts-ignore Object literal may only specify known properties, and 'cache' does not exist
-    .get("renovations/active", { cache: false })
+    .get('renovations/active', { cache: false })
     .then(({ data }) => {
       // Update the reactive `activeRenovations` state with the fetched data.
       activeRenovations.value = data;
@@ -152,9 +135,7 @@ function getActiveRenovations() {
 }
 
 async function declineOffer(): Promise<void> {
-  await axios.post(
-    `/renovations/${renovationOffer.value?.renovation_id}/decline-offer`,
-  );
+  await axios.post(`/renovations/${renovationOffer.value?.renovation_id}/decline-offer`);
   renovationOffer.value = null;
   getOutstandingPermit();
 }
@@ -166,7 +147,7 @@ function getOutstandingPermit(): void {
 
   axios
     // @ts-ignore
-    .get("/renovations/get-outstanding-permits", { cache: false })
+    .get('/renovations/get-outstanding-permits', { cache: false })
     .then(({ data }) => {
       outstandingPermits.value = Object.keys(data).length > 0 ? data : null;
     });
@@ -178,7 +159,7 @@ function getPropertyOffers() {
   }
 
   // @ts-ignore
-  axios.get("/renovations/offer", { cache: false }).then(({ data }) => {
+  axios.get('/renovations/offer', { cache: false }).then(({ data }) => {
     if (!data) {
       renovationOffer.value = null;
       return;
