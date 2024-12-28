@@ -26,11 +26,11 @@
 
     <div class="mt-10">
       <div
-        v-for="({ id, address, image, calendar_titles }, i) in activeRenovations"
+        v-for="({ renovation_id, address, thumbnail, calendar_titles }, i) in activeRenovations"
         :key="i"
         class="flex rounded-xl items-center gap-x-3 bg-primary-800 mb-3 p-2"
       >
-        <img class="rounded-full size-14" :src="image.path" alt="Avatar" />
+        <img class="rounded-full size-14" :src="thumbnail.path" alt="Avatar" />
         <div class="flex items-center gap-x-4 flex-1">
           <div class="grow">
             <h3 class="font-semibold text-gray-100">
@@ -47,7 +47,7 @@
                 :to="{
                   name: 'task',
                   params: {
-                    renovation_id: id,
+                    renovation_id,
                     calendar_title_id: calendarTile.id
                   }
                 }"
@@ -79,10 +79,10 @@ import { Throttle } from '@/helpers/throttle.ts';
 import type { CalendarTitle } from '@/models/calendar.ts';
 
 type ActiveRenovationData = {
-  id: number;
+  renovation_id: number;
   property_id: number;
   address: Partial<IAddress>;
-  image: Image;
+  thumbnail: Image;
   calendar_titles: CalendarTitle[];
 };
 
@@ -118,6 +118,7 @@ function getActiveRenovations() {
   const removeNav = () => manager.addHidden(['renovations', 'calendar', 'invoices']);
 
   axios
+    // @ts-ignore
     .get('renovations/active', { cache: false })
     .then(({ data }) => {
       // Update the reactive `activeRenovations` state with the fetched data.
@@ -134,8 +135,8 @@ function getActiveRenovations() {
     .catch(removeNav); // Handle errors by removing the navigation items.
 }
 
-async function declineOffer(): Promise<void> {
-  await axios.post(`/renovations/${renovationOffer.value?.renovation_id}/decline-offer`);
+async function declineOffer(renovationId: number): Promise<void> {
+  await axios.post(`/renovations/${renovationId}/decline-offer`);
   renovationOffer.value = null;
   getOutstandingPermit();
 }

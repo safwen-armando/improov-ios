@@ -1,7 +1,7 @@
 <template>
   <div>
     <div v-if="isOfferView" class="mb-2 text-sm">
-      {{ e("new-property-offer") }}
+      {{ e('new-property-offer') }}
     </div>
     <PropertyContainer
       :class="noGutters ? '' : 'px-3'"
@@ -18,40 +18,30 @@
       <div class="text-gray-500 space-y-2 my-3">
         <template v-if="isOperator">
           <div class="text-xl text-black font-medium">
-            {{ e("about-this-investment") }}
+            {{ e('about-this-investment') }}
           </div>
           <div class="flex justify-between items-center">
-            <div>{{ e("arv") }}</div>
+            <div>{{ e('arv') }}</div>
             <div class="font-semibold">
-              {{
-                moneyFormat(
-                  (renovation as IOperatorRenovation).after_repair_value,
-                )
-              }}
+              {{ moneyFormat((renovation as IOperatorRenovation).after_repair_value) }}
             </div>
           </div>
           <div class="flex justify-between items-center">
-            <div>{{ e("est-repairs") }}</div>
+            <div>{{ e('est-repairs') }}</div>
             <div class="font-semibold">
-              {{
-                moneyFormat(
-                  (renovation as IOperatorRenovation).repair_costs_estimated,
-                )
-              }}
+              {{ moneyFormat((renovation as IOperatorRenovation).repair_costs_estimated) }}
             </div>
           </div>
         </template>
         <template v-else>
           <div class="text-lg text-black font-medium">
-            {{ e("important-dates") }}
+            {{ e('important-dates') }}
           </div>
           <div class="text-gray-500 space-y-2 my-3 text-sm">
             <div class="flex justify-between items-center !hidden">
-              <div>{{ e("walkthrough-date") }}</div>
+              <div>{{ e('walkthrough-date') }}</div>
               <div class="font-semibold">
-                {{
-                  formatDate((renovation as IContractorRenovation).walk_date)
-                }}
+                {{ formatDate((renovation as IContractorRenovation).walk_date) }}
               </div>
             </div>
             <DateView :dates="(renovation as IContractorRenovation).job_days" />
@@ -60,14 +50,12 @@
             <Expandable class="p-2 md:p-4">
               <div class="flex justify-between items-center">
                 <div class="text-black font-bold md:text-lg sm:text-sm">
-                  {{ e("scope-of-work") }}
+                  {{ e('scope-of-work') }}
                 </div>
               </div>
               <div class="scrollbar-thin overflow-y-auto">
                 <div
-                  v-for="(tasks, space, i) in (
-                    renovation as IContractorRenovation
-                  ).sows"
+                  v-for="(tasks, space, i) in (renovation as IContractorRenovation).sows"
                   :key="i"
                   class="py-2.5 last:border-b-0 border-b"
                 >
@@ -92,12 +80,7 @@
         @on:cancel="contractPath = null"
         @on:confirm="() => signature.openModal()"
       />
-      <SignatureModal
-        ref="signature"
-        type="signature"
-        title="Signature Modal"
-        @on:confirm="sign"
-      />
+      <SignatureModal ref="signature" type="signature" title="Signature Modal" @on:confirm="sign" />
     </template>
 
     <ConfirmationModal
@@ -110,28 +93,24 @@
   </div>
 </template>
 <script setup lang="ts">
-import { inject, type Ref, ref } from "vue";
-import { moneyFormat } from "@/helpers/money";
-import PropertyContainer from "@/views/dashboard/components/property/PropertyContainer.vue";
-import ConfirmationModal from "@/components/ConfirmationModal.vue";
-import type {
-  IContractorRenovation,
-  IOperatorRenovation,
-  IRenovation,
-} from "@/models/property";
-import { useAuthStore } from "@/stores/auth";
-import { formatDate } from "@/helpers/dateFormat";
-import Expandable from "@/components/Expandable.vue";
-import PdfViewer from "@/components/PdfViewer.vue";
-import axios from "axios";
-import SignatureModal from "@/components/signature/SignatureModal.vue";
-import type { TAlert } from "@/models/generic.ts";
-import { e } from "@/models/lang.ts";
-import DateView from "@/views/dashboard/components/property/components/DateView.vue";
+import { inject, type Ref, ref } from 'vue';
+import { moneyFormat } from '@/helpers/money';
+import PropertyContainer from '@/views/dashboard/components/property/PropertyContainer.vue';
+import ConfirmationModal from '@/components/ConfirmationModal.vue';
+import type { IContractorRenovation, IOperatorRenovation, IRenovation } from '@/models/property';
+import { useAuthStore } from '@/stores/auth';
+import { formatDate } from '@/helpers/dateFormat';
+import Expandable from '@/components/Expandable.vue';
+import PdfViewer from '@/components/PdfViewer.vue';
+import axios from 'axios';
+import SignatureModal from '@/components/signature/SignatureModal.vue';
+import type { TAlert } from '@/models/generic.ts';
+import { e } from '@/models/lang.ts';
+import DateView from '@/views/dashboard/components/property/components/DateView.vue';
 
 const emit = defineEmits<{
-  (e: "on:decline"): void;
-  (e: "on:accept"): void;
+  (e: 'on:decline', renovationId: number): void;
+  (e: 'on:accept', renovationId: number): void;
 }>();
 
 const props = defineProps<{
@@ -145,17 +124,15 @@ const signature = ref() as Ref<{ openModal: () => void }>;
 const showDeclineModal = ref<boolean>(false);
 const contractPath = ref<string | null>(null);
 const isBusy = ref<boolean>(false);
-const alert = inject("alert") as TAlert;
-const refreshPage = inject("refresh") as () => void;
-const isOfferView = props.renovation.address_raw === null;
+const alert = inject('alert') as TAlert;
+const refreshPage = inject('refresh') as () => void;
+const isOfferView = props.renovation.address_raw === undefined;
 
-const price = isOperator
-  ? null
-  : getRevenueSum(props.renovation as IContractorRenovation);
+const price = isOperator ? null : getRevenueSum(props.renovation as IContractorRenovation);
 
 function acceptOffer(): void {
   if (isOperator) {
-    emit("on:accept");
+    emit('on:accept', props.renovation.renovation_id);
     return;
   }
 
@@ -167,9 +144,7 @@ function acceptOffer(): void {
 
   isBusy.value = true;
   axios
-    .get(
-      `/renovations/${props.renovation.renovation_id}/renovation-offer-contract`,
-    )
+    .get(`/renovations/${props.renovation.renovation_id}/renovation-offer-contract`)
     .then(({ data }) => {
       contractPath.value = data;
     })
@@ -180,11 +155,11 @@ async function sign(data: { initial: string; signature: string }) {
   await axios.post(`renovations/${props.renovation.renovation_id}/contracts`, {
     signature: data.signature,
     initial: data.initial,
-    contract_path: contractPath.value,
+    contract_path: contractPath.value
   });
 
   contractPath.value = null;
-  alert(e("renovation-offer-signed-confirm-msg"), "success");
+  alert(e('renovation-offer-signed-confirm-msg'), 'success');
   refreshPage();
 }
 
@@ -197,6 +172,6 @@ function getRevenueSum(renovation: IContractorRenovation): number {
 
 function emitAction() {
   showDeclineModal.value = false;
-  emit("on:decline");
+  emit('on:decline', props.renovation.renovation_id);
 }
 </script>

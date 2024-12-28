@@ -13,7 +13,7 @@
       @on:permit-uploaded="getOutstandingPermit"
     />
     <div v-else-if="renovationOffer" class="px-2 pb-10">
-      <PropertyOfferOverview :renovation="renovationOffer" @on:decline="declineOffer" />
+      <PropertyOfferOverview :renovation="renovationOffer" @on:decline="declineOffer" @on:accept="acceptOffer" />
     </div>
     <div v-else-if="activeRenovations === null || activeRenovations.length === 0" class="mt-10">
       <div class="font-semibold mb-3 sm:text-base">
@@ -26,11 +26,11 @@
 
     <div class="mt-10">
       <div
-        v-for="({ id, address, image, calendar_titles }, i) in activeRenovations"
+        v-for="({ renovation_id, address, thumbnail }, i) in activeRenovations"
         :key="i"
         class="flex rounded-xl items-center gap-x-3 bg-primary-800 mb-3 p-2"
       >
-        <img class="rounded-full size-14" :src="image.path" alt="Avatar" />
+        <img class="rounded-full size-14" :src="thumbnail.path" alt="Avatar" />
         <div class="flex items-center gap-x-4 flex-1">
           <div class="grow">
             <h3 class="font-semibold text-gray-100">
@@ -42,21 +42,11 @@
             </p>
             <div class="flex max-sm:flex-col gap-1 mt-1 text-gray-100 gap-x-3 mb-1">
               <RouterLink
-                v-for="calendarTile in calendar_titles"
-                :key="calendarTile.id"
-                :to="{
-                  name: 'task',
-                  params: {
-                    renovation_id: id,
-                    calendar_title_id: calendarTile.id
-                  }
-                }"
+                :to="{ name: 'renovation', params: { id: renovation_id } }"
                 class="bg-primary-300 rounded-full px-3 py-1.5 w-full shadow-lg text-center"
               >
-                {{ calendarTile.name }}
+                View
               </RouterLink>
-
-              <!--              <button class="bg-black rounded-full px-3 py-1.5 w-full shadow-lg">{{ e('open-map') }}</button>-->
             </div>
           </div>
         </div>
@@ -76,14 +66,12 @@ import { e } from '@/models/lang.ts';
 import type { IDashboardManager } from '@/models/generic.ts';
 import type { IAddress } from '@/models/address.ts';
 import { Throttle } from '@/helpers/throttle.ts';
-import type { CalendarTitle } from '@/models/calendar.ts';
 
 type ActiveRenovationData = {
-  id: number;
+  renovation_id: number;
   property_id: number;
   address: Partial<IAddress>;
-  image: Image;
-  calendar_titles: CalendarTitle[];
+  thumbnail: Image;
 };
 
 type OutstandingPermits = {
@@ -98,11 +86,18 @@ const renovationOffer = ref<IContractorRenovation | null>(null);
 const activeRenovations = ref<ActiveRenovationData[] | null>(null);
 const outstandingPermits = ref<OutstandingPermits | null>(null);
 const offerFetchInterval = Throttle.atInterval(getPropertyOffers, 60 * 1000); // try to fetch offer every 1 mins.
+const refreshPage = inject('refresh') as () => void;
 
 getActiveRenovations();
 getOutstandingPermit();
 
 onUnmounted(offerFetchInterval.stop.bind(offerFetchInterval));
+
+async function acceptOffer(renovationId: number) {
+  await axios.post(`/renovations/${renovationId}/accept-offer`);
+  renovationOffer.value = null;
+  refreshPage();
+}
 
 /**
  * Fetches active renovations for the user and updates the view accordingly.
@@ -118,6 +113,7 @@ function getActiveRenovations() {
   const removeNav = () => manager.addHidden(['renovations', 'calendar', 'invoices']);
 
   axios
+    // @ts-ignore
     .get('renovations/active', { cache: false })
     .then(({ data }) => {
       // Update the reactive `activeRenovations` state with the fetched data.
@@ -134,8 +130,8 @@ function getActiveRenovations() {
     .catch(removeNav); // Handle errors by removing the navigation items.
 }
 
-async function declineOffer(): Promise<void> {
-  await axios.post(`/renovations/${renovationOffer.value?.renovation_id}/decline-offer`);
+async function declineOffer(renovationId: number): Promise<void> {
+  await axios.post(`/renovations/${renovationId}/decline-offer`);
   renovationOffer.value = null;
   getOutstandingPermit();
 }
@@ -168,7 +164,8 @@ function getPropertyOffers() {
     offerFetchInterval.stop();
     renovationOffer.value = data;
     // Prepare contract.
-    axios.get(`/renovations/${data.renovation_id}/renovation-offer-contract`);
+    // Operator has no contracts.
+    // axios.get(`/renovations/${data.renovation_id}/renovation-offer-contract`);
   });
 }
 </script>

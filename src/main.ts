@@ -13,6 +13,13 @@ import type { IMetableRoute } from '@/models/route';
 import routeGuard from '@/middlewares/route';
 import { setupCache } from 'axios-cache-interceptor';
 import { defineCustomElements } from '@ionic/pwa-elements/loader';
+import type { UserResponseInterface } from '@/models/user.ts';
+
+declare global {
+  interface Window {
+    $baseURL: string;
+  }
+}
 
 // @ts-ignore
 library.add(...icons);
@@ -40,7 +47,6 @@ app.component('FontAwesomeIcon', FontAwesomeIcon);
 router.beforeEach(routeGuard);
 
 function setBaseURL(baseURL: string): void {
-  app.config.globalProperties.$baseURL = baseURL;
   axios.defaults.baseURL = baseURL;
 }
 
@@ -55,12 +61,12 @@ function lazyRoutes(profile: Partial<{ role: string }>): void {
 const nonAuthRoutes = ['getting-started', 'login', 'register', 'forgot-password'];
 
 defineCustomElements(window);
-setBaseURL(baseURL);
+setBaseURL((window.$baseURL = baseURL));
 
 //
 axios
   .get('user')
-  .then(({ data }: { data: Partial<{ role: string }> }) => {
+  .then(({ data }: { data: UserResponseInterface }) => {
     useAuthStore().setProfile(data); // store logged-in user in store
     lazyRoutes(data); // load role specific routes for logged-in user.
     setBaseURL(`${baseURL}/${data.role}`); // Prefix role to all request.

@@ -92,7 +92,7 @@ export const useAuthStore = defineStore('auth', () => {
       profile.value = response;
       isOperator.value = response.role === 'operator';
       isContractor.value = response.role === 'contractor';
-      requiresLicense.value = response.trade?.requires_license;
+      requiresLicense.value = response.trade?.requires_license === true;
 
       return response;
     },
