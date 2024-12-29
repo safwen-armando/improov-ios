@@ -50,7 +50,7 @@ function setBaseURL(baseURL: string): void {
   axios.defaults.baseURL = baseURL;
 }
 
-function lazyRoutes(profile: Partial<{ role: string }>): void {
+function lazyRoutes(profile: UserResponseInterface): void {
   routes.forEach((route) => {
     if (route?.meta?.role === profile.role) {
       router.addRoute(route);
