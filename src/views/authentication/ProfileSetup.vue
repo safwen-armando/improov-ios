@@ -126,6 +126,11 @@ function onNext(): void {
 
   window.scrollTo(0, 0)
 
+  if (pageIndex.value === 3 && profile.role === 'operator') {
+    pageIndex.value += 2;
+    return;
+  }
+
   if (pageIndex.value === 4) {
     if (profile.business?.name === null) {
       pageIndex.value += 2
