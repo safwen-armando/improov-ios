@@ -151,11 +151,13 @@ function onNext(): void {
 }
 
 function backClick(): void {
-  window.scrollTo(0, 0)
+  window.scrollTo(0, 0);
   if (pageIndex.value === 0) {
-    router.push({ name: 'register' })
+    router.push({ name: 'register' });
+  } else if (pageIndex.value === 5 && profile.role === 'operator') {
+    pageIndex.value -= 2;
   } else {
-    pageIndex.value -= 1
+    pageIndex.value -= 1;
   }
 }
 </script>
