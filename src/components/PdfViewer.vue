@@ -6,6 +6,7 @@ import type { PDFSrc } from '@tato30/vue-pdf/src/components/types.ts';
 import { serviceUrl } from '@/helpers/uri.ts';
 import { e } from '@/models/lang.ts';
 import Button from '@/components/Form/Button.vue';
+import Loading from '@/components/Loading.vue';
 
 const emit = defineEmits<{
   (e: 'on:confirm'): void;
@@ -63,10 +64,7 @@ function confirm() {
       <div class="h-screen mx-auto overflow-auto relative">
         <VuePDF v-if="!loading" :pdf="pdf" :page="page" fit-parent />
         <div v-else class="absolute inset-0 flex items-center justify-center">
-          <div class="text-center">
-            <FontAwesomeIcon icon="fa-solid fa-spinner" class="animate-spin size-7" />
-            <p>Loading preview...</p>
-          </div>
+          <Loading />
         </div>
       </div>
       <div class="absolute text-base w-full left-0 right-0 bottom-0 flex items-center justify-between">
