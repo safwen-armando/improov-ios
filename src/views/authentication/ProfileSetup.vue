@@ -85,12 +85,13 @@ const pageMeta: {
     index: 4,
     role: 'contractor',
     title: 'Tell us more about your business',
-    progress: 65,
+    progress: 65
   },
   { index: 5, role: null, title: "Let's Get Local", progress: 75 },
   { index: 6, role: null, title: "Let's set up your direct deposit", progress: 80 },
   { index: 7, role: null, title: 'Verify your address for direct deposit', progress: 85 },
   { index: 8, role: null, title: 'Review your ACH and W9 details before signing', progress: 90 },
+  { index: 8, role: 'operator', title: 'Please review the platform agreement.', progress: 90 },
 
   { index: 1, role: 'contractor', title: 'Which area are you specialized in?', progress: 30 },
   { index: 2, role: 'contractor', title: 'Please select one of the below', progress: 45 },
