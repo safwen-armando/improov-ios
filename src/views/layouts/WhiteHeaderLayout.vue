@@ -1,5 +1,6 @@
 <template>
-  <div class="flex flex-col h-screen justify-between">
+  <!-- Native layout -->
+  <div v-if="isNativeView()" class="flex flex-col h-screen justify-between">
     <div class="mb-auto text-sm sm:text-base">
       <div class="header bg-white text-center py-3 sm:py-10">
         <Logo :size="30" />
@@ -7,8 +8,25 @@
       </div>
       <slot />
     </div>
+    <DeviceToggle />
+  </div>
+
+  <!-- web layout -->
+  <div v-else class="flex flex-col">
+    <div class="header bg-white py-2 px-4 sm:px-8 text-left border-b">
+      <router-link to="/">
+        <Logo :size="20" />
+      </router-link>
+    </div>
+    <slot />
+    <DeviceToggle />
   </div>
 </template>
+
 <script setup lang="ts">
 import Logo from '@/components/Logo.vue';
+import DeviceToggle from '@/components/DeviceToggle.vue';
+import { useDeviceDetection } from '@/utils/deviceDetection';
+
+const { isNativeView } = useDeviceDetection();
 </script>
