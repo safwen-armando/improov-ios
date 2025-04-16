@@ -30,18 +30,18 @@
     </div>
 
     <!-- Web View -->
-    <div v-else-if="isWebView()">
-      <header class="py-3 px-6 sm:px-10 flex items-center justify-center sm:justify-between border-b shadow-sm">
+    <div v-else-if="isWebView()" class="w-full">
+      <header class="h-12 px-6 sm:px-10 flex items-center justify-between border-b shadow-sm bg-white">
         <div class="flex items-center">
           <Logo :size="30" />
         </div>
         <div class="hidden sm:flex gap-4">
-          <Button class="px-5" transparent @click="$router.push({ name: 'login' })"> Sign In </Button>
-          <Button class="px-5" @click="$router.push({ name: 'register' })"> Sign Up </Button>
+          <Button class="px-5 text-xs" transparent @click="$router.push({ name: 'login' })"> Sign In </Button>
+          <Button class="px-5 text-xs" @click="$router.push({ name: 'register' })"> Sign Up </Button>
         </div>
       </header>
 
-      <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 md:py-16">
+      <main class="max-w-6xl mx-auto px-5 sm:px-6 py-10 md:py-16">
         <div class="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
           <div class="text-left order-2 md:order-1">
             <h1 class="text-xl md:text-3xl font-bold mb-4 text-gray-900 leading-tight">Transforming House Flipping</h1>

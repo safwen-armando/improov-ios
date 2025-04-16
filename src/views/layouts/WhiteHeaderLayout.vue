@@ -13,9 +13,9 @@
 
   <!-- web layout -->
   <div v-else class="flex flex-col">
-    <div class="header bg-white py-2 px-4 sm:px-8 text-left border-b">
-      <router-link to="/">
-        <Logo :size="20" />
+    <div class="bg-white h-12 px-6 sm:px-10 text-left border-b flex items-center">
+      <router-link to="/" class="flex items-center">
+        <Logo :size="30" />
       </router-link>
     </div>
     <slot />
