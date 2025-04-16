@@ -1,5 +1,5 @@
 <template>
-  <div class="h-screen">
+  <div class="h-screen max-w-5xl mx-auto">
     <div v-if="activeMeta" class="header text-center py-3 sm:py-10">
       <Logo size="40" />
     </div>
