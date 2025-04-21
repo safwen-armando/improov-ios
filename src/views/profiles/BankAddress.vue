@@ -34,19 +34,19 @@
   </div>
 </template>
 <script lang="ts" setup>
-import type { IAddress } from '@/models/address'
-import { inject, reactive, ref } from 'vue'
-import { useAuthStore } from '@/stores/auth'
-import type { TAlert } from '@/models/generic'
-import { validateInputs } from '@/middlewares/form'
-import Button from '@/components/Form/Button.vue'
-import AddressForm from '@/views/profiles/AddressForm.vue'
-import Separator from '@/components/Separator.vue'
+import type { IAddress } from '@/models/address';
+import { inject, reactive, ref } from 'vue';
+import { useAuthStore } from '@/stores/auth';
+import type { TAlert } from '@/models/generic';
+import { validateInputs } from '@/middlewares/form';
+import Button from '@/components/Form/Button.vue';
+import AddressForm from '@/views/profiles/AddressForm.vue';
+import Separator from '@/components/Separator.vue';
 
-const emit = defineEmits<{ (e: 'on:next'): void }>()
-const store = useAuthStore()
-const alert = inject('alert') as TAlert
-const formContainer = ref<HTMLDivElement | null>(null)
+const emit = defineEmits<{ (e: 'on:next'): void }>();
+const store = useAuthStore();
+const alert = inject('alert') as TAlert;
+const formContainer = ref<HTMLDivElement | null>(null);
 const formData = reactive<Partial<IAddress & { same_as_home: boolean }>>({
   same_as_home: false,
   street_address: '',
@@ -54,25 +54,25 @@ const formData = reactive<Partial<IAddress & { same_as_home: boolean }>>({
   route_type: '',
   locality: '',
   state_id: null,
-  zip: '',
-})
+  zip: ''
+});
 
-Object.assign(formData, store.profile.bank_address)
+Object.assign(formData, store.profile.bank_address);
 
 function submit() {
   if (!formData.same_as_home) {
-    const error = validateInputs(formContainer.value as Element)
+    const error = validateInputs(formContainer.value as Element);
     if (error !== null) {
-      return alert(error)
+      return alert(error);
     }
 
     if (!formData.state_id) {
-      return alert('State is required.')
+      return alert('State is required.');
     }
   }
 
   // @ts-ignore
-  store.setBankAddress(formData)
-  emit('on:next')
+  store.setBankAddress(formData);
+  emit('on:next');
 }
 </script>

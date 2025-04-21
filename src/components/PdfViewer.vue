@@ -11,12 +11,14 @@ import Loading from '@/components/Loading.vue';
 const emit = defineEmits<{
   (e: 'on:confirm'): void;
   (e: 'on:cancel'): void;
+  (e: 'on:additionalButtonAction'): void;
 }>();
 
 const props = defineProps<{
   src: PDFSrc;
   cancelText?: string;
   confirmText?: string;
+  additionalButtonText?: string;
   raw?: boolean;
 }>();
 
@@ -39,6 +41,10 @@ function confirm() {
   busy.value = true;
   emit('on:confirm');
 }
+function additionalButtonAction() {
+  busy.value = true;
+  emit('on:additionalButtonAction');
+}
 </script>
 
 <template>
@@ -46,19 +52,28 @@ function confirm() {
     <div class="bg-white h-screen z-[12]" @click.stop>
       <div class="text-base font-bold w-full left-0 right-0 top-0 flex items-center justify-between">
         <Button
-          class="text-center w-full !bg-gray-500 !text-gray-200 py-1.5 cursor-pointer !rounded-none"
+          class="text-center w-full !bg-gray-500 !text-gray-200 py-1.5 cursor-pointer !rounded-none p-0"
           :disabled="busy || loading"
           @click="emit('on:cancel')"
         >
           {{ cancelText ?? e('cancel') }}
         </Button>
         <Button
-          class="w-full bg-primary-300 py-1.5 cursor-pointer !rounded-none"
+          class="w-full bg-primary-300 py-1.5 cursor-pointer !rounded-none p-0"
           :loading="busy"
           :disabled="loading"
           @click="confirm"
         >
           {{ confirmText ?? e('continue') }}
+        </Button>
+        <Button
+          v-if="additionalButtonText"
+          class="w-full bg-red-700 text-white py-1.5 cursor-pointer !rounded-none p-0"
+          :loading="busy"
+          :disabled="loading"
+          @click="additionalButtonAction"
+        >
+          {{ additionalButtonText ?? e('continue') }}
         </Button>
       </div>
       <div class="h-screen mx-auto overflow-auto relative">

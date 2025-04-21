@@ -58,10 +58,7 @@
 
     <div class="space-y-2 my-2 sm:my-4">
       <label for="account_type"> Account Type </label>
-      <div
-        ref="accountTypeInput"
-        class="w-full mb-5 flex justify-start items-center gap-3 sm:gap-6 flex-nowrap"
-      >
+      <div ref="accountTypeInput" class="w-full mb-5 flex justify-start items-center gap-3 sm:gap-6 flex-nowrap">
         <InputRadio
           required
           v-for="(type, i) in accountTypes"
@@ -86,56 +83,56 @@
   </div>
 </template>
 <script lang="ts" setup>
-import Input from '@/components/Form/Input.vue'
-import Button from '@/components/Form/Button.vue'
-import { useAuthStore } from '@/stores/auth'
-import { inject, reactive, ref } from 'vue'
-import type { TAlert } from '@/models/generic'
-import { validateInputs } from '@/middlewares/form'
-import { type AccountType, type BankInterface } from '@/models/user'
-import InputRadio from '@/components/Form/InputRadio.vue'
+import Input from '@/components/Form/Input.vue';
+import Button from '@/components/Form/Button.vue';
+import { useAuthStore } from '@/stores/auth';
+import { inject, reactive, ref } from 'vue';
+import type { TAlert } from '@/models/generic';
+import { validateInputs } from '@/middlewares/form';
+import { type AccountType, type BankInterface } from '@/models/user';
+import InputRadio from '@/components/Form/InputRadio.vue';
 
-const emit = defineEmits<{ (e: 'on:next'): void }>()
-const store = useAuthStore()
-const alert = inject('alert') as TAlert
-const formContainer = ref<HTMLDivElement | null>(null)
-const accountTypeInput = ref<HTMLInputElement | null>(null)
+const emit = defineEmits<{ (e: 'on:next'): void }>();
+const store = useAuthStore();
+const alert = inject('alert') as TAlert;
+const formContainer = ref<HTMLDivElement | null>(null);
+const accountTypeInput = ref<HTMLInputElement | null>(null);
 
 const formData = reactive<BankInterface>({
   name: null,
   account_name: null,
   account_number: null,
   routing_number: null,
-  account_type: null,
-})
+  account_type: null
+});
 
 if (import.meta.env.VITE_DEBUG_MODE === 'true') {
-  formData.name = 'BANK OF AMERICA, N.A.'
-  formData.account_name = 'Foo Bar'
-  formData.account_number = '811221902'
-  formData.routing_number = '111000012'
-  formData.account_type = 'checking'
+  formData.name = 'BANK OF AMERICA, N.A.';
+  formData.account_name = 'Foo Bar';
+  formData.account_number = '811221902';
+  formData.routing_number = '111000012';
+  formData.account_type = 'checking';
 }
 
-const accountTypes = ref<AccountType[]>(['checking', 'savings'])
+const accountTypes = ref<AccountType[]>(['checking', 'savings']);
 
 if (store.profile.banks) {
-  Object.assign(formData, store.profile.banks[0])
+  Object.assign(formData, store.profile.banks[0]);
 }
 
 function submit() {
-  const error = validateInputs(formContainer.value as Element)
+  const error = validateInputs(formContainer.value as Element);
   if (error !== null) {
-    return alert(error)
+    return alert(error);
   }
 
   if (formData.account_type === null) {
-    accountTypeInput.value?.classList.add('error')
-    return alert('Please select an account type')
+    accountTypeInput.value?.classList.add('error');
+    return alert('Please select an account type');
   }
 
-  store.setBanks([formData])
-  emit('on:next')
+  store.setBanks([formData]);
+  emit('on:next');
 }
 </script>
 

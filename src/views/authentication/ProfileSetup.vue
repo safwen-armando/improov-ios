@@ -27,14 +27,15 @@
       <div class="flex flex-col justify-between h-[calc(100vh-250px)] sm:h-[calc(100vh-300px)] text-sm sm:text-base">
         <Role v-if="pageIndex === 0" @on:next="onNext" />
         <Address v-else-if="pageIndex === 5" @on:next="onNext" />
-        <BankSetup v-else-if="pageIndex === 6" @on:next="onNext" />
-        <BankAddress v-else-if="pageIndex === 7" @on:next="onNext" />
+        <DocumentSignScreen v-else-if="pageIndex === 7" @on:next="onNext" @on:edit="backClick" />
         <ReviewScreen v-else-if="pageIndex === 8" @on:next="onNext" @on:edit="backClick" />
-        <ProfileComplete v-else-if="pageIndex === 9" />
+        <ProfileComplete v-else-if="pageIndex === 10" @on:next="onNext" />
         <template v-if="profile.role === 'operator'">
           <Company v-if="pageIndex === 1" @on:next="onNext" />
           <PersonalInfo v-else-if="pageIndex === 2" @on:next="onNext" />
           <Experience v-else-if="pageIndex === 3" @on:next="onNext" />
+          <InvestmentRange v-else-if="pageIndex === 6" @on:next="onNext" />
+          <OperatorDocuments v-else-if="pageIndex === 9" @on:next="onNext" />
         </template>
         <template v-else-if="profile.role === 'contractor'">
           <Trade v-if="pageIndex === 1" @on:next="onNext" />
@@ -47,6 +48,8 @@
             <BusinessType v-if="profile.business?.name" @on:next="onNext" />
             <Address v-else @on:next="onNext" />
           </template>
+          <BankSetup v-else-if="pageIndex === 6" @on:next="onNext" />
+          <BankAddress v-else-if="pageIndex === 7" @on:next="onNext" />
         </template>
       </div>
     </div>
@@ -62,21 +65,24 @@ import { computed, inject, ref } from 'vue';
 import Company from '@/views/profiles/Company.vue';
 import PersonalInfo from '@/views/profiles/PersonalInfo.vue';
 import Experience from '@/views/profiles/Experience.vue';
-import BankSetup from '@/views/profiles/BankSetup.vue';
 import ProfileComplete from '@/views/profiles/ProfileComplete.vue';
 import { useRouter } from 'vue-router';
 import Trade from '@/views/profiles/Trade.vue';
 import EmployeeScreen from '@/views/profiles/EmployeeScreen.vue';
 import Address from '@/views/profiles/Address.vue';
 import axios from 'axios';
-import ReviewScreen from '@/views/profiles/ReviewScreen.vue';
-import { onMounted } from 'vue';
-import BusinessType from '../profiles/BusinessType.vue';
-import BankAddress from '@/views/profiles/BankAddress.vue';
-import type { UserResponseInterface } from '@/models/user.ts';
 import { useDeviceDetection } from '@/utils/deviceDetection';
 const { isNativeView, isWebView } = useDeviceDetection();
 
+import DocumentSignScreen from '@/views/profiles/DocumentSignScreen.vue';
+import { onMounted } from 'vue';
+import BusinessType from '../profiles/BusinessType.vue';
+import type { UserResponseInterface } from '@/models/user.ts';
+import InvestmentRange from '@/views/profiles/InvestmentRange.vue';
+import ReviewScreen from '@/views/profiles/ReviewScreen.vue';
+import OperatorDocuments from '@/views/profiles/OperatorDocuments.vue';
+import BankSetup from '@/views/profiles/BankSetup.vue';
+import BankAddress from '@/views/profiles/BankAddress.vue';
 const pageMeta: {
   index: number;
   role: string | null;
@@ -95,10 +101,11 @@ const pageMeta: {
     progress: 65
   },
   { index: 5, role: null, title: "Let's Get Local", progress: 75 },
-  { index: 6, role: null, title: "Let's set up your direct deposit", progress: 80 },
-  { index: 7, role: null, title: 'Verify your address for direct deposit', progress: 85 },
-  { index: 8, role: null, title: 'Review your ACH and W9 details before signing', progress: 90 },
+  { index: 6, role: null, title: 'Investment Range', progress: 80 },
+  { index: 7, role: null, title: 'Preparing contract', progress: 85 },
   { index: 8, role: 'operator', title: 'Please review the platform agreement.', progress: 90 },
+  { index: 8, role: null, title: 'Review your ACH and W9 details before signing', progress: 90 },
+  { index: 9, role: 'operator', title: 'Upload Operator Documents', progress: 100 },
 
   { index: 1, role: 'contractor', title: 'Which area are you specialized in?', progress: 30 },
   { index: 2, role: 'contractor', title: 'Please select one of the below', progress: 45 },
@@ -144,7 +151,7 @@ function onNext(): void {
     }
   }
 
-  if (pageIndex.value === 8) {
+  if (pageIndex.value === 9) {
     processing.value = true;
     axios
       .post('auth/register', profile)
