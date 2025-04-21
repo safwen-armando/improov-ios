@@ -17,19 +17,18 @@
         </div>
       </div>
 
-      <div
-        class="flex flex-col justify-between h-[calc(100vh-250px)] sm:h-[calc(100vh-300px)] text-sm sm:text-base"
-      >
+      <div class="flex flex-col justify-between h-[calc(100vh-250px)] sm:h-[calc(100vh-300px)] text-sm sm:text-base">
         <Role v-if="pageIndex === 0" @on:next="onNext" />
         <Address v-else-if="pageIndex === 5" @on:next="onNext" />
-        <BankSetup v-else-if="pageIndex === 6" @on:next="onNext" />
-        <BankAddress v-else-if="pageIndex === 7" @on:next="onNext" />
+        <DocumentSignScreen v-else-if="pageIndex === 7" @on:next="onNext" @on:edit="backClick" />
         <ReviewScreen v-else-if="pageIndex === 8" @on:next="onNext" @on:edit="backClick" />
-        <ProfileComplete v-else-if="pageIndex === 9" />
+        <ProfileComplete v-else-if="pageIndex === 10" @on:next="onNext" />
         <template v-if="profile.role === 'operator'">
           <Company v-if="pageIndex === 1" @on:next="onNext" />
           <PersonalInfo v-else-if="pageIndex === 2" @on:next="onNext" />
           <Experience v-else-if="pageIndex === 3" @on:next="onNext" />
+          <InvestmentRange v-else-if="pageIndex === 6" @on:next="onNext" />
+          <OperatorDocuments v-else-if="pageIndex === 9" @on:next="onNext" />
         </template>
         <template v-else-if="profile.role === 'contractor'">
           <Trade v-if="pageIndex === 1" @on:next="onNext" />
@@ -42,6 +41,8 @@
             <BusinessType v-if="profile.business?.name" @on:next="onNext" />
             <Address v-else @on:next="onNext" />
           </template>
+          <BankSetup v-else-if="pageIndex === 6" @on:next="onNext" />
+          <BankAddress v-else-if="pageIndex === 7" @on:next="onNext" />
         </template>
       </div>
     </div>
@@ -49,32 +50,34 @@
   <!--   <pre class="w-full overflow-hidden mt-80">{{ profile }}</pre>-->
 </template>
 <script setup lang="ts">
-import Role from '@/views/profiles/Role.vue'
-import { useAuthStore } from '@/stores/auth'
-import ProgressBar from '@/components/ProgressBar.vue'
-import Logo from '@/components/Logo.vue'
-import { computed, inject, ref } from 'vue'
-import Company from '@/views/profiles/Company.vue'
-import PersonalInfo from '@/views/profiles/PersonalInfo.vue'
-import Experience from '@/views/profiles/Experience.vue'
-import BankSetup from '@/views/profiles/BankSetup.vue'
-import ProfileComplete from '@/views/profiles/ProfileComplete.vue'
-import { useRouter } from 'vue-router'
-import Trade from '@/views/profiles/Trade.vue'
-import EmployeeScreen from '@/views/profiles/EmployeeScreen.vue'
-import Address from '@/views/profiles/Address.vue'
-import axios from 'axios'
-import ReviewScreen from '@/views/profiles/ReviewScreen.vue'
-import { onMounted } from 'vue'
-import BusinessType from '../profiles/BusinessType.vue'
-import BankAddress from '@/views/profiles/BankAddress.vue'
-import type { UserResponseInterface } from '@/models/user.ts'
-
+import Role from '@/views/profiles/Role.vue';
+import { useAuthStore } from '@/stores/auth';
+import ProgressBar from '@/components/ProgressBar.vue';
+import Logo from '@/components/Logo.vue';
+import { computed, inject, ref } from 'vue';
+import Company from '@/views/profiles/Company.vue';
+import PersonalInfo from '@/views/profiles/PersonalInfo.vue';
+import Experience from '@/views/profiles/Experience.vue';
+import ProfileComplete from '@/views/profiles/ProfileComplete.vue';
+import { useRouter } from 'vue-router';
+import Trade from '@/views/profiles/Trade.vue';
+import EmployeeScreen from '@/views/profiles/EmployeeScreen.vue';
+import Address from '@/views/profiles/Address.vue';
+import axios from 'axios';
+import DocumentSignScreen from '@/views/profiles/DocumentSignScreen.vue';
+import { onMounted } from 'vue';
+import BusinessType from '../profiles/BusinessType.vue';
+import type { UserResponseInterface } from '@/models/user.ts';
+import InvestmentRange from '@/views/profiles/InvestmentRange.vue';
+import ReviewScreen from '@/views/profiles/ReviewScreen.vue';
+import OperatorDocuments from '@/views/profiles/OperatorDocuments.vue';
+import BankSetup from '@/views/profiles/BankSetup.vue';
+import BankAddress from '@/views/profiles/BankAddress.vue';
 const pageMeta: {
-  index: number
-  role: string | null
-  title: string | (() => string)
-  progress: number
+  index: number;
+  role: string | null;
+  title: string | (() => string);
+  progress: number;
 }[] = [
   { index: 0, role: null, title: 'Tell us a little bit about yourself', progress: 15 },
 
@@ -88,44 +91,43 @@ const pageMeta: {
     progress: 65
   },
   { index: 5, role: null, title: "Let's Get Local", progress: 75 },
-  { index: 6, role: null, title: "Let's set up your direct deposit", progress: 80 },
-  { index: 7, role: null, title: 'Verify your address for direct deposit', progress: 85 },
-  { index: 8, role: null, title: 'Review your ACH and W9 details before signing', progress: 90 },
+  { index: 6, role: null, title: 'Investment Range', progress: 80 },
+  { index: 7, role: null, title: 'Preparing contract', progress: 85 },
   { index: 8, role: 'operator', title: 'Please review the platform agreement.', progress: 90 },
+  { index: 8, role: null, title: 'Review your ACH and W9 details before signing', progress: 90 },
+  { index: 9, role: 'operator', title: 'Upload Operator Documents', progress: 100 },
 
   { index: 1, role: 'contractor', title: 'Which area are you specialized in?', progress: 30 },
   { index: 2, role: 'contractor', title: 'Please select one of the below', progress: 45 },
-  { index: 3, role: 'contractor', title: dynamicMetaTitle, progress: 60 },
-]
+  { index: 3, role: 'contractor', title: dynamicMetaTitle, progress: 60 }
+];
 
-const processing = ref<boolean>(false)
-const store = useAuthStore()
-const profile = store.profile as UserResponseInterface
+const processing = ref<boolean>(false);
+const store = useAuthStore();
+const profile = store.profile as UserResponseInterface;
 
 onMounted(() => {
   if (!profile.user) {
-    router.push({ name: 'register' })
+    router.push({ name: 'register' });
   }
-})
+});
 
-const router = useRouter()
-const clearError = inject('alert') as () => void
-const pageIndex = ref<number>(0)
+const router = useRouter();
+const clearError = inject('alert') as () => void;
+const pageIndex = ref<number>(0);
 const activeMeta = computed(() =>
-  pageMeta.find((m) => m.index === pageIndex.value && (m.role === null || m.role === profile.role)),
-)
+  pageMeta.find((m) => m.index === pageIndex.value && (m.role === null || m.role === profile.role))
+);
 
 function dynamicMetaTitle(): string {
-  return profile.business?.name === null
-    ? 'Just a few more things'
-    : "Let's finish setting up your profile"
+  return profile.business?.name === null ? 'Just a few more things' : "Let's finish setting up your profile";
 }
 
 function onNext(): void {
-  clearError()
-  if (processing.value) return
+  clearError();
+  if (processing.value) return;
 
-  window.scrollTo(0, 0)
+  window.scrollTo(0, 0);
 
   if (pageIndex.value === 3 && profile.role === 'operator') {
     pageIndex.value += 2;
@@ -134,21 +136,21 @@ function onNext(): void {
 
   if (pageIndex.value === 4) {
     if (profile.business?.name === null) {
-      pageIndex.value += 2
-      return
+      pageIndex.value += 2;
+      return;
     }
   }
 
-  if (pageIndex.value === 8) {
-    processing.value = true
+  if (pageIndex.value === 9) {
+    processing.value = true;
     axios
       .post('auth/register', profile)
       .then(({ data }) => store.login(data))
-      .catch(() => (processing.value = false))
-    return
+      .catch(() => (processing.value = false));
+    return;
   }
 
-  pageIndex.value += 1
+  pageIndex.value += 1;
 }
 
 function backClick(): void {

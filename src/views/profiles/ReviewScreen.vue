@@ -13,16 +13,9 @@
       </div>
     </template>
     <template v-else>
-      <div
-        class="w-full h-full overflow-auto flex flex-col gap-5 items-center justify-center relative"
-      >
+      <div class="w-full h-full overflow-auto flex flex-col gap-5 items-center justify-center relative">
         <template v-if="currentView === 'w9'">
-          <PdfViewer
-            cancel-text="Edit"
-            :src="w9Document"
-            @on:cancel="emit('on:edit')"
-            @on:confirm="switchView"
-          />
+          <PdfViewer cancel-text="Edit" :src="w9Document" @on:cancel="emit('on:edit')" @on:confirm="switchView" />
         </template>
         <template v-if="currentView === 'ach'">
           <PdfViewer
@@ -35,11 +28,13 @@
         </template>
         <template v-if="currentView === 'platform-agreement'">
           <PdfViewer
-            cancel-text="Decline"
+            cancel-text="Edit Signature"
             confirm-text="Accept"
+            additional-button-text="Decline"
             :src="agreementDocument"
-            @on:cancel="emit('on:edit')"
-            @on:confirm="signatureEl.openModal"
+            @on:cancel="signatureEl.openModal"
+            @on:confirm="emit('on:next')"
+            @on:additional-button-action="router.push({ name: 'register' })"
           />
         </template>
       </div>
@@ -49,13 +44,13 @@
   <SignatureModal ref="signatureEl" type="signature" title="Signature Modal" @on:confirm="sign" />
 </template>
 <script lang="ts" setup>
-import { ref } from 'vue'
-import axios from 'axios'
-import Loading from '@/components/Loading.vue'
-import SignatureModal from '@/components/signature/SignatureModal.vue'
-import PdfViewer from '@/components/PdfViewer.vue'
-import type { UserResponseInterface } from '@/models/user.ts'
-import { useAuthStore } from '@/stores/auth.ts'
+import { ref } from 'vue';
+import axios from 'axios';
+import Loading from '@/components/Loading.vue';
+import SignatureModal from '@/components/signature/SignatureModal.vue';
+import PdfViewer from '@/components/PdfViewer.vue';
+import type { UserResponseInterface } from '@/models/user.ts';
+import { useAuthStore } from '@/stores/auth.ts';
 
 const achDocument = ref<string | null>(null);
 const w9Document = ref<string | null>(null);
@@ -65,7 +60,9 @@ const store = useAuthStore();
 const profile = store.profile as UserResponseInterface;
 const emit = defineEmits<{ (e: 'on:next'): void; (e: 'on:edit'): void }>();
 const signatureEl = ref<typeof SignatureModal>(SignatureModal);
+import { useRouter } from 'vue-router';
 
+const router = useRouter();
 if (profile.role === 'operator') {
   axios
     .post('user/contract-preview/platform-agreement', profile)

@@ -1,6 +1,5 @@
 import { defineStore } from 'pinia';
 import {
-  type BankInterface,
   type BusinessInterface,
   type ExperienceInterface,
   type UserInterface,
@@ -27,7 +26,6 @@ export interface IAuthStore {
   requiresLicense: boolean;
   isContractor: boolean;
 }
-
 export const useAuthStore = defineStore('auth', () => {
   // @ts-ignore
   const profile = ref<UserResponseInterface>({});
@@ -74,14 +72,20 @@ export const useAuthStore = defineStore('auth', () => {
     setExperience: (experience: ExperienceInterface) => {
       profile.value.experience = experience;
     },
-    setBanks: (banks: BankInterface[]) => {
-      profile.value.banks = banks;
+    setProofOfFund: (proofOfFund: File) => {
+      profile.value.proof_of_fund = proofOfFund;
+    },
+    setCertificateOfFormation: (certificateOfFormation: File) => {
+      profile.value.certificate_of_formation = certificateOfFormation;
+    },
+    setOperatingAgreement: (operatingAgreement: File) => {
+      profile.value.operating_agreement = operatingAgreement;
     },
     setHomeAddress: (homeAddress: IAddress) => {
       profile.value.home_address = homeAddress;
     },
-    setBankAddress: (bankAddress: IAddress) => {
-      profile.value.bank_address = bankAddress;
+    setInvestmentRange: (investmentRange: string) => {
+      profile.value.investment_range = investmentRange;
     },
     setSignature: (signature: string, contractPaths: string[]) => {
       profile.value.signature = signature;
