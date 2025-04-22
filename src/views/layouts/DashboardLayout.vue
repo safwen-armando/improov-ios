@@ -97,15 +97,55 @@ function getDisplayableMenus(): { length: number; items: Record<string, NavMenu>
 </script>
 <template>
   <div class="flex flex-col">
-    <div v-if="visibleHeader.length > 0" class="p-2 sm:py-10 flex justify-between items-center h-11">
+    <div
+      v-if="visibleHeader.length > 0"
+      class="py-2 px-3 sm:px-6 lg:px-10 sm:py-8 flex justify-between items-center h-12 md:bg-white md:shadow-sm"
+    >
       <Logo v-if="visibleHeader.includes('logo')" size="40" />
-      <Avatar v-if="visibleHeader.includes('logo')" :user="store.user as UserInterface" @click="() => store.logout()" />
+      <Avatar
+        v-if="visibleHeader.includes('logo')"
+        :user="store.user as UserInterface"
+        class="cursor-pointer"
+        @click="() => store.logout()"
+      />
     </div>
 
-    <div class="pb-14 h-screen relative overflow-y-scroll overflow-x-hidden">
-      <slot />
+    <div class="flex gap-5">
+      <!-- sidenav that is hidden on mobile -->
+      <div class="hidden lg:block">
+        <div class="w-64 bg-white h-full shadow-md border-r border-gray-100">
+          <div class="py-6 px-3">
+            <div class="flex flex-col space-y-1">
+              <button
+                v-for="(item, key) in menu.items"
+                :key="key"
+                type="button"
+                class="flex items-center px-4 py-3 rounded-lg transition-colors duration-200 hover:bg-gray-50 text-sm"
+                :class="{
+                  'bg-primary-50 text-primary-600 font-medium': key === active,
+                  'text-gray-700': key !== active,
+                  'notice-me': notifications[key]
+                }"
+                @click="() => change(key, item)"
+              >
+                <FontAwesomeIcon
+                  :icon="`${key === active ? 'fa-solid' : 'fa-light'} ${item.icon}`"
+                  class="w-5 h-5 mr-3"
+                  :class="{ 'text-primary-500': key === active }"
+                />
+                <span>{{ item.label }}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pb-14 h-screen relative overflow-y-auto overflow-x-hidden w-full max-w-6xl">
+        <slot />
+      </div>
     </div>
-    <div class="fixed bottom-0 left-0 z-10 w-full">
+
+    <div class="block lg:hidden fixed bottom-0 left-0 z-10 w-full">
       <div
         :class="{
           'grid-cols-2': menu.length === 2,

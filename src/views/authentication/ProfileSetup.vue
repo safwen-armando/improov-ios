@@ -1,9 +1,16 @@
 <template>
   <div class="h-screen">
-    <div v-if="activeMeta" class="header text-center py-3 sm:py-10">
-      <Logo size="40" />
+    <div v-if="isWebView()" class="bg-white h-12 px-6 sm:px-10 text-left border-b flex items-center mb-10">
+      <router-link to="/" class="flex items-center">
+        <Logo size="30" />
+      </router-link>
     </div>
-    <div class="px-3 sm:px-10 mb-5">
+    <template v-if="isNativeView()">
+      <div v-if="activeMeta" class="header text-center py-3 sm:py-10">
+        <Logo size="40" />
+      </div>
+    </template>
+    <div class="px-3 sm:px-10 mb-5 max-w-5xl mx-auto">
       <div v-if="activeMeta" class="profile-header mt-3 sm:mt-0">
         <ProgressBar :pad="1" max="100" :value="activeMeta.progress" />
 
@@ -64,6 +71,9 @@ import Trade from '@/views/profiles/Trade.vue';
 import EmployeeScreen from '@/views/profiles/EmployeeScreen.vue';
 import Address from '@/views/profiles/Address.vue';
 import axios from 'axios';
+import { useDeviceDetection } from '@/utils/deviceDetection';
+const { isNativeView, isWebView } = useDeviceDetection();
+
 import DocumentSignScreen from '@/views/profiles/DocumentSignScreen.vue';
 import { onMounted } from 'vue';
 import BusinessType from '../profiles/BusinessType.vue';

@@ -26,7 +26,7 @@
       <div
         v-for="(property, i) in filteredProperties"
         :key="i"
-        class="rounded-xl cursor-pointer overflow-hidden bg-white relative"
+        class="rounded-xl cursor-pointer overflow-hidden bg-white relative sm:max-w-sm"
         @click="gotoRenovation(property)"
       >
         <template v-if="hasOutstandingPermit(property)">

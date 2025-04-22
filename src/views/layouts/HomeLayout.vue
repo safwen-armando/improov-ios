@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col h-screen justify-between">
-    <div class="mb-auto p-3">
+    <div class="mb-auto">
       <slot />
     </div>
   </div>
