@@ -152,13 +152,61 @@ function onNext(): void {
   }
 
   if (pageIndex.value === 9) {
+    const formData = new FormData();
+
+    // Append primitives and objects as JSON strings
+    formData.append('user[first_name]', profile.user.first_name);
+    formData.append('user[last_name]', profile.user.last_name);
+    formData.append('user[email]', profile.user.email);
+    formData.append('user[phone]', profile.user.phone || ''); // Handle optional fields
+    formData.append('user[date_of_birth]', profile.user.date_of_birth || '');
+    formData.append('user[ssn]', profile.user.ssn || '');
+    formData.append('user[credit_score]', profile.user.credit_score || '');
+    formData.append('experience', JSON.stringify(profile.experience));
+//Business
+
+    // Append business fields individually
+    formData.append('business[name]', profile.business?.name);
+    formData.append('business[license_number]', profile.business?.license_number);
+    formData.append('business[EIN]', profile.business?.EIN);
+    formData.append('business[role]', profile.business?.role);
+    formData.append('business[business_type]', profile.business?.business_type);
+    formData.append('business[llc_tax_class]', profile.business?.llc_tax_class);
+
+
+    formData.append('home_address', JSON.stringify(profile.home_address));
+    formData.append('mailing_address', JSON.stringify(profile.mailing_address));
+    formData.append('bank_address', JSON.stringify(profile.bank_address));
+    formData.append('investment_range', profile.investment_range || '');
+    formData.append('role', profile.role || '');
+    formData.append('signature', profile.signature || '');
+
+    // Append contract paths (if array of strings)
+    profile.contract_paths.forEach((path, index) => {
+      formData.append(`contract_paths[${index}]`, path);
+    });
+
+    // Append files
+    if (profile.proof_of_fund) {
+      formData.append('proof_of_fund', profile.proof_of_fund);
+    }
+    if (profile.certificate_of_formation) {
+      formData.append('certificate_of_formation', profile.certificate_of_formation);
+    }
+    if (profile.operating_agreement) {
+      formData.append('operating_agreement', profile.operating_agreement);
+    }
+
     processing.value = true;
+
     axios
-      .post('auth/register', profile)
+      .post('auth/register', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      })
       .then(({ data }) => store.login(data))
       .catch(() => (processing.value = false));
-    return;
   }
+
 
   pageIndex.value += 1;
 }
