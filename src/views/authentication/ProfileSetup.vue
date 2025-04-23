@@ -29,13 +29,16 @@
         <Address v-else-if="pageIndex === 5" @on:next="onNext" />
         <DocumentSignScreen v-else-if="pageIndex === 7" @on:next="onNext" @on:edit="backClick" />
         <ReviewScreen v-else-if="pageIndex === 8" @on:next="onNext" @on:edit="backClick" />
-        <ProfileComplete v-else-if="pageIndex === 10" @on:next="onNext" />
+        <ProfileComplete v-else-if="pageIndex === 12" @on:next="onNext" />
         <template v-if="profile.role === 'operator'">
           <Company v-if="pageIndex === 1" @on:next="onNext" />
           <PersonalInfo v-else-if="pageIndex === 2" @on:next="onNext" />
           <Experience v-else-if="pageIndex === 3" @on:next="onNext" />
           <InvestmentRange v-else-if="pageIndex === 6" @on:next="onNext" />
           <OperatorDocuments v-else-if="pageIndex === 9" @on:next="onNext" />
+          <DocumentPreview v-else-if="pageIndex === 10" @on:next="onNext" @on:edit="backClick" document-name="protect_your_family_from_lead" />
+          <DocumentPreview v-else-if="pageIndex === 11" @on:next="onNext" @on:edit="backClick" document-name="long_form" />
+          <DocumentPreview v-else-if="pageIndex === 12" @on:next="onNext" @on:edit="backClick" document-name="wire_fraud_warning" />
         </template>
         <template v-else-if="profile.role === 'contractor'">
           <Trade v-if="pageIndex === 1" @on:next="onNext" />
@@ -83,6 +86,7 @@ import ReviewScreen from '@/views/profiles/ReviewScreen.vue';
 import OperatorDocuments from '@/views/profiles/OperatorDocuments.vue';
 import BankSetup from '@/views/profiles/BankSetup.vue';
 import BankAddress from '@/views/profiles/BankAddress.vue';
+import DocumentPreview from '@/views/profiles/DocumentPreview.vue';
 const pageMeta: {
   index: number;
   role: string | null;
@@ -151,7 +155,7 @@ function onNext(): void {
     }
   }
 
-  if (pageIndex.value === 9) {
+  if (pageIndex.value === 13) {
     const formData = new FormData();
 
     // Append primitives and objects as JSON strings
@@ -163,7 +167,7 @@ function onNext(): void {
     formData.append('user[ssn]', profile.user.ssn || '');
     formData.append('user[credit_score]', profile.user.credit_score || '');
     formData.append('experience', JSON.stringify(profile.experience));
-//Business
+    //Business
 
     // Append business fields individually
     formData.append('business[name]', profile.business?.name);
