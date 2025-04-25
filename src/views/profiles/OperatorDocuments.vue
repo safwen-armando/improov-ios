@@ -30,29 +30,33 @@
       />
     </div>
   </div>
-
   <div class="py-5">
-    <Button size="lg" class="w-full" @click="next">Next</Button>
+    <Button size="lg" class="w-full" @click="next" :disabled="!allFilesUploaded">Next</Button>
   </div>
 </template>
 
 <script lang="ts" setup>
 import Button from '@/components/Form/Button.vue';
 import { useAuthStore } from '@/stores/auth';
+import { computed } from 'vue';
+import { reactive } from 'vue';
 
 const emit = defineEmits<{ (e: 'on:next'): void }>();
 const store = useAuthStore();
 
-const uploadedFiles: Record<string, File | null> = {
+
+const uploadedFiles = reactive<Record<string, File | null>>({
   proof_of_fund: null,
   certificate_of_formation: null,
   operating_agreement: null
-};
+});
 
 function handleFile(type: keyof typeof uploadedFiles, event: Event) {
   const target = event.target as HTMLInputElement;
   if (target.files?.length) {
+    console.log('ici');
     uploadedFiles[type] = target.files[0];
+    console.log(uploadedFiles);
   }
 }
 
@@ -70,4 +74,12 @@ function next() {
 
   emit('on:next');
 }
+const allFilesUploaded = computed(() => {
+  return (
+    uploadedFiles.proof_of_fund !== null &&
+    uploadedFiles.certificate_of_formation !== null &&
+    uploadedFiles.operating_agreement !== null
+  );
+});
+
 </script>
