@@ -167,7 +167,6 @@ function onNext(): void {
     formData.append('user[ssn]', profile.user.ssn || '');
     formData.append('user[credit_score]', profile.user.credit_score || '');
     formData.append('experience', JSON.stringify(profile.experience));
-    //Business
 
     // Append business fields individually
     formData.append('business[name]', profile.business?.name);
