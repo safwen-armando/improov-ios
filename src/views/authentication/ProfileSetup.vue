@@ -155,7 +155,7 @@ function onNext(): void {
     }
   }
 
-  if (pageIndex.value === 13) {
+  if (pageIndex.value === 10) {
     const formData = new FormData();
 
     // Append primitives and objects as JSON strings

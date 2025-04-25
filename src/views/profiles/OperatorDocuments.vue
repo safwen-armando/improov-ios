@@ -44,7 +44,6 @@ import { reactive } from 'vue';
 const emit = defineEmits<{ (e: 'on:next'): void }>();
 const store = useAuthStore();
 
-
 const uploadedFiles = reactive<Record<string, File | null>>({
   proof_of_fund: null,
   certificate_of_formation: null,
@@ -61,7 +60,6 @@ function handleFile(type: keyof typeof uploadedFiles, event: Event) {
 }
 
 function next() {
-  // Save all uploaded files to the store
   if (uploadedFiles.proof_of_fund) {
     store.setProofOfFund(uploadedFiles.proof_of_fund);
   }
@@ -81,5 +79,4 @@ const allFilesUploaded = computed(() => {
     uploadedFiles.operating_agreement !== null
   );
 });
-
 </script>
