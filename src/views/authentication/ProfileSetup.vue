@@ -29,16 +29,16 @@
         <Address v-else-if="pageIndex === 5" @on:next="onNext" />
         <DocumentSignScreen v-else-if="pageIndex === 7" @on:next="onNext" @on:edit="backClick" />
         <ReviewScreen v-else-if="pageIndex === 8" @on:next="onNext" @on:edit="backClick" />
-        <ProfileComplete v-else-if="pageIndex === 13" @on:next="onNext" />
+        <ProfileComplete v-else-if="pageIndex === 10" @on:next="onNext" />
         <template v-if="profile.role === 'operator'">
           <Company v-if="pageIndex === 1" @on:next="onNext" />
           <PersonalInfo v-else-if="pageIndex === 2" @on:next="onNext" />
           <Experience v-else-if="pageIndex === 3" @on:next="onNext" />
           <InvestmentRange v-else-if="pageIndex === 6" @on:next="onNext" />
           <OperatorDocuments v-else-if="pageIndex === 9" @on:next="onNext" />
-          <DocumentPreview v-else-if="pageIndex === 10" @on:next="onNext" @on:edit="backClick" document-name="protect_your_family_from_lead" />
-          <DocumentPreview v-else-if="pageIndex === 11" @on:next="onNext" @on:edit="backClick" document-name="long_form" />
-          <DocumentPreview v-else-if="pageIndex === 12" @on:next="onNext" @on:edit="backClick" document-name="wire_fraud_warning" />
+<!--          <DocumentPreview v-else-if="pageIndex === 10" @on:next="onNext" @on:edit="backClick" document-name="protect_your_family_from_lead" />-->
+<!--          <DocumentPreview v-else-if="pageIndex === 11" @on:next="onNext" @on:edit="backClick" document-name="long_form" />-->
+<!--          <DocumentPreview v-else-if="pageIndex === 12" @on:next="onNext" @on:edit="backClick" document-name="wire_fraud_warning" />-->
         </template>
         <template v-else-if="profile.role === 'contractor'">
           <Trade v-if="pageIndex === 1" @on:next="onNext" />

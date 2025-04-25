@@ -45,6 +45,8 @@ function additionalButtonAction() {
   busy.value = true;
   emit('on:additionalButtonAction');
 }
+
+const scale = ref(1.5)
 </script>
 
 <template>
@@ -76,8 +78,17 @@ function additionalButtonAction() {
           {{ additionalButtonText ?? e('continue') }}
         </Button>
       </div>
-      <div class="h-screen mx-auto overflow-auto relative">
-        <VuePDF v-if="!loading" :pdf="pdf" :page="page" fit-parent />
+      <div class="h-screen mx-auto overflow-auto relative m-auto" style="margin-left: 25%;">
+<!--        <div>-->
+<!--          <button @click="scale = scale > 0.25 ? scale - 0.25 : scale">-->
+<!--            - -->
+<!--          </button>-->
+<!--          <span>{{ scale * 100 }}%</span>-->
+<!--          <button @click="scale = scale < 2 ? scale + 0.25 : scale">-->
+<!--            +-->
+<!--          </button>-->
+<!--        </div>-->
+        <VuePDF v-if="!loading" :pdf="pdf" :page="page" :scale="scale" />
         <div v-else class="absolute inset-0 flex items-center justify-center">
           <Loading />
         </div>
@@ -107,4 +118,5 @@ function additionalButtonAction() {
 .disabled {
   @apply opacity-40 pointer-events-none;
 }
+
 </style>
