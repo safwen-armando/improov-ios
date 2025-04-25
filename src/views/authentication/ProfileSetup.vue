@@ -23,7 +23,6 @@
           </div>
         </div>
       </div>
-
       <div class="flex flex-col justify-between h-[calc(100vh-250px)] sm:h-[calc(100vh-300px)] text-sm sm:text-base">
         <Role v-if="pageIndex === 0" @on:next="onNext" />
         <Address v-else-if="pageIndex === 5" @on:next="onNext" />
@@ -154,8 +153,7 @@ function onNext(): void {
       return;
     }
   }
-
-  if (pageIndex.value === 10) {
+  if (pageIndex.value === 9) {
     const formData = new FormData();
 
     // Append primitives and objects as JSON strings
