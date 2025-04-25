@@ -176,7 +176,22 @@ function onNext(): void {
 
 
     formData.append('home_address', JSON.stringify(profile.home_address));
-    formData.append('mailing_address', JSON.stringify(profile.mailing_address));
+    formData.append('home_address[street_address]', profile.home_address?.street_address);
+    formData.append('home_address[route]', profile.home_address?.route);
+    formData.append('home_address[route_type]', profile.home_address?.route_type);
+    formData.append('home_address[locality]', profile.home_address?.locality);
+    formData.append('home_address[state_id]', profile.home_address?.state_id);
+    formData.append('home_address[zip]', profile.home_address?.zip);
+
+
+
+
+    formData.append('mailing_address.street_address', profile.mailing_address.street_address);
+    formData.append('mailing_address.route', profile.mailing_address.route);
+    formData.append('mailing_address.route_type', profile.mailing_address.route_type);
+    formData.append('mailing_address.locality', profile.mailing_address.locality);
+    formData.append('mailing_address.state_id', profile.mailing_address.state_id);
+    formData.append('mailing_address.zip', profile.mailing_address.zip);
     formData.append('bank_address', JSON.stringify(profile.bank_address));
     formData.append('investment_range', profile.investment_range || '');
     formData.append('role', profile.role || '');
