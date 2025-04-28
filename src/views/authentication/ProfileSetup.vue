@@ -186,12 +186,12 @@ function onNext(): void {
 
 
 
-    formData.append('mailing_address.street_address', profile.mailing_address.street_address);
-    formData.append('mailing_address.route', profile.mailing_address.route);
-    formData.append('mailing_address.route_type', profile.mailing_address.route_type);
-    formData.append('mailing_address.locality', profile.mailing_address.locality);
-    formData.append('mailing_address.state_id', profile.mailing_address.state_id);
-    formData.append('mailing_address.zip', profile.mailing_address.zip);
+    formData.append('mailing_address.street_address', profile.mailing_address?.street_address);
+    formData.append('mailing_address.route', profile.mailing_address?.route);
+    formData.append('mailing_address.route_type', profile.mailing_address?.route_type);
+    formData.append('mailing_address.locality', profile.mailing_address?.locality);
+    formData.append('mailing_address.state_id', profile.mailing_address?.state_id);
+    formData.append('mailing_address.zip', profile.mailing_address?.zip);
     formData.append('bank_address', JSON.stringify(profile.bank_address));
     formData.append('investment_range', profile.investment_range || '');
     formData.append('role', profile.role || '');
@@ -203,15 +203,9 @@ function onNext(): void {
     });
 
     // Append files
-    if (profile.proof_of_fund) {
       formData.append('proof_of_fund', profile.proof_of_fund);
-    }
-    if (profile.certificate_of_formation) {
       formData.append('certificate_of_formation', profile.certificate_of_formation);
-    }
-    if (profile.operating_agreement) {
       formData.append('operating_agreement', profile.operating_agreement);
-    }
 
     processing.value = true;
 
