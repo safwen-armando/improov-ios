@@ -136,6 +136,20 @@ function dynamicMetaTitle(): string {
   return profile.business?.name === null ? 'Just a few more things' : "Let's finish setting up your profile";
 }
 
+function base64ToFile(base64: string, filename: string, mimeType: string): File {
+  const arr = base64.split(',');
+  const mime = mimeType || arr[0].match(/:(.*?);/)?.[1] || 'image/png';
+  const bstr = atob(arr[1]);
+  let n = bstr.length;
+  const u8arr = new Uint8Array(n);
+
+  while (n--) {
+    u8arr[n] = bstr.charCodeAt(n);
+  }
+
+  return new File([u8arr], filename, { type: mime });
+}
+
 function onNext(): void {
   clearError();
   if (processing.value) return;
@@ -156,17 +170,24 @@ function onNext(): void {
   if (pageIndex.value === 9) {
     const formData = new FormData();
 
-    // Append primitives and objects as JSON strings
+    // // Append primitives and objects as JSON strings
     formData.append('user[first_name]', profile.user.first_name);
+    formData.append('user[password]', profile.user.password);
     formData.append('user[last_name]', profile.user.last_name);
     formData.append('user[email]', profile.user.email);
     formData.append('user[phone]', profile.user.phone || ''); // Handle optional fields
     formData.append('user[date_of_birth]', profile.user.date_of_birth || '');
     formData.append('user[ssn]', profile.user.ssn || '');
     formData.append('user[credit_score]', profile.user.credit_score || '');
-    formData.append('experience', JSON.stringify(profile.experience));
 
-    // Append business fields individually
+
+
+    // formData.append('experience[years]', profile.experience?.years);
+    // formData.append('experience[total_flips_done]', profile.experience?.total_flips_done);
+    // formData.append('experience[rental_currently_owned]', profile.experience?.rental_currently_owned);
+    // formData.append('experience[rental_owned_for_past_ten_year]', profile.experience?.rental_owned_for_past_ten_year);
+    //
+    // // Append business fields individually
     formData.append('business[name]', profile.business?.name);
     formData.append('business[license_number]', profile.business?.license_number);
     formData.append('business[EIN]', profile.business?.EIN);
@@ -174,8 +195,6 @@ function onNext(): void {
     formData.append('business[business_type]', profile.business?.business_type);
     formData.append('business[llc_tax_class]', profile.business?.llc_tax_class);
 
-
-    formData.append('home_address', JSON.stringify(profile.home_address));
     formData.append('home_address[street_address]', profile.home_address?.street_address);
     formData.append('home_address[route]', profile.home_address?.route);
     formData.append('home_address[route_type]', profile.home_address?.route_type);
@@ -184,18 +203,18 @@ function onNext(): void {
     formData.append('home_address[zip]', profile.home_address?.zip);
 
 
-
-
     formData.append('mailing_address.street_address', profile.mailing_address?.street_address);
     formData.append('mailing_address.route', profile.mailing_address?.route);
     formData.append('mailing_address.route_type', profile.mailing_address?.route_type);
     formData.append('mailing_address.locality', profile.mailing_address?.locality);
     formData.append('mailing_address.state_id', profile.mailing_address?.state_id);
     formData.append('mailing_address.zip', profile.mailing_address?.zip);
-    formData.append('bank_address', JSON.stringify(profile.bank_address));
+    // formData.append('bank_address', JSON.stringify(profile.bank_address));
     formData.append('investment_range', profile.investment_range || '');
     formData.append('role', profile.role || '');
-    formData.append('signature', profile.signature || '');
+    const signatureFile = base64ToFile(profile.signature, 'signature.png', 'image/png');
+    console.log('Signature file created:', signatureFile);
+    formData.append('signature', signatureFile);
 
     // Append contract paths (if array of strings)
     profile.contract_paths.forEach((path, index) => {
@@ -208,11 +227,12 @@ function onNext(): void {
       formData.append('operating_agreement', profile.operating_agreement);
 
     processing.value = true;
+    for (const pair of formData.entries()) {
+      console.log(pair[0]+ ':', pair[1]);
+    }
 
     axios
-      .post('auth/register', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
-      })
+      .postForm('/auth/register', formData)
       .then(({ data }) => store.login(data))
       .catch(() => (processing.value = false));
   }
