@@ -1,6 +1,6 @@
 <template>
   <div
-    class="max-w-3xl w-full flex justify-start items-center gap-3 sm:gap-5 p-3 sm:p-5 rounded-lg border"
+    class="w-full flex justify-start items-center gap-3 sm:gap-5 p-3 sm:p-5 rounded-lg border"
     :class="[containerClass, typeClass]"
   >
     <FontAwesomeIcon :icon="icon" size="lg" :class="iconClass" />

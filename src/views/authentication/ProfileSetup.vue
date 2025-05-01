@@ -35,9 +35,6 @@
           <Experience v-else-if="pageIndex === 3" @on:next="onNext" />
           <InvestmentRange v-else-if="pageIndex === 6" @on:next="onNext" />
           <OperatorDocuments v-else-if="pageIndex === 9" @on:next="onNext" />
-<!--          <DocumentPreview v-else-if="pageIndex === 10" @on:next="onNext" @on:edit="backClick" document-name="protect_your_family_from_lead" />-->
-<!--          <DocumentPreview v-else-if="pageIndex === 11" @on:next="onNext" @on:edit="backClick" document-name="long_form" />-->
-<!--          <DocumentPreview v-else-if="pageIndex === 12" @on:next="onNext" @on:edit="backClick" document-name="wire_fraud_warning" />-->
         </template>
         <template v-else-if="profile.role === 'contractor'">
           <Trade v-if="pageIndex === 1" @on:next="onNext" />
@@ -78,14 +75,13 @@ const { isNativeView, isWebView } = useDeviceDetection();
 
 import DocumentSignScreen from '@/views/profiles/DocumentSignScreen.vue';
 import { onMounted } from 'vue';
-import BusinessType from '../profiles/BusinessType.vue';
+import BusinessType from '@/views/profiles/BusinessType.vue';
 import type { UserResponseInterface } from '@/models/user.ts';
 import InvestmentRange from '@/views/profiles/InvestmentRange.vue';
 import ReviewScreen from '@/views/profiles/ReviewScreen.vue';
 import OperatorDocuments from '@/views/profiles/OperatorDocuments.vue';
 import BankSetup from '@/views/profiles/BankSetup.vue';
 import BankAddress from '@/views/profiles/BankAddress.vue';
-import DocumentPreview from '@/views/profiles/DocumentPreview.vue';
 const pageMeta: {
   index: number;
   role: string | null;
@@ -167,76 +163,13 @@ function onNext(): void {
       return;
     }
   }
+
   if (pageIndex.value === 9) {
-    const formData = new FormData();
-
-    // // Append primitives and objects as JSON strings
-    formData.append('user[first_name]', profile.user.first_name);
-    formData.append('user[password]', profile.user.password);
-    formData.append('user[last_name]', profile.user.last_name);
-    formData.append('user[email]', profile.user.email);
-    formData.append('user[phone]', profile.user.phone || ''); // Handle optional fields
-    formData.append('user[date_of_birth]', profile.user.date_of_birth || '');
-    formData.append('user[ssn]', profile.user.ssn || '');
-    formData.append('user[credit_score]', profile.user.credit_score || '');
-
-
-
-    // formData.append('experience[years]', profile.experience?.years);
-    // formData.append('experience[total_flips_done]', profile.experience?.total_flips_done);
-    // formData.append('experience[rental_currently_owned]', profile.experience?.rental_currently_owned);
-    // formData.append('experience[rental_owned_for_past_ten_year]', profile.experience?.rental_owned_for_past_ten_year);
-    //
-    // // Append business fields individually
-    formData.append('business[name]', profile.business?.name);
-    formData.append('business[license_number]', profile.business?.license_number);
-    formData.append('business[EIN]', profile.business?.EIN);
-    formData.append('business[role]', profile.business?.role);
-    formData.append('business[business_type]', profile.business?.business_type);
-    formData.append('business[llc_tax_class]', profile.business?.llc_tax_class);
-
-    formData.append('home_address[street_address]', profile.home_address?.street_address);
-    formData.append('home_address[route]', profile.home_address?.route);
-    formData.append('home_address[route_type]', profile.home_address?.route_type);
-    formData.append('home_address[locality]', profile.home_address?.locality);
-    formData.append('home_address[state_id]', profile.home_address?.state_id);
-    formData.append('home_address[zip]', profile.home_address?.zip);
-
-
-    formData.append('mailing_address.street_address', profile.mailing_address?.street_address);
-    formData.append('mailing_address.route', profile.mailing_address?.route);
-    formData.append('mailing_address.route_type', profile.mailing_address?.route_type);
-    formData.append('mailing_address.locality', profile.mailing_address?.locality);
-    formData.append('mailing_address.state_id', profile.mailing_address?.state_id);
-    formData.append('mailing_address.zip', profile.mailing_address?.zip);
-    // formData.append('bank_address', JSON.stringify(profile.bank_address));
-    formData.append('investment_range', profile.investment_range || '');
-    formData.append('role', profile.role || '');
-    const signatureFile = base64ToFile(profile.signature, 'signature.png', 'image/png');
-    console.log('Signature file created:', signatureFile);
-    formData.append('signature', signatureFile);
-
-    // Append contract paths (if array of strings)
-    profile.contract_paths.forEach((path, index) => {
-      formData.append(`contract_paths[${index}]`, path);
-    });
-
-    // Append files
-      formData.append('proof_of_fund', profile.proof_of_fund);
-      formData.append('certificate_of_formation', profile.certificate_of_formation);
-      formData.append('operating_agreement', profile.operating_agreement);
-
-    processing.value = true;
-    for (const pair of formData.entries()) {
-      console.log(pair[0]+ ':', pair[1]);
-    }
-
     axios
-      .postForm('/auth/register', formData)
+      .post('/auth/register', profile)
       .then(({ data }) => store.login(data))
       .catch(() => (processing.value = false));
   }
-
 
   pageIndex.value += 1;
 }

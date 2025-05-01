@@ -1,5 +1,6 @@
 import type { TradeInterface } from '@/models/trade';
 import type { IAddress } from '@/models/address';
+import type { TempFile } from '@/models/file.ts';
 
 export type AccountType = 'checking' | 'savings';
 
@@ -50,16 +51,15 @@ export interface UserResponseInterface {
   user: UserInterface;
   trade: TradeInterface | null;
   role: string | null;
+  domain_id: int | null;
   experience: ExperienceInterface | null;
   business: BusinessInterface | null;
-  uploads: Array<UploadInterface> | null;
-  proof_of_fund: File | null;
-  certificate_of_formation: File | null;
-  operating_agreement: File | null;
+  uploads: Record<string, TempFile|TempFile[]> | null;
   mailing_address: IAddress | null;
   home_address: IAddress | null;
   bank_address: (IAddress & { same_as_home?: boolean }) | null;
-  signature: string | number;
+  signature: string | null;
+  initial: string | null;
   contract_paths: string[];
   investment_range: string | null;
 }

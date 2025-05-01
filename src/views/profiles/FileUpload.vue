@@ -1,56 +1,42 @@
 <template>
-  <div class="mb-auto">
-    <div class="my-4">
-      <h1 class="text-base-300 font-medium">
-        The files will help us speed up the process to set up your direct deposit and background check.
-      </h1>
-    </div>
+  <div class="mb-auto space-y-6">
+    <h1 class="text-base-300 font-medium">{{ title ?? 'Select & Upload Your Documents – We Support PDFs and Images' }}</h1>
 
-    <div class="font-tundora text-lg font-medium mb-6" v-if="uploadedFiles > 0">
-      Uploaded Files ({{ uploadedFiles }})
-    </div>
-
-    <FileUploader
-      v-model="bankStatement"
-      :icon="['far', 'cloud-arrow-up']"
-      placeholder="Upload your bank statement here"
-    />
-    <div class="mb-6" />
-    <FileUploader
-      v-model="drivingLicense"
-      :icon="['fal', 'id-card']"
-      placeholder="Upload your driver license here"
-      failed
-    />
+    <template v-for="file in accepts" :key="file.name">
+      <Separator class="font-semibold mb-1">{{  file.label ?? file.name  }}</Separator>
+      <FileUploader
+        :files="files === undefined ? null : files[file.name]"
+        :multiple="file.multiple"
+        :accept="file.extensions"
+        :icon="['far', 'cloud-arrow-up']"
+        :placeholder="`Upload your ${file.name} here`"
+        @changed="uploadedFiles => $emit('changed', uploadedFiles, file.name)"
+        class="!mt-1"
+      />
+    </template>
   </div>
-
-  <div class="mt-10 pb-5">
-    <Button class="w-full">Done</Button>
-    <Button class="w-full mt-5" is-outline>Skip for now</Button>
+  <div class="py-5">
+    <Button size="lg" class="w-full" @click="$emit('on:next')" :disabled="disabled">Next</Button>
   </div>
 </template>
 
 <script lang="ts" setup>
 import Button from '@/components/Form/Button.vue';
 import FileUploader from '@/components/Form/fileUploader/FileUploader.vue';
+import { computed } from 'vue';
+import Separator from '@/components/Separator.vue';
+import type { TempFile } from '@/models/file.ts';
+import { useAuthStore } from '@/stores/auth.ts';
 
-import type { TProfilePage } from '@/models/generic';
+defineEmits<{ (e: 'on:next'): void, (e: 'changed', fileList: TempFile[], name: string): void, }>();
+const props = defineProps<{
+  title?: string,
+  multiple?: boolean;
+  files?: Record<string, TempFile|TempFile[]>
+  accepts: { name: string; extensions: string; label?: string, optional: boolean, multiple: boolean }[]
+}>();
 
-import { ref, inject, computed } from 'vue';
-const bankStatement = ref<File | null>(null);
-const drivingLicense = ref<File | null>(null);
-const setPageDetail = inject('setPageDetail') as TProfilePage;
+const { profile } = useAuthStore();
+const disabled = computed(() => props.accepts.some(f => !f.optional && !profile.uploads[f.name]))
 
-const uploadedFiles = computed(() => {
-  let count = 0;
-  if (bankStatement.value !== null) {
-    count += 1;
-  }
-  if (drivingLicense.value !== null) {
-    count += 1;
-  }
-  return count;
-});
-
-setPageDetail('Almost done! Upload your files(2/2)', 100, 'banks');
 </script>

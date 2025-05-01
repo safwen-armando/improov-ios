@@ -7,39 +7,21 @@
           : 'By signing below, you agree to the terms and conditions of the platform agreement.'
       }}
     </h1>
-    <template v-if="w9Document === null && achDocument === null && agreementDocument === null">
+    <template v-if="contracts.length === 0">
       <div class="w-full h-full min-h-[30vh] flex justify-center items-center">
         <Loading />
       </div>
     </template>
     <template v-else>
-      <div
-        class="w-full h-full overflow-auto flex flex-col gap-5 items-center justify-center relative"
-      >
-        <template v-if="currentView === 'w9'">
+      <div :key="activeContractIndex" class="w-full h-full relative">
+        <template v-for="(contract, i) in [contracts[activeContractIndex]]" :key="i">
           <PdfViewer
             cancel-text="Edit"
-            :src="w9Document"
+            :busy-on-confirm="false"
+            :confirm-text="contract.require_sign ? 'Sign &amp; Continue' : 'Continue'"
+            :src="contracts[activeContractIndex].url"
             @on:cancel="emit('on:edit')"
-            @on:confirm="switchView"
-          />
-        </template>
-        <template v-if="currentView === 'ach'">
-          <PdfViewer
-            cancel-text="Edit"
-            confirm-text="Sign &amp; Submit"
-            :src="achDocument"
-            @on:cancel="emit('on:edit')"
-            @on:confirm="signatureEl.openModal"
-          />
-        </template>
-        <template v-if="currentView === 'platform-agreement'">
-          <PdfViewer
-            cancel-text="Decline"
-            confirm-text="Accept"
-            :src="agreementDocument"
-            @on:cancel="emit('on:edit')"
-            @on:confirm="signatureEl.openModal"
+            @on:confirm="handleConfirm"
           />
         </template>
       </div>
@@ -56,46 +38,41 @@ import SignatureModal from '@/components/signature/SignatureModal.vue'
 import PdfViewer from '@/components/PdfViewer.vue'
 import type { UserResponseInterface } from '@/models/user.ts'
 import { useAuthStore } from '@/stores/auth.ts'
+import type { IContractTemplate } from '@/models/contractTemplate.ts';
 
-const achDocument = ref<string | null>(null);
-const w9Document = ref<string | null>(null);
-const agreementDocument = ref<string | null>(null);
-const currentView = ref<'ach' | 'w9' | 'platform-agreement'>('w9');
+const emit = defineEmits<{ (e: 'on:next'): void; (e: 'on:edit'): void }>();
+interface IContract { name: string; url: string; require_sign: boolean }
+const contracts = ref<IContract[]>([]);
+const activeContractIndex = ref<number>(0);
 const store = useAuthStore();
 const profile = store.profile as UserResponseInterface;
-const emit = defineEmits<{ (e: 'on:next'): void; (e: 'on:edit'): void }>();
 const signatureEl = ref<typeof SignatureModal>(SignatureModal);
 
-if (profile.role === 'operator') {
-  axios
-    .post('user/contract-preview/platform-agreement', profile)
-    .then(({ data }) => (agreementDocument.value = data))
-    .catch((error) => {
-      // Got here
-      console.error(error);
-    });
-  currentView.value = 'platform-agreement';
-} else {
-  axios.post('user/contract-preview/w9?', profile).then(({ data }) => (w9Document.value = data));
-  axios.post('user/contract-preview/ach', profile).then(({ data }) => (achDocument.value = data));
-}
 
-function switchView() {
-  // scroll to top
-  window.scrollTo(0, 0);
-  if (profile.role === 'operator') {
-    currentView.value = 'platform-agreement';
+axios.get(`contract-templates?role=${profile.role}`).then(async ({ data }: { data: IContractTemplate[]}) => {
+  for (const { name, signature_placements } of data) {
+    axios.post(`user/contract-preview/${encodeURIComponent(name)}`, profile).then(response => {
+      contracts.value.push({ name, url: response.data, require_sign: signature_placements !== null })
+    });
+  }
+});
+
+function handleConfirm() {
+  const contract = contracts.value[activeContractIndex.value];
+  if (contract.require_sign && !profile.signature) {
+    signatureEl.value.openModal();
+    return;
+  }
+
+  if (contracts.value.length === activeContractIndex.value + 1) {
+    emit('on:next');
   } else {
-    currentView.value = currentView.value === 'ach' ? 'w9' : 'ach';
+    activeContractIndex.value += 1;
   }
 }
 
 async function sign(data: { initial: string; signature: string }) {
-  if (profile.role === 'operator') {
-    store.setSignature(data.signature, [agreementDocument.value as string]);
-  } else {
-    store.setSignature(data.signature, [w9Document.value as string, achDocument.value as string]);
-  }
-  emit('on:next');
+  store.setSignature(data.signature, data.initial);
+  handleConfirm();
 }
 </script>

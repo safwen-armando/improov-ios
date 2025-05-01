@@ -13,7 +13,6 @@ import {
   faCircleMinus,
   faCirclePlus,
   faEnvelope,
-  faFiles,
   faFolderClosed,
   faGaugeLow,
   faHashtag,
@@ -38,7 +37,7 @@ import {
   faTimesCircle,
   faUserHelmetSafety,
   faFileInvoiceDollar,
-  faHouse
+  faHouse, faFile, faTrashCan
 } from '@fortawesome/pro-light-svg-icons';
 
 import {
@@ -107,7 +106,6 @@ export default [
   faBookOpen,
   faCamera,
   faFolderClosed,
-  faFiles,
   faHashtag,
   farCircleXmark,
   faGaugeLow,
@@ -136,5 +134,7 @@ export default [
   faUserSolid,
   faFileInvoiceSolid,
   faCalendarSolid,
-  faCaretDown
+  faCaretDown,
+  faFile,
+  faTrashCan
 ];

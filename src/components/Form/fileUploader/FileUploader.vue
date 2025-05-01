@@ -1,160 +1,106 @@
 <template>
   <div class="relative">
-    <input type="file" :accept="accept" class="hidden" ref="fileUploader" @change="handleImageUpload" />
-    <div v-if="uploaderStatus === COMPLETED && fileInfo" class="rounded-lg bg-white p-3">
-      <div class="flex gap-2">
-        <font-awesome-icon :icon="['fal', 'files']" class="flex-shrink-0 size-4 text-primary-800 pt-1" />
-        <div class="md:flex w-full">
-          <div class="md:w-2/3">
-            <div class="text-xs text-primary-800 font-semibold mb-1">
-              {{ fileInfo.fullName }}
-            </div>
-            <div class="text-black text-xs">
-              {{ fileInfo.fileName }} | {{ fileInfo.size }} |
-              {{ fileInfo.fileExtension }}
-            </div>
-            <div class="text-xs">
-              Uploaded on {{ fileInfo.date }} at
-              {{ fileInfo.time }}
-            </div>
-          </div>
-          <div class="text-right md:w-1/3 my-auto">
-            <Popper placement="auto-start">
-              <Button is-outline class="py-1 text-xs"> Replace </Button>
-              <template #content="{ close }">
-                <UploadingOptions @on-select-option="handleFileUploaderTypeSelect($event, close)" />
-              </template>
-            </Popper>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div v-else-if="uploaderStatus === FAILED" class="relative flex w-full justify-center select-none text-center">
-      <div
-        class="h-32 w-full border border-dashed relative rounded-xl flex items-center justify-center flex-col gap-1 cursor-pointer border-red-350 bg-red-75"
-      >
-        <font-awesome-icon
-          :icon="['far', 'circle-xmark']"
-          fill="text-primary-500"
-          color="red"
-          class="flex-shrink-0 size-11 text-red-350 my-2"
-        />
-
-        <div class="text-red-350">Selected file exceeds limit(286MB)</div>
-
-        <Popper placement="auto-start">
-          <span class="text-blue-500 mb-1">Select a new file</span>
-          <template #content="{ close }">
-            <UploadingOptions @on-select-option="handleFileUploaderTypeSelect($event, close)" />
-          </template>
-        </Popper>
-      </div>
-    </div>
-    <div v-else class="relative flex justify-center select-none">
-      <Popper class="w-full" placement="auto" offset-distance="-100px">
-        <div
-          class="h-32 w-full border border-dashed relative rounded-xl flex items-center border-primary-800 bg-white justify-center flex-col gap-1 cursor-pointer text-center"
-          :class="{
-            'shadow-xl shadow-primary-500/50': uploaderStatus === ACTIVATED || uploaderStatus === STARTED
-          }"
-        >
-          <font-awesome-icon :icon="icon" fill="text-primary-500" class="flex-shrink-0 size-16 !text-primary-800" />
-          <div v-if="!uploadedFile" class="text-primary-800">
-            {{ placeholder }}
-          </div>
-          <div v-else-if="uploaderStatus === STARTED && uploadedFile">
-            <div class="my-1 font-semibold">
-              Uploading <span class="text-black"> {{ uploadedFile.name }}</span>
-            </div>
-            <ProgressBar max="100" :value="progress" class="my-1" />
-          </div>
+    <input type="file" :accept="accept" :multiple="multiple" class="hidden" ref="input" @change="handleImageUpload" />
+    <!-- File Uploading Progress Form -->
+    <div class="flex flex-col bg-white border border-gray-200 shadow-2xs rounded-xl dark:bg-neutral-800 dark:border-neutral-700">
+      <Popper v-if="Object.keys(uploads).length === 0" class="w-full" placement="auto" offset-distance="-100px">
+        <div class="py-3 w-full cursor-pointer text-center">
+          <FontAwesomeIcon :icon="icon" fill="text-primary-500" class="flex-shrink-0 size-8 !text-primary-800" />
+          <div class="text-primary-800">{{ placeholder }}</div>
         </div>
         <template #content="{ close }">
           <UploadingOptions @on-select-option="handleFileUploaderTypeSelect($event, close)" />
         </template>
       </Popper>
+      <div v-else class="p-4 md:p-5 space-y-7">
+        <div v-for="(tmpFile, name) in uploads" :key="name">
+          <!-- Uploading File Content -->
+          <div class="mb-2 flex justify-between items-center">
+            <div class="flex items-center gap-x-3">
+                <span class="size-8 flex justify-center items-center border border-gray-200 text-gray-500 rounded-lg dark:border-neutral-700 dark:text-neutral-500">
+                  <FontAwesomeIcon icon="fa-light fa-file" class="shrink-0 size-5" />
+                </span>
+              <div>
+                <p
+                  class="text-sm font-medium text-gray-800 dark:text-white"
+                  :class="{'!text-red-600': tmpFile.error !== undefined}"
+                >
+                  {{ name }}
+                </p>
+                <p class="text-xs text-gray-500 dark:text-neutral-500">
+                  {{ tmpFile.size === undefined ? 'Uploading...' : (tmpFile.size / 1024).toFixed(2).concat(' KB') }}
+                </p>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-x-2">
+              <button
+                type="button"
+                class="relative text-gray-500 hover:text-red-500 focus:outline-hidden focus:text-red-800"
+                @click="remove(name)"
+              >
+                <FontAwesomeIcon icon="fa-light fa-trash-can" class="shrink-0 size-4" />
+                <span class="sr-only">Delete</span>
+              </button>
+            </div>
+          </div>
+          <!-- End Uploading File Content -->
+
+          <!-- Progress Bar -->
+          <ProgressBar :percentage="tmpFile.progress ?? 100" :fill="tmpFile.error ? 'red-600' : void 0" />
+          <!-- End Progress Bar -->
+        </div>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
-import {
-  UPLOADING_STATUS,
-  type FileDataType,
-  type FileUploaderInterface,
-  FILE_UPLOADER_OPTIONS
-} from '@/models/fileUploader';
-import Button from '@/components/Form/Button.vue';
-import ProgressBar from '@/components/ProgressBar.vue';
+import { reactive, type Ref, useTemplateRef } from 'vue';
+import { type FileUploaderInterface, FILE_UPLOADER_OPTIONS } from '@/models/fileUploader';
 
-import { formatDate, getFormattedTime } from '@/helpers/dateFormat';
 import Popper from 'vue3-popper';
 import UploadingOptions from '@/components/Form/fileUploader/UploadingOptions.vue';
 import { Camera, CameraResultType, CameraSource, CameraDirection } from '@capacitor/camera';
-const { PENDING, ACTIVATED, STARTED, COMPLETED, FAILED } = UPLOADING_STATUS;
-const uploaderStatus = ref<string>(PENDING);
-const fileUploader = ref<HTMLInputElement | null>(null);
-const progress = ref<number>(25);
-const interval = ref<number>(0);
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import ProgressBar from '@/components/ProgressBar.vue';
+import axios from 'axios';
+import { e } from '@/models/lang.ts';
+import { dataURItoFile, type TempFile } from '@/models/file.ts';
+
 const emit = defineEmits<{
-  (event: 'update:modelValue', value: File | null): void;
-}>();
+  (e: 'changed', fileList: TempFile[]): void,
+}>()
+
 const props = withDefaults(
   defineProps<{
-    modelValue: File | null;
     accept?: string;
     icon?: string[];
+    files?: TempFile|TempFile[];
     placeholder?: string;
-    failed?: boolean;
+    multiple?: boolean
   }>(),
   {
-    accept: '*',
+    accept: 'image/jpeg,image/png,image/gif,image/webp,image/svg+xml,image/bmp,image/tiff,application/pdf',
     icon: () => ['far', 'cloud-arrow-up'],
     placeholder: 'Upload your file here',
-    failed: false
+    files: null,
   }
 );
-const uploadedFile = computed({
-  get() {
-    return props.modelValue;
-  },
-  set(newData: File | null) {
-    emit('update:modelValue', newData);
-  }
-});
-const fileInfo = computed((): FileDataType | null => {
-  if (uploadedFile.value) {
-    const { name = '', size, lastModified } = uploadedFile.value;
-    const lastModifiedDate = new Date(lastModified);
-    const parsedSize = (size / 1024).toFixed(2);
-    const nameParts = name.split('.');
-    const fileExtension = nameParts.pop() || '';
-    const fileName = nameParts.join('.');
-    return {
-      fullName: name,
-      size: `${parsedSize} MB`,
-      fileName,
-      fileExtension,
-      date: formatDate(lastModifiedDate),
-      time: getFormattedTime(lastModifiedDate)
-    };
-  }
-  return null;
-});
-const handleFileUploaderTypeSelect = async (selectedOption: FileUploaderInterface, close: () => void) => {
-  uploaderStatus.value = STARTED;
+
+const model = defineModel<TempFile|TempFile[]|undefined>({ default: null });
+const inputElement = useTemplateRef('input') as Ref<HTMLInputElement>;
+const uploads = reactive<Record<string, TempFile>>({});
+
+if (props.files !== null) {
+  (props.multiple ? props.files : [props.files]).forEach((file: TempFile) => uploads[file.name] = file);
+}
+
+async function handleFileUploaderTypeSelect(selectedOption: FileUploaderInterface, close: () => void): void {
   const { type } = selectedOption;
   const { FILES, PHOTO_ALBUMS, TAKE_PHOTO } = FILE_UPLOADER_OPTIONS;
   if (type === PHOTO_ALBUMS || type === FILES) {
-    progress.value = 25;
-    if (fileUploader.value) {
-      uploadedFile.value = null;
-      fileUploader.value.value = '';
-      fileUploader.value.click();
-    }
+    inputElement.value.click();
   } else if (type === TAKE_PHOTO) {
-    uploadedFile.value = null;
     const image = await Camera.getPhoto({
       quality: 90,
       allowEditing: false,
@@ -163,41 +109,62 @@ const handleFileUploaderTypeSelect = async (selectedOption: FileUploaderInterfac
       direction: CameraDirection.Rear
       // saveToGallery: true
     });
-    const file = new File([image.base64String || ''], `${Date.now()}.${image.format}`);
-    uploadedFile.value = file;
-    progress.value = 25;
-    interval.value = setInterval(() => {
-      progress.value += 25;
-      if (progress.value >= 100) {
-        clearInterval(interval.value);
-        if (props.failed) {
-          uploaderStatus.value = FAILED;
-        } else {
-          uploaderStatus.value = COMPLETED;
-        }
-      }
-    }, 1000);
+
+    uploadedFiles([dataURItoFile(image.base64String, `${Date.now()}.${image.format}`)])
   }
   close();
-};
-const handleImageUpload = (event: Event) => {
+}
+
+function handleImageUpload(event: Event): void {
   const target = event.target as HTMLInputElement;
   const files = target.files as FileList;
   if (files.length) {
-    uploadedFile.value = files[0];
+    uploadedFiles(files);
   }
-  interval.value = setInterval(() => {
-    progress.value += 25;
-    if (progress.value >= 100) {
-      clearInterval(interval.value);
-      if (props.failed) {
-        uploaderStatus.value = FAILED;
-      } else {
-        uploaderStatus.value = COMPLETED;
+}
+
+function uploadedFiles(files: FileList|File[]) {
+  const form = new FormData();
+  for (const file of files) {
+    form.append('files[]', file);
+    fakeProgress(file.name);
+  }
+
+  axios.postForm('file-upload', form).then(({ data }) => {
+    for (const [name, value] of Object.entries(data)) {
+      uploads[name] = Object.assign({}, value, { progress: 100});
+    }
+
+    emit('changed', props.multiple ? Object.values(data) : Object.values(data)[0]);
+    model.value = data;
+  }).catch(error => {
+    for (const [name, value] of Object.entries(uploads)) {
+      if (value.progress !== 100) {
+        uploads[name].error = error.response.data.message ?? e('retryable-error');
       }
     }
-  }, 1000);
-};
+  });
+}
+
+function fakeProgress(name: string) {
+  if (uploads[name] === undefined) {
+    uploads[name] = { progress: 5 };
+    const interval = setInterval(() => {
+      // We guess, upload will be done before this progress gets to 95 but if it didn't
+      // we want to stop the progress at 95 that way user to assume it's done when it gets to 100
+      if ((uploads[name].progress += Math.floor(Math.random() * 10)) >= 90 || (uploads[name].error)) {
+        clearInterval(interval);
+      }
+    }, 1000)
+  }
+}
+
+function remove(name: string) {
+  delete uploads[name];
+
+  emit('changed', props.multiple ? Object.values(uploads) : Object.values(uploads)[0]);
+  model.value = uploads;
+}
 </script>
 
 <style lang="scss" scoped>
