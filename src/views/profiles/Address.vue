@@ -2,7 +2,7 @@
   <div class="mb-auto">
     <div class="my-4">
       <h1 class="text-base-300 font-medium text-sm sm:text-base">
-        Share your address with us, and we'll match you with projects nearby.
+        Share your home address with us, and we'll match you with projects nearby.
       </h1>
     </div>
     <div ref="formContainer">

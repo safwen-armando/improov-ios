@@ -78,6 +78,9 @@ export const useAuthStore = defineStore('auth', () => {
     setHomeAddress: (homeAddress: IAddress) => {
       profile.value.home_address = homeAddress;
     },
+    setMailingAddress: (mailingAddress: IAddress) => {
+      profile.value.mailing_address = mailingAddress;
+    },
     setUpload: (name: string, files: TempFile | TempFile[]) => {
       profile.value.uploads[name] = files;
     },

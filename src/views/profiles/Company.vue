@@ -74,9 +74,7 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import type { BusinessInterface, UserInterface } from '@/models/user';
 import InfoBox from '@/components/InfoBox.vue';
 import axios from 'axios';
-import { useRouter } from 'vue-router';
-import contractor from '@/router/contractor.ts';
-
+let validator: FormValidator;
 const emit = defineEmits<{ (e: 'on:next'): void }>();
 const store = useAuthStore();
 const alert = inject('alert') as TAlert;

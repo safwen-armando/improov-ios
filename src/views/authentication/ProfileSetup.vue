@@ -26,15 +26,16 @@
       <div class="flex flex-col justify-between h-[calc(100vh-250px)] sm:h-[calc(100vh-300px)] text-sm sm:text-base">
         <Role v-if="pageIndex === 0" @on:next="onNext" />
         <Address v-else-if="pageIndex === 5" @on:next="onNext" />
-        <DocumentSignScreen v-else-if="pageIndex === 7" @on:next="onNext" @on:edit="backClick" />
-        <ReviewScreen v-else-if="pageIndex === 8" @on:next="onNext" @on:edit="backClick" />
-        <ProfileComplete v-else-if="pageIndex === 10" @on:next="onNext" />
+        <MailingAddress v-else-if="pageIndex === 6" @on:next="onNext" />
+        <DocumentSignScreen v-else-if="pageIndex === 8" @on:next="onNext" @on:edit="backClick" />
+        <ReviewScreen v-else-if="pageIndex === 9" @on:next="onNext" @on:edit="backClick" />
+        <ProfileComplete v-else-if="pageIndex === 11" @on:next="onNext" />
         <template v-if="profile.role === 'operator'">
           <Company v-if="pageIndex === 1" @on:next="onNext" />
           <PersonalInfo v-else-if="pageIndex === 2" @on:next="onNext" />
           <Experience v-else-if="pageIndex === 3" @on:next="onNext" />
-          <InvestmentRange v-else-if="pageIndex === 6" @on:next="onNext" />
-          <OperatorDocuments v-else-if="pageIndex === 9" @on:next="onNext" />
+          <InvestmentRange v-else-if="pageIndex === 7" @on:next="onNext" />
+          <OperatorDocuments v-else-if="pageIndex === 10" @on:next="onNext" />
         </template>
         <template v-else-if="profile.role === 'contractor'">
           <Trade v-if="pageIndex === 1" @on:next="onNext" />
@@ -47,8 +48,8 @@
             <BusinessType v-if="profile.business?.name" @on:next="onNext" />
             <Address v-else @on:next="onNext" />
           </template>
-          <BankSetup v-else-if="pageIndex === 6" @on:next="onNext" />
-          <BankAddress v-else-if="pageIndex === 7" @on:next="onNext" />
+          <BankSetup v-else-if="pageIndex === 7" @on:next="onNext" />
+          <BankAddress v-else-if="pageIndex === 8" @on:next="onNext" />
         </template>
       </div>
     </div>
@@ -82,33 +83,34 @@ import ReviewScreen from '@/views/profiles/ReviewScreen.vue';
 import OperatorDocuments from '@/views/profiles/OperatorDocuments.vue';
 import BankSetup from '@/views/profiles/BankSetup.vue';
 import BankAddress from '@/views/profiles/BankAddress.vue';
+import MailingAddress from '@/views/profiles/MailingAddress.vue';
 const pageMeta: {
   index: number;
   role: string | null;
   title: string | (() => string);
   progress: number;
 }[] = [
-  { index: 0, role: null, title: 'Tell us a little bit about yourself', progress: 15 },
-
-  { index: 1, role: 'operator', title: "Let's finish setting up your profile", progress: 30 },
-  { index: 2, role: 'operator', title: 'Just a few more things', progress: 45 },
-  { index: 3, role: 'operator', title: "Let's hear about your experience", progress: 60 },
+  { index: 0, role: null, title: 'Tell us a little bit about yourself', progress: 10 },
+  { index: 1, role: 'operator', title: "Let's finish setting up your profile", progress: 20 },
+  { index: 2, role: 'operator', title: 'Just a few more things', progress: 30 },
+  { index: 3, role: 'operator', title: "Let's hear about your experience", progress: 40 },
   {
     index: 4,
     role: 'contractor',
     title: 'Tell us more about your business',
-    progress: 65
+    progress: 50
   },
-  { index: 5, role: null, title: "Let's Get Local", progress: 75 },
-  { index: 6, role: null, title: 'Investment Range', progress: 80 },
-  { index: 7, role: null, title: 'Preparing contract', progress: 85 },
-  { index: 8, role: 'operator', title: 'Please review the platform agreement.', progress: 90 },
+  { index: 5, role: null, title: "Let's Get Local: Home Address", progress: 60 },
+  { index: 6, role: null, title: 'Mailing Address', progress: 70 },
+  { index: 7, role: null, title: 'Investment Range', progress: 80 },
+  { index: 8, role: null, title: 'Preparing contract', progress: 90 },
+  { index: 9, role: 'operator', title: 'Please review the platform agreement.', progress: 95 },
   { index: 8, role: null, title: 'Review your ACH and W9 details before signing', progress: 90 },
-  { index: 9, role: 'operator', title: 'Upload Operator Documents', progress: 100 },
+  { index: 10, role: 'operator', title: 'Upload Operator Documents', progress: 100 },
 
-  { index: 1, role: 'contractor', title: 'Which area are you specialized in?', progress: 30 },
-  { index: 2, role: 'contractor', title: 'Please select one of the below', progress: 45 },
-  { index: 3, role: 'contractor', title: dynamicMetaTitle, progress: 60 }
+  { index: 1, role: 'contractor', title: 'Which area are you specialized in?', progress: 20 },
+  { index: 2, role: 'contractor', title: 'Please select one of the below', progress: 30 },
+  { index: 3, role: 'contractor', title: dynamicMetaTitle, progress: 40 }
 ];
 
 const processing = ref<boolean>(false);
@@ -132,20 +134,6 @@ function dynamicMetaTitle(): string {
   return profile.business?.name === null ? 'Just a few more things' : "Let's finish setting up your profile";
 }
 
-function base64ToFile(base64: string, filename: string, mimeType: string): File {
-  const arr = base64.split(',');
-  const mime = mimeType || arr[0].match(/:(.*?);/)?.[1] || 'image/png';
-  const bstr = atob(arr[1]);
-  let n = bstr.length;
-  const u8arr = new Uint8Array(n);
-
-  while (n--) {
-    u8arr[n] = bstr.charCodeAt(n);
-  }
-
-  return new File([u8arr], filename, { type: mime });
-}
-
 function onNext(): void {
   clearError();
   if (processing.value) return;
@@ -164,7 +152,7 @@ function onNext(): void {
     }
   }
 
-  if (pageIndex.value === 9) {
+  if (pageIndex.value === 10) {
     axios
       .post('/auth/register', profile)
       .then(({ data }) => store.login(data))
