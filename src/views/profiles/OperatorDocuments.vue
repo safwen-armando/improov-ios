@@ -1,19 +1,31 @@
 <template>
-  <FileUpload @changed="setFileUpload" :accepts="accepts" :files="store.profile.uploads" @on:next="$emit('on:next')" />
+  <div v-if="accepts === null" class="w-full h-full min-h-[30vh] flex justify-center items-center">
+    <Loading />
+  </div>
+  <FileUpload
+    v-else
+    @changed="setFileUpload"
+    :accepts="accepts"
+    :files="store.profile.uploads"
+    @on:next="$emit('on:next')"
+  />
 </template>
 
 <script lang="ts" setup>
 import FileUpload from '@/views/profiles/FileUpload.vue';
 import type { TempFile } from '@/models/file.ts';
 import { useAuthStore } from '@/stores/auth.ts';
+import axios from 'axios';
+import { ref } from 'vue';
+import Loading from '@/components/Loading.vue';
 
 defineEmits<{ (e: 'on:next'): void }>();
-const store = useAuthStore();
-const accepts = [
-  {name: 'proof-of-funds', multiple: true, label: 'Upload Proof of Funds / Pre-Approval Letter'},
-  {name: 'certificate-of-formation', label: 'Upload Certificate of Formation'},
-  {name: 'operating-agreement', label: 'Upload Operating Agreement' },
-]
+const store   = useAuthStore();
+const accepts = ref<{ name: string }[]>(null);
+
+axios.get(`contract-templates?upload_stage=post-register&role=${store.profile.role}&domain_id=${store.profile.domain_id}`)
+     .then(({ data }) => accepts.value = data.map(({ name }) => ({ name })));
+
 function setFileUpload(file: TempFile, name: string): void {
   store.setUpload(name, file);
 }

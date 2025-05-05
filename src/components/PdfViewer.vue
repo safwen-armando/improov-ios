@@ -65,7 +65,7 @@ defineExpose({ addNewSource });
 </script>
 
 <template>
-  <Overlay>
+  <Overlay v-if="pdfs.length > 0">
     <div class="bg-white h-screen z-[12]" @click.stop>
       <div class="text-base font-bold w-full left-0 right-0 top-0 flex items-center justify-between">
         <Button

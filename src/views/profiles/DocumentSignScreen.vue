@@ -3,8 +3,8 @@
     <h1 class="text-base-300 font-medium text-sm sm:text-base">
       {{
         profile.role === 'contractor'
-          ? 'Make sure the following information is correct. If you need to make changes, click the edit button.'
-          : 'By signing below, you agree to the terms and conditions of the platform agreement.'
+        ? 'Make sure the following information is correct. If you need to make changes, click the edit button.'
+        : 'By signing below, you agree to the terms and conditions of the platform agreement.'
       }}
     </h1>
     <template v-if="contracts.length === 0">
@@ -31,31 +31,38 @@
   <SignatureModal ref="signatureEl" type="signature" title="Signature Modal" @on:confirm="sign" />
 </template>
 <script lang="ts" setup>
-import { ref } from 'vue'
-import axios from 'axios'
-import Loading from '@/components/Loading.vue'
-import SignatureModal from '@/components/signature/SignatureModal.vue'
-import PdfViewer from '@/components/PdfViewer.vue'
-import type { UserResponseInterface } from '@/models/user.ts'
-import { useAuthStore } from '@/stores/auth.ts'
+import { ref } from 'vue';
+import axios from 'axios';
+import Loading from '@/components/Loading.vue';
+import SignatureModal from '@/components/signature/SignatureModal.vue';
+import PdfViewer from '@/components/PdfViewer.vue';
+import type { UserResponseInterface } from '@/models/user.ts';
+import { useAuthStore } from '@/stores/auth.ts';
 import type { IContractTemplate } from '@/models/contractTemplate.ts';
 
 const emit = defineEmits<{ (e: 'on:next'): void; (e: 'on:edit'): void }>();
-interface IContract { name: string; url: string; require_sign: boolean }
-const contracts = ref<IContract[]>([]);
+
+interface IContract {
+  name: string;
+  url: string;
+  require_sign: boolean;
+}
+
+const contracts           = ref<IContract[]>([]);
 const activeContractIndex = ref<number>(0);
-const store = useAuthStore();
-const profile = store.profile as UserResponseInterface;
-const signatureEl = ref<typeof SignatureModal>(SignatureModal);
+const store               = useAuthStore();
+const profile             = store.profile as UserResponseInterface;
+const signatureEl         = ref<typeof SignatureModal>(SignatureModal);
 
 
-axios.get(`contract-templates?role=${profile.role}`).then(async ({ data }: { data: IContractTemplate[]}) => {
-  for (const { name, signature_placements } of data) {
-    axios.post(`user/contract-preview/${encodeURIComponent(name)}`, profile).then(response => {
-      contracts.value.push({ name, url: response.data, require_sign: signature_placements !== null })
-    });
-  }
-});
+axios.get(`contract-templates?role=${profile.role}&domain_id=${profile.domain_id}`)
+     .then(async ({ data }: { data: IContractTemplate[] }) => {
+       for (const { name, signature_placements } of data) {
+         axios.post(`user/contract-preview/${encodeURIComponent(name)}`, profile).then(response => {
+           contracts.value.push({ name, url: response.data, require_sign: signature_placements !== null });
+         });
+       }
+     });
 
 function handleConfirm() {
   const contract = contracts.value[activeContractIndex.value];

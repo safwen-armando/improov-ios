@@ -26,18 +26,19 @@ import type { UserResponseInterface } from '@/models/user.ts';
 import type { IContractTemplate } from '@/models/contractTemplate.ts';
 import { useAuthStore } from '@/stores/auth.ts';
 
-const emit = defineEmits<{ (e: 'on:next'): void; (e: 'on:edit'): void }>();
-const store = useAuthStore();
-const loading = ref<boolean>(true);
-const profile = store.profile as UserResponseInterface;
+const emit      = defineEmits<{ (e: 'on:next'): void; (e: 'on:edit'): void }>();
+const store     = useAuthStore();
+const loading   = ref<boolean>(true);
+const profile   = store.profile as UserResponseInterface;
 const pdfViewer = useTemplateRef('pdf-viewer');
 
-axios.get(`contract-templates?role=${profile.role}`).then(async ({ data }: { data: IContractTemplate[]}) => {
-  for (const { name } of data) {
-    axios.post(`user/contract-preview/${encodeURIComponent(name)}`, profile).then(response => {
-      pdfViewer.value.addNewSource(response.data);
-      loading.value = false;
-    })
-  }
-});
+axios.get(`contract-templates?role=${profile.role}&domain_id=${profile.domain_id}`)
+     .then(async ({ data }: { data: IContractTemplate[] }) => {
+       for (const { name } of data) {
+         axios.post(`user/contract-preview/${encodeURIComponent(name)}`, profile).then(response => {
+           pdfViewer.value.addNewSource(response.data);
+           loading.value = false;
+         });
+       }
+     });
 </script>

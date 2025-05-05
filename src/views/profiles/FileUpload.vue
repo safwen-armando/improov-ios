@@ -9,7 +9,7 @@
         :multiple="file.multiple"
         :accept="file.extensions"
         :icon="['far', 'cloud-arrow-up']"
-        :placeholder="`Upload your ${file.name} here`"
+        :placeholder="`Click here to upload your ${file.name}`"
         @changed="uploadedFiles => $emit('changed', uploadedFiles, file.name)"
         class="!mt-1"
       />
