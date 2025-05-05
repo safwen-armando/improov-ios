@@ -3,7 +3,7 @@
     <div class="my-4">
       <h1 class="text-base-300 font-medium text-sm sm:text-base">You've built an amazing company, so show it off</h1>
     </div>
-    <div class="my-4">
+    <div class="my-4" v-if="isContractor">
       <InfoBox>
         This form is used to fill out W9 and ACH documents, which will be sent to the accounting department. Please
         carefully fill this form with the information you wish to be paid under.
@@ -65,14 +65,17 @@
 </template>
 <script lang="ts" setup>
 import Input from '@/components/Form/Input.vue';
-import { inject, reactive, ref } from 'vue';
+import { inject, onMounted, reactive, ref } from 'vue';
 import Button from '@/components/Form/Button.vue';
 import { useAuthStore } from '@/stores/auth';
 import type { TAlert } from '@/models/generic';
-import { validateInputs } from '@/middlewares/form';
+import { FormValidator, validateInputs } from '@/middlewares/form';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import type { BusinessInterface, UserInterface } from '@/models/user';
 import InfoBox from '@/components/InfoBox.vue';
+import axios from 'axios';
+import { useRouter } from 'vue-router';
+import contractor from '@/router/contractor.ts';
 
 const emit = defineEmits<{ (e: 'on:next'): void }>();
 const store = useAuthStore();
@@ -80,7 +83,9 @@ const alert = inject('alert') as TAlert;
 const formContainer = ref<HTMLDivElement | null>(null);
 const isContractor = store.profile.role === 'contractor';
 const user = store.user as UserInterface;
-
+const isProcessing = ref<boolean>(false);
+//@ts-ignore
+onMounted(() => (validator = new FormValidator(formContainer.value)));
 const formData = reactive<BusinessInterface>({
   name: null,
   license_number: null,
@@ -101,18 +106,22 @@ if (import.meta.env.VITE_DEBUG_MODE === 'true') {
   formData.business_type ??= 'sole_proprietor';
 }
 
-function submit() {
+function submit(): void {
   const error = validateInputs(formContainer.value as Element);
 
   if (error) {
     return alert(error);
   }
 
+  isProcessing.value = true;
   store.setBusiness(formData);
   if (formData.name) {
     store.setUser(Object.assign({}, user, { phone: null, ssn: null }));
   }
+  axios
+    .post('auth/validate?type=ein', store.profile)
+    .then(() => emit('on:next'))
+    .catch(() => (isProcessing.value = false));
 
-  emit('on:next');
 }
 </script>
