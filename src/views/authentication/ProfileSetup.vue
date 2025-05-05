@@ -23,7 +23,6 @@
           </div>
         </div>
       </div>
-
       <div class="flex flex-col justify-between h-[calc(100vh-250px)] sm:h-[calc(100vh-300px)] text-sm sm:text-base">
         <Role v-if="pageIndex === 0" @on:next="onNext" />
         <Address v-else-if="pageIndex === 5" @on:next="onNext" />
@@ -76,7 +75,7 @@ const { isNativeView, isWebView } = useDeviceDetection();
 
 import DocumentSignScreen from '@/views/profiles/DocumentSignScreen.vue';
 import { onMounted } from 'vue';
-import BusinessType from '../profiles/BusinessType.vue';
+import BusinessType from '@/views/profiles/BusinessType.vue';
 import type { UserResponseInterface } from '@/models/user.ts';
 import InvestmentRange from '@/views/profiles/InvestmentRange.vue';
 import ReviewScreen from '@/views/profiles/ReviewScreen.vue';
@@ -133,6 +132,20 @@ function dynamicMetaTitle(): string {
   return profile.business?.name === null ? 'Just a few more things' : "Let's finish setting up your profile";
 }
 
+function base64ToFile(base64: string, filename: string, mimeType: string): File {
+  const arr = base64.split(',');
+  const mime = mimeType || arr[0].match(/:(.*?);/)?.[1] || 'image/png';
+  const bstr = atob(arr[1]);
+  let n = bstr.length;
+  const u8arr = new Uint8Array(n);
+
+  while (n--) {
+    u8arr[n] = bstr.charCodeAt(n);
+  }
+
+  return new File([u8arr], filename, { type: mime });
+}
+
 function onNext(): void {
   clearError();
   if (processing.value) return;
@@ -152,12 +165,10 @@ function onNext(): void {
   }
 
   if (pageIndex.value === 9) {
-    processing.value = true;
     axios
-      .post('auth/register', profile)
+      .post('/auth/register', profile)
       .then(({ data }) => store.login(data))
       .catch(() => (processing.value = false));
-    return;
   }
 
   pageIndex.value += 1;

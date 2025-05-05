@@ -43,8 +43,8 @@ i18next.init({
         'invoices-desc': 'Your submitted invoices',
         'new-property-offer': 'You have a new property offer',
         'property-offer': 'Property Offer ({{ count }})',
-        'error-500':
-          "Sorry for the inconvenience. We're currently experiencing technical difficulties. Please try again later.",
+        'error-500': 'Sorry for the inconvenience. We\'re currently experiencing technical difficulties. Please try again later.',
+        'retryable-error': 'An error occurred. Please try again later.',
         'picture-space': 'Take pictures of {{ space }}',
         // 'scope-of-work': 'Scope of work',
         'tasks': 'Tasks',

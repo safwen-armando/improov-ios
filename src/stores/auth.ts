@@ -8,6 +8,7 @@ import {
 import { computed, ref } from 'vue';
 import type { IAddress } from '@/models/address';
 import type { TradeInterface } from '@/models/trade';
+import type { TempFile } from '@/models/file.ts';
 
 interface Token {
   type: string;
@@ -19,6 +20,7 @@ export interface IAuthStore {
   user: UserInterface | undefined;
   isAuthenticated: boolean;
   roleName: string | undefined | null;
+  domainId?: string | null,
   setUser: (response: UserResponseInterface) => UserResponseInterface;
   login: (token: Token) => void;
   logout: () => void;
@@ -26,16 +28,17 @@ export interface IAuthStore {
   requiresLicense: boolean;
   isContractor: boolean;
 }
+
 export const useAuthStore = defineStore('auth', () => {
   // @ts-ignore
-  const profile = ref<UserResponseInterface>({});
-  const user = computed<UserInterface | undefined>(() => profile.value?.user);
+  const profile         = ref<UserResponseInterface>({ uploads: {} });
+  const user            = computed<UserInterface | undefined>(() => profile.value?.user);
   const isAuthenticated = computed<boolean>(() => {
     return user.value !== undefined && user.value.id !== undefined;
   });
-  const roleName = computed<string | undefined | null>(() => profile.value?.role);
-  const isOperator = ref<boolean>(false);
-  const isContractor = ref<boolean>(false);
+  const roleName        = computed<string | undefined | null>(() => profile.value?.role);
+  const isOperator      = ref<boolean>(false);
+  const isContractor    = ref<boolean>(false);
   const requiresLicense = ref<boolean>(false);
 
   function login(token: Token): void {
@@ -72,30 +75,27 @@ export const useAuthStore = defineStore('auth', () => {
     setExperience: (experience: ExperienceInterface) => {
       profile.value.experience = experience;
     },
-    setProofOfFund: (proofOfFund: File) => {
-      profile.value.proof_of_fund = proofOfFund;
-    },
-    setCertificateOfFormation: (certificateOfFormation: File) => {
-      profile.value.certificate_of_formation = certificateOfFormation;
-    },
-    setOperatingAgreement: (operatingAgreement: File) => {
-      profile.value.operating_agreement = operatingAgreement;
-    },
     setHomeAddress: (homeAddress: IAddress) => {
       profile.value.home_address = homeAddress;
+    },
+    setUpload: (name: string, files: TempFile | TempFile[]) => {
+      profile.value.uploads[name] = files;
     },
     setInvestmentRange: (investmentRange: string) => {
       profile.value.investment_range = investmentRange;
     },
-    setSignature: (signature: string, contractPaths: string[]) => {
+    setSignature: (signature: string, initial: string) => {
       profile.value.signature = signature;
-      profile.value.contract_paths = contractPaths;
+      profile.value.initial   = initial;
+    },
+    setDomainId: (domainId: number) => {
+      profile.value.domain_id = domainId;
     },
     login,
     setProfile: (response: UserResponseInterface): UserResponseInterface => {
-      profile.value = response;
-      isOperator.value = response.role === 'operator';
-      isContractor.value = response.role === 'contractor';
+      profile.value         = response;
+      isOperator.value      = response.role === 'operator';
+      isContractor.value    = response.role === 'contractor';
       requiresLicense.value = response.trade?.requires_license === true;
 
       return response;

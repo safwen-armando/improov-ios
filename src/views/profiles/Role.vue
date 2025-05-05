@@ -45,6 +45,7 @@ const roles = [
 
 function submitRole(role: string): void {
   store.setRole(role);
+  store.setDomainId(2);
   emit('on:next');
 }
 </script>

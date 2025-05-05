@@ -10,17 +10,17 @@
       <div ref="accountTypeInput" class="mb-5 flex justify-start items-center gap-3 sm:gap-6 flex-wrap">
         <InputRadio
           required
-          v-for="(investmentRange, i) in investmentRanges"
+          v-for="(range, i) in investmentRanges"
           :key="`type-${i}`"
-          v-model="investment_range"
+          v-model="investmentRange"
           name="investment_range"
-          :value="investmentRange.value"
+          :value="range.value"
           :id="`input-${i}`"
           class="bg-white p-3 rounded-lg w-full"
         >
           <template #text>
             <label class="grow" :for="`input-${i}`">
-              <span class="block capitalize">{{ investmentRange.name }}</span>
+              <span class="block capitalize">{{ range.name }}</span>
             </label>
           </template>
         </InputRadio>
@@ -44,13 +44,8 @@ const store = useAuthStore();
 const alert = inject('alert') as TAlert;
 const formContainer = ref<HTMLDivElement | null>(null);
 const accountTypeInput = ref<HTMLInputElement | null>(null);
-const investment_range = ref<string>('');
-
-if (import.meta.env.VITE_DEBUG_MODE === 'true') {
-  investment_range.value = 'Between $25,000 to $40,000 cash investment per offer';
-}
-
-const investmentRanges = ref([
+const investmentRange  = ref<string>('');
+const investmentRanges = ref<{name: string; value: string}[]>([
   {
     name: 'Between $25,000 to $40,000 cash investment per offer',
     value: '25000-40000'
@@ -69,8 +64,13 @@ const investmentRanges = ref([
   }
 ]);
 
+
+if (import.meta.env.VITE_DEBUG_MODE === 'true') {
+  investmentRange.value = investmentRanges.value[0].value;
+}
+
 if (store.profile.investment_range) {
-  Object.assign(investment_range.value, store.profile.investment_range);
+  investmentRange.value = store.profile.investment_range
 }
 
 function submit() {
@@ -79,12 +79,12 @@ function submit() {
     return alert(error);
   }
 
-  if (investment_range.value === null) {
+  if (investmentRange.value === null) {
     accountTypeInput.value?.classList.add('error');
     return alert('Please select an investment_range');
   }
 
-  store.setInvestmentRange(investment_range.value);
+  store.setInvestmentRange(investmentRange.value);
   emit('on:next');
 }
 </script>
