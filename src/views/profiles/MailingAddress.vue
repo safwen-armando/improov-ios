@@ -22,9 +22,7 @@
 
       <div v-show="!formData.same_as_home" ref="formContainer">
         <Separator>OR</Separator>
-
-        <AddressForm @on:change="updateForm" :data="formData" />
-
+        <AddressForm @on:change="updateForm" :data="(({ same_as_home, ...o }) => o)(formData)" />
       </div>
     </div>
 

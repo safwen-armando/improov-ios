@@ -1,6 +1,6 @@
 <template>
   <div class="mb-auto">
-    <div class="my-4">
+    <div class="my-4" v-if="isContractor">
       <InfoBox>
         This form is used to fill out W9 and ACH documents, which will be sent to the accounting department. Please
         carefully fill this form with the information you wish to be paid under.
@@ -67,6 +67,7 @@ const store = useAuthStore();
 const user = store.user as UserInterface;
 const alert = inject('alert') as TAlert;
 const formContainer = ref<HTMLDivElement | null>(null);
+const isContractor = store.profile.role === 'contractor';
 const formData = reactive({
   phone: user.phone,
   ssn: user.ssn,

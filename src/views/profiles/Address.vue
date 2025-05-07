@@ -6,7 +6,7 @@
       </h1>
     </div>
     <div ref="formContainer">
-      <AddressForm @on:change="updateForm" :data="formData" />
+      <AddressForm @on:change="updateForm" :data="(({ same_as_home, ...o }) => o)(formData)" />
     </div>
   </div>
 
