@@ -26,13 +26,14 @@ const props = defineProps<{
 
 const page = ref<number>(1);
 const busy = ref<boolean>(false);
+// @ts-ignore
 const pdfs = ref<{ pdf: Ref<PDFDocumentLoadingTask>; pages: Ref<number> }[]>([]);
 const loadings = ref<Record<number, boolean>>({});
 const isLoading = computed<boolean>(() => Object.values(loadings.value).includes(true));
 
 if (props.src !== undefined) {
   const sources = Array.isArray(props.src) ? props.src : [props.src];
-  sources.forEach((source) => addNewSource(source, props.raw));
+  sources.forEach((source) => addNewSource(source as string, props.raw));
 }
 
 function move(forward: boolean) {
@@ -49,7 +50,7 @@ function addNewSource(source: string, isRaw: boolean = false): void {
     }
   });
 
-  pdfs.value.push({ pdf, pages });
+  pdfs.value.push({ pdf, pages: pages.value });
 }
 
 function confirm() {

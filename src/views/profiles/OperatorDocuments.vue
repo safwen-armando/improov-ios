@@ -6,7 +6,7 @@
     v-else
     @changed="setFileUpload"
     :accepts="accepts"
-    :files="store.profile.uploads"
+    :files="store.profile.uploads as Record<string, TempFile[]>"
     @on:next="$emit('on:next')"
   />
 </template>
@@ -21,13 +21,13 @@ import Loading from '@/components/Loading.vue';
 
 defineEmits<{ (e: 'on:next'): void }>();
 const store = useAuthStore();
-const accepts = ref<{ name: string }[]>(null);
+const accepts = ref<{ name: string }[]>([]);
 
 axios
   .get(`contract-templates?upload_stage=post-register&role=${store.profile.role}&domain_id=${store.profile.domain_id}`)
-  .then(({ data }) => (accepts.value = data.map(({ name }) => ({ name }))));
+  .then(({ data }) => (accepts.value = data.map(({ name }: { name: string }) => ({ name }))));
 
-function setFileUpload(file: TempFile, name: string): void {
-  store.setUpload(name, file);
+function setFileUpload(fileList: TempFile[], name: string): void {
+  store.setUpload(name, fileList);
 }
 </script>

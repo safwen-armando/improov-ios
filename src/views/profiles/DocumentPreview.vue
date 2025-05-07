@@ -42,7 +42,7 @@
   <SignatureModal ref="signatureEl" type="signature" title="Signature Modal" @on:confirm="sign" />
 </template>
 <script lang="ts" setup>
-import { ref, type UnwrapNestedRefs } from 'vue';
+import { ref } from 'vue';
 import axios from 'axios';
 import Loading from '@/components/Loading.vue';
 import SignatureModal from '@/components/signature/SignatureModal.vue';
@@ -58,10 +58,10 @@ const store = useAuthStore();
 const profile = store.profile as UserResponseInterface;
 const emit = defineEmits<{ (e: 'on:next'): void; (e: 'on:edit'): void }>();
 const signatureEl = ref<typeof SignatureModal>(SignatureModal);
-import { useRouter } from 'vue-router';
-import { CalendarEvent, type IView } from '@/components/Calendar/types.ts';
+// import { useRouter } from 'vue-router';
+// import { CalendarEvent, type IView } from '@/components/Calendar/types.ts';
 
-const router = useRouter();
+// const router = useRouter();
 const props = defineProps<{
   documentName: string;
 }>();

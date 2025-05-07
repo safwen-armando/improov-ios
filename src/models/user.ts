@@ -51,7 +51,7 @@ export interface UserResponseInterface {
   user: UserInterface;
   trade: TradeInterface | null;
   role: string | null;
-  domain_id: int | null;
+  domain_id: number | null;
   experience: ExperienceInterface | null;
   business: BusinessInterface | null;
   uploads: Record<string, TempFile | TempFile[]> | null;

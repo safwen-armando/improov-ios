@@ -35,9 +35,9 @@ const props = defineProps<{
   title?: string;
   multiple?: boolean;
   files?: Record<string, TempFile | TempFile[]>;
-  accepts: { name: string; extensions: string; label?: string; optional: boolean; multiple: boolean }[];
+  accepts: { name: string; extensions?: string; label?: string; optional?: boolean; multiple?: boolean }[];
 }>();
 
 const { profile } = useAuthStore();
-const disabled = computed(() => props.accepts.some((f) => !f.optional && !profile.uploads[f.name]));
+const disabled = computed(() => props.accepts.some((f) => !f.optional && !profile.uploads?.[f.name]));
 </script>

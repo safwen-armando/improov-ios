@@ -82,7 +82,7 @@ export const useAuthStore = defineStore('auth', () => {
       profile.value.mailing_address = mailingAddress;
     },
     setUpload: (name: string, files: TempFile | TempFile[]) => {
-      profile.value.uploads[name] = files;
+      profile.value.uploads![name] = files;
     },
     setInvestmentRange: (investmentRange: string) => {
       profile.value.investment_range = investmentRange;

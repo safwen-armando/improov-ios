@@ -79,7 +79,7 @@ const props = withDefaults(
   defineProps<{
     accept?: string;
     icon?: string[];
-    files?: TempFile | TempFile[];
+    files?: TempFile | TempFile[] | null;
     placeholder?: string;
     multiple?: boolean;
   }>(),
@@ -87,7 +87,7 @@ const props = withDefaults(
     accept: 'image/jpeg,image/png,image/gif,image/webp,image/svg+xml,image/bmp,image/tiff,application/pdf',
     icon: () => ['far', 'cloud-arrow-up'],
     placeholder: 'Upload your file here',
-    files: null
+    files: undefined
   }
 );
 
@@ -96,10 +96,12 @@ const inputElement = useTemplateRef('input') as Ref<HTMLInputElement>;
 const uploads = reactive<Record<string, TempFile>>({});
 
 if (props.files !== null) {
-  (props.multiple ? props.files : [props.files]).forEach((file: TempFile) => (uploads[file.name] = file));
+  ((props.multiple ? props.files : [props.files]) as TempFile[]).forEach(
+    (file: TempFile) => (uploads[file.name] = file)
+  );
 }
 
-async function handleFileUploaderTypeSelect(selectedOption: FileUploaderInterface, close: () => void): void {
+async function handleFileUploaderTypeSelect(selectedOption: FileUploaderInterface, close: () => void): Promise<void> {
   const { type } = selectedOption;
   const { FILES, PHOTO_ALBUMS, TAKE_PHOTO } = FILE_UPLOADER_OPTIONS;
   if (type === PHOTO_ALBUMS || type === FILES) {
@@ -114,7 +116,7 @@ async function handleFileUploaderTypeSelect(selectedOption: FileUploaderInterfac
       // saveToGallery: true
     });
 
-    uploadedFiles([dataURItoFile(image.base64String, `${Date.now()}.${image.format}`)]);
+    uploadedFiles([dataURItoFile(image.base64String as string, `${Date.now()}.${image.format}`)]);
   }
   close();
 }

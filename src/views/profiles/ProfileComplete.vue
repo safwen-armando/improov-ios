@@ -29,4 +29,7 @@
 <script lang="ts" setup>
 import Logo from '@/components/Logo.vue';
 import Button from '@/components/Form/Button.vue';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
 </script>

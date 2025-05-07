@@ -37,7 +37,7 @@ axios
   .then(async ({ data }: { data: IContractTemplate[] }) => {
     for (const { name } of data) {
       axios.post(`user/contract-preview/${encodeURIComponent(name)}`, profile).then((response) => {
-        pdfViewer.value.addNewSource(response.data);
+        pdfViewer.value?.addNewSource(response.data);
         loading.value = false;
       });
     }
