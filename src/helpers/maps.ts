@@ -16,6 +16,7 @@ const extractAddressComponent = (components: AddressComponent[], type: string): 
 
 export const formatAddress = (result: AddressResult) => {
   return {
+    street_number: extractAddressComponent(result.address_components, 'street_number'),
     route: extractAddressComponent(result.address_components, 'route'),
     city: extractAddressComponent(result.address_components, 'locality'),
     state: extractAddressComponent(result.address_components, 'administrative_area_level_1'),
