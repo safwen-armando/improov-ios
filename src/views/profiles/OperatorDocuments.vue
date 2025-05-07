@@ -20,11 +20,12 @@ import { ref } from 'vue';
 import Loading from '@/components/Loading.vue';
 
 defineEmits<{ (e: 'on:next'): void }>();
-const store   = useAuthStore();
+const store = useAuthStore();
 const accepts = ref<{ name: string }[]>(null);
 
-axios.get(`contract-templates?upload_stage=post-register&role=${store.profile.role}&domain_id=${store.profile.domain_id}`)
-     .then(({ data }) => accepts.value = data.map(({ name }) => ({ name })));
+axios
+  .get(`contract-templates?upload_stage=post-register&role=${store.profile.role}&domain_id=${store.profile.domain_id}`)
+  .then(({ data }) => (accepts.value = data.map(({ name }) => ({ name }))));
 
 function setFileUpload(file: TempFile, name: string): void {
   store.setUpload(name, file);

@@ -16,8 +16,8 @@ export interface IContractTemplate {
   domain_id: number;
   email_config: string;
   is_fillable: number;
-  created_at: string;  // ISO date string
-  updated_at: string;  // ISO date string
+  created_at: string; // ISO date string
+  updated_at: string; // ISO date string
   deleted_at: string | null;
   file: string | null;
 }

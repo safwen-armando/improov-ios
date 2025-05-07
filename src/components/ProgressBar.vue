@@ -40,7 +40,7 @@
                   [`${color.fill} text-white`]: highlight,
                   [`${color.bg} text-${fill}`]: !highlight
                 }"
-              >{{ i + 1 }}</span
+                >{{ i + 1 }}</span
               >
               <div :class="`text-monospace ${textClass}`">
                 {{ step }}

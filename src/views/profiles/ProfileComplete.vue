@@ -17,9 +17,7 @@
     </div>
     <div class="mb-5 mt-2">
       <!--      <Button size="lg" class="w-full" @click="() => router.push({ name: 'dashboard' })">Go to Dashboard</Button>-->
-      <Button size="lg" class="w-full" @click="() => router.push({ name: 'getting-started' })"
-        >Go back Home</Button
-      >
+      <Button size="lg" class="w-full" @click="() => router.push({ name: 'getting-started' })">Go back Home</Button>
     </div>
   </div>
 </template>
@@ -29,7 +27,6 @@
 }
 </style>
 <script lang="ts" setup>
-import Logo from '@/components/Logo.vue'
-import Button from '@/components/Form/Button.vue'
-
+import Logo from '@/components/Logo.vue';
+import Button from '@/components/Form/Button.vue';
 </script>

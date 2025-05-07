@@ -54,7 +54,7 @@ export interface UserResponseInterface {
   domain_id: int | null;
   experience: ExperienceInterface | null;
   business: BusinessInterface | null;
-  uploads: Record<string, TempFile|TempFile[]> | null;
+  uploads: Record<string, TempFile | TempFile[]> | null;
   mailing_address: IAddress | null;
   home_address: IAddress | null;
   bank_address: (IAddress & { same_as_home?: boolean }) | null;

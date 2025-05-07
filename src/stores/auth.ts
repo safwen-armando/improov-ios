@@ -20,7 +20,7 @@ export interface IAuthStore {
   user: UserInterface | undefined;
   isAuthenticated: boolean;
   roleName: string | undefined | null;
-  domainId?: string | null,
+  domainId?: string | null;
   setUser: (response: UserResponseInterface) => UserResponseInterface;
   login: (token: Token) => void;
   logout: () => void;
@@ -31,14 +31,14 @@ export interface IAuthStore {
 
 export const useAuthStore = defineStore('auth', () => {
   // @ts-ignore
-  const profile         = ref<UserResponseInterface>({ uploads: {} });
-  const user            = computed<UserInterface | undefined>(() => profile.value?.user);
+  const profile = ref<UserResponseInterface>({ uploads: {} });
+  const user = computed<UserInterface | undefined>(() => profile.value?.user);
   const isAuthenticated = computed<boolean>(() => {
     return user.value !== undefined && user.value.id !== undefined;
   });
-  const roleName        = computed<string | undefined | null>(() => profile.value?.role);
-  const isOperator      = ref<boolean>(false);
-  const isContractor    = ref<boolean>(false);
+  const roleName = computed<string | undefined | null>(() => profile.value?.role);
+  const isOperator = ref<boolean>(false);
+  const isContractor = ref<boolean>(false);
   const requiresLicense = ref<boolean>(false);
 
   function login(token: Token): void {
@@ -89,16 +89,16 @@ export const useAuthStore = defineStore('auth', () => {
     },
     setSignature: (signature: string, initial: string) => {
       profile.value.signature = signature;
-      profile.value.initial   = initial;
+      profile.value.initial = initial;
     },
     setDomainId: (domainId: number) => {
       profile.value.domain_id = domainId;
     },
     login,
     setProfile: (response: UserResponseInterface): UserResponseInterface => {
-      profile.value         = response;
-      isOperator.value      = response.role === 'operator';
-      isContractor.value    = response.role === 'contractor';
+      profile.value = response;
+      isOperator.value = response.role === 'operator';
+      isContractor.value = response.role === 'contractor';
       requiresLicense.value = response.trade?.requires_license === true;
 
       return response;

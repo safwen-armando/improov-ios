@@ -37,7 +37,10 @@ import {
   faTimesCircle,
   faUserHelmetSafety,
   faFileInvoiceDollar,
-  faHouse, faFile, faTrashCan, faBuilding
+  faHouse,
+  faFile,
+  faTrashCan,
+  faBuilding
 } from '@fortawesome/pro-light-svg-icons';
 
 import {
@@ -137,5 +140,5 @@ export default [
   faCaretDown,
   faFile,
   faTrashCan,
-  faBuilding,
+  faBuilding
 ];

@@ -3,19 +3,18 @@ export interface ITheme<T = string> {
   color: T;
 }
 
-
 export type PartialCalendarTitle = {
   id: number;
   name: string;
   trade_id: number;
   theme: ITheme;
-}
+};
 
 export type CalendarTitle = PartialCalendarTitle & {
   slug: string;
   domain_id: number;
   created_at: number;
-}
+};
 
 export interface IScopeOfWork {
   id: number;
