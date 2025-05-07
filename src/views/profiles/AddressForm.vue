@@ -130,8 +130,7 @@ const selectAddress = async (address: Record<string, string>) => {
     const state_id = stateOptions.value.find(
       (state) => state.label.toUpperCase() === address.state.toUpperCase()
     )?.value;
-
-    addressData.street_address = address.route;
+    addressData.street_address = `${address.street_number ? address.street_number + ' ' : ''} ${address.route}`;
     addressData.locality = address.city;
     addressData.state_id = state_id ? +state_id : null;
     addressData.zip = address.zip;
@@ -164,7 +163,7 @@ loader.importLibrary('places').then(() => {
 <style>
 /* Override Google's default autocomplete address list style */
 .pac-container {
-  @apply left-4 sm:left-10 min-w-max shadow-sm rounded-md !important;
+  @apply -ml-7 min-w-max shadow-sm rounded-md !important;
 }
 
 .pac-item {
