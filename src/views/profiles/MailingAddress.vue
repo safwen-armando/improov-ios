@@ -47,7 +47,7 @@ const store = useAuthStore()
 const alert = inject('alert') as TAlert
 const formContainer = ref<HTMLDivElement | null>(null)
 const formData = reactive<Partial<IAddress & { same_as_home: boolean }>>({
-  same_as_home: false,
+  same_as_home: true,
   street_address: '',
   route: '',
   route_type: '',
