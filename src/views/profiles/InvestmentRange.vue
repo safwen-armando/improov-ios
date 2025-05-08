@@ -44,8 +44,8 @@ const store = useAuthStore();
 const alert = inject('alert') as TAlert;
 const formContainer = ref<HTMLDivElement | null>(null);
 const accountTypeInput = ref<HTMLInputElement | null>(null);
-const investmentRange  = ref<string>('');
-const investmentRanges = ref<{name: string; value: string}[]>([
+const investmentRange = ref<string>('');
+const investmentRanges = ref<{ name: string; value: string }[]>([
   {
     name: 'Between $25,000 to $40,000 cash investment per offer',
     value: '25000-40000'
@@ -64,13 +64,12 @@ const investmentRanges = ref<{name: string; value: string}[]>([
   }
 ]);
 
-
 if (import.meta.env.VITE_DEBUG_MODE === 'true') {
   investmentRange.value = investmentRanges.value[0].value;
 }
 
 if (store.profile.investment_range) {
-  investmentRange.value = store.profile.investment_range
+  investmentRange.value = store.profile.investment_range;
 }
 
 function submit() {

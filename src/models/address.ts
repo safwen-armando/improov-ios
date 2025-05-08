@@ -43,6 +43,7 @@ export interface IAddress {
   zillow_link: string;
   google_link: string;
   realtor_link: string;
+  same_as_home?: boolean;
 }
 
 export interface IAddressWithImage extends IAddress {

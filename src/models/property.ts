@@ -31,7 +31,7 @@ export interface IOperatorRenovation extends IRenovation {
   purchase_price: number;
 }
 
-export type ContractDates = { start_at: string, end_at: string }
+export type ContractDates = { start_at: string; end_at: string };
 
 export interface IContractorRenovation extends IRenovation {
   job_days: Record<string, ContractDates>;
@@ -48,7 +48,7 @@ export type DailyScope = {
   renovation_id: number;
   address_raw: string;
   tasks: Record<CalendarTitleId, Record<DatePhaseAndTradeDayKey, SOW>>;
-}
+};
 
 export interface IRoomPictureRequirement {
   renovation_date: string;

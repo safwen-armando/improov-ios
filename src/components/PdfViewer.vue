@@ -15,7 +15,7 @@ const emit = defineEmits<{
 }>();
 
 const props = defineProps<{
-  src?: PDFSrc|PDFSrc[];
+  src?: PDFSrc | PDFSrc[];
   cancelText?: string;
   confirmText?: string;
   additionalButtonText?: string;
@@ -24,15 +24,16 @@ const props = defineProps<{
   busyOnConfirm?: boolean;
 }>();
 
-const page      = ref<number>(1);
-const busy      = ref<boolean>(false);
-const pdfs      = ref<{ pdf: Ref<PDFDocumentLoadingTask>, pages: Ref<number> }[]>([]);
-const loadings  = ref<Record<number, boolean>>({});
+const page = ref<number>(1);
+const busy = ref<boolean>(false);
+// @ts-ignore
+const pdfs = ref<{ pdf: Ref<PDFDocumentLoadingTask>; pages: Ref<number> }[]>([]);
+const loadings = ref<Record<number, boolean>>({});
 const isLoading = computed<boolean>(() => Object.values(loadings.value).includes(true));
 
 if (props.src !== undefined) {
   const sources = Array.isArray(props.src) ? props.src : [props.src];
-  sources.forEach(source => addNewSource(source, props.raw));
+  sources.forEach((source) => addNewSource(source as string, props.raw));
 }
 
 function move(forward: boolean) {
@@ -40,7 +41,7 @@ function move(forward: boolean) {
 }
 
 function addNewSource(source: string, isRaw: boolean = false): void {
-  const index = pdfs.value.length
+  const index = pdfs.value.length;
   const { pdf, pages } = usePDF(isRaw ? source : serviceUrl(`/stream-document/${source}`));
   loadings.value[index] = true;
   watch(pdf, (newPdf) => {
@@ -49,7 +50,7 @@ function addNewSource(source: string, isRaw: boolean = false): void {
     }
   });
 
-  pdfs.value.push({ pdf, pages });
+  pdfs.value.push({ pdf, pages: pages.value });
 }
 
 function confirm() {
@@ -94,7 +95,11 @@ defineExpose({ addNewSource });
         </Button>
       </div>
       <div class="h-screen mx-auto overflow-auto relative">
-        <div v-for="({ pdf, pages}, i) in pdfs" :key="i" :class="{'mb-10 shadow-lg border-2 mx-2 lg:mx-20': pdfs.length > 1 }">
+        <div
+          v-for="({ pdf, pages }, i) in pdfs"
+          :key="i"
+          :class="{ 'mb-10 shadow-lg border-2 mx-2 lg:mx-20': pdfs.length > 1 }"
+        >
           <div v-if="loadings[i]" class="absolute inset-0 flex items-center justify-center">
             <Loading />
           </div>

@@ -27,7 +27,7 @@ i18next.init({
         'project-revenue': 'Project Revenue',
         'interested': 'Interested',
         'profile': 'Profile',
-        'invoice-for': '{{ trade_name }}\'s tasks invoice', // e.g. Demolition's invoice
+        'invoice-for': "{{ trade_name }}'s tasks invoice", // e.g. Demolition's invoice
         'show-breakdown': 'Show Breakdown',
         'hide-breakdown': 'Hide Breakdown',
         'on-completion': 'On Completion',
@@ -43,7 +43,8 @@ i18next.init({
         'invoices-desc': 'Your submitted invoices',
         'new-property-offer': 'You have a new property offer',
         'property-offer': 'Property Offer ({{ count }})',
-        'error-500': 'Sorry for the inconvenience. We\'re currently experiencing technical difficulties. Please try again later.',
+        'error-500':
+          "Sorry for the inconvenience. We're currently experiencing technical difficulties. Please try again later.",
         'retryable-error': 'An error occurred. Please try again later.',
         'picture-space': 'Take pictures of {{ space }}',
         // 'scope-of-work': 'Scope of work',

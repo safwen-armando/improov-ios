@@ -2,7 +2,9 @@
   <div class="relative">
     <input type="file" :accept="accept" :multiple="multiple" class="hidden" ref="input" @change="handleImageUpload" />
     <!-- File Uploading Progress Form -->
-    <div class="flex flex-col bg-white border border-gray-200 shadow-2xs rounded-xl dark:bg-neutral-800 dark:border-neutral-700">
+    <div
+      class="flex flex-col bg-white border border-gray-200 shadow-2xs rounded-xl dark:bg-neutral-800 dark:border-neutral-700"
+    >
       <Popper v-if="Object.keys(uploads).length === 0" class="w-full" placement="auto" offset-distance="-100px">
         <div class="py-3 w-full cursor-pointer text-center">
           <FontAwesomeIcon :icon="icon" fill="text-primary-500" class="flex-shrink-0 size-8 !text-primary-800" />
@@ -17,13 +19,15 @@
           <!-- Uploading File Content -->
           <div class="mb-2 flex justify-between items-center">
             <div class="flex items-center gap-x-3">
-                <span class="size-8 flex justify-center items-center border border-gray-200 text-gray-500 rounded-lg dark:border-neutral-700 dark:text-neutral-500">
-                  <FontAwesomeIcon icon="fa-light fa-file" class="shrink-0 size-5" />
-                </span>
+              <span
+                class="size-8 flex justify-center items-center border border-gray-200 text-gray-500 rounded-lg dark:border-neutral-700 dark:text-neutral-500"
+              >
+                <FontAwesomeIcon icon="fa-light fa-file" class="shrink-0 size-5" />
+              </span>
               <div>
                 <p
                   class="text-sm font-medium text-gray-800 dark:text-white"
-                  :class="{'!text-red-600': tmpFile.error !== undefined}"
+                  :class="{ '!text-red-600': tmpFile.error !== undefined }"
                 >
                   {{ name }}
                 </p>
@@ -68,34 +72,36 @@ import { e } from '@/models/lang.ts';
 import { dataURItoFile, type TempFile } from '@/models/file.ts';
 
 const emit = defineEmits<{
-  (e: 'changed', fileList: TempFile[]): void,
-}>()
+  (e: 'changed', fileList: TempFile[]): void;
+}>();
 
 const props = withDefaults(
   defineProps<{
     accept?: string;
     icon?: string[];
-    files?: TempFile|TempFile[];
+    files?: TempFile | TempFile[] | null;
     placeholder?: string;
-    multiple?: boolean
+    multiple?: boolean;
   }>(),
   {
     accept: 'image/jpeg,image/png,image/gif,image/webp,image/svg+xml,image/bmp,image/tiff,application/pdf',
     icon: () => ['far', 'cloud-arrow-up'],
     placeholder: 'Upload your file here',
-    files: null,
+    files: null
   }
 );
 
-const model = defineModel<TempFile|TempFile[]|undefined>({ default: null });
+const model = defineModel<TempFile | TempFile[] | undefined>({ default: null });
 const inputElement = useTemplateRef('input') as Ref<HTMLInputElement>;
 const uploads = reactive<Record<string, TempFile>>({});
 
 if (props.files !== null) {
-  (props.multiple ? props.files : [props.files]).forEach((file: TempFile) => uploads[file.name] = file);
+  ((props.multiple ? props.files : [props.files]) as TempFile[]).forEach(
+    (file: TempFile) => (uploads[file.name] = file)
+  );
 }
 
-async function handleFileUploaderTypeSelect(selectedOption: FileUploaderInterface, close: () => void): void {
+async function handleFileUploaderTypeSelect(selectedOption: FileUploaderInterface, close: () => void): Promise<void> {
   const { type } = selectedOption;
   const { FILES, PHOTO_ALBUMS, TAKE_PHOTO } = FILE_UPLOADER_OPTIONS;
   if (type === PHOTO_ALBUMS || type === FILES) {
@@ -110,7 +116,7 @@ async function handleFileUploaderTypeSelect(selectedOption: FileUploaderInterfac
       // saveToGallery: true
     });
 
-    uploadedFiles([dataURItoFile(image.base64String, `${Date.now()}.${image.format}`)])
+    uploadedFiles([dataURItoFile(image.base64String as string, `${Date.now()}.${image.format}`)]);
   }
   close();
 }
@@ -123,47 +129,61 @@ function handleImageUpload(event: Event): void {
   }
 }
 
-function uploadedFiles(files: FileList|File[]) {
+function uploadedFiles(files: FileList | File[]) {
   const form = new FormData();
   for (const file of files) {
     form.append('files[]', file);
     fakeProgress(file.name);
   }
 
-  axios.postForm('file-upload', form).then(({ data }) => {
-    for (const [name, value] of Object.entries(data)) {
-      uploads[name] = Object.assign({}, value, { progress: 100});
-    }
-
-    emit('changed', props.multiple ? Object.values(data) : Object.values(data)[0]);
-    model.value = data;
-  }).catch(error => {
-    for (const [name, value] of Object.entries(uploads)) {
-      if (value.progress !== 100) {
-        uploads[name].error = error.response.data.message ?? e('retryable-error');
+  axios
+    .postForm('file-upload', form)
+    .then(({ data }) => {
+      for (const [name, value] of Object.entries(data)) {
+        uploads[name] = Object.assign({}, value as TempFile, { progress: 100 });
       }
-    }
-  });
+
+      const filesData = Object.values(data) as TempFile[];
+      emit('changed', props.multiple ? filesData : [filesData[0]]);
+      model.value = props.multiple ? filesData : filesData[0];
+    })
+    .catch((error) => {
+      for (const [name, value] of Object.entries(uploads)) {
+        if (value.progress !== 100) {
+          uploads[name].error = error.response.data.message ?? e('retryable-error');
+        }
+      }
+    });
 }
 
 function fakeProgress(name: string) {
   if (uploads[name] === undefined) {
-    uploads[name] = { progress: 5 };
+    uploads[name] = {
+      name: name,
+      path: '',
+      type: '',
+      size: 0,
+      progress: 5
+    };
     const interval = setInterval(() => {
       // We guess, upload will be done before this progress gets to 95 but if it didn't
       // we want to stop the progress at 95 that way user to assume it's done when it gets to 100
-      if ((uploads[name].progress += Math.floor(Math.random() * 10)) >= 90 || (uploads[name].error)) {
+      if (
+        (uploads[name] && (uploads[name].progress! += Math.floor(Math.random() * 10)) >= 90) ||
+        uploads[name]?.error
+      ) {
         clearInterval(interval);
       }
-    }, 1000)
+    }, 1000);
   }
 }
 
 function remove(name: string) {
   delete uploads[name];
 
-  emit('changed', props.multiple ? Object.values(uploads) : Object.values(uploads)[0]);
-  model.value = uploads;
+  const filesArray = Object.values(uploads);
+  emit('changed', props.multiple ? filesArray : [filesArray[0]]);
+  model.value = props.multiple ? filesArray : filesArray.length > 0 ? filesArray[0] : undefined;
 }
 </script>
 

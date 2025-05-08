@@ -17,7 +17,7 @@ export interface TempFile {
   path: string;
   type: string;
   size: number;
-  progress: number;
+  progress?: number;
   error?: string;
 }
 

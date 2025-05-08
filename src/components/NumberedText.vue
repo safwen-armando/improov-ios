@@ -11,7 +11,7 @@
       {{ number }}
     </span>
     <slot
-    ><span class="grow">{{ text }}</span></slot
+      ><span class="grow">{{ text }}</span></slot
     >
   </div>
 </template>

@@ -15,53 +15,53 @@
   </div>
 </template>
 <script lang="ts" setup>
-import type { IAddress } from '@/models/address'
-import { inject, reactive, ref } from 'vue'
-import { useAuthStore } from '@/stores/auth'
-import type { TAlert } from '@/models/generic'
-import { validateInputs } from '@/middlewares/form'
-import Button from '@/components/Form/Button.vue'
-import AddressForm from './AddressForm.vue'
+import type { IAddress } from '@/models/address';
+import { inject, reactive, ref } from 'vue';
+import { useAuthStore } from '@/stores/auth';
+import type { TAlert } from '@/models/generic';
+import { validateInputs } from '@/middlewares/form';
+import Button from '@/components/Form/Button.vue';
+import AddressForm from './AddressForm.vue';
 
-const emit = defineEmits<{ (e: 'on:next'): void }>()
-const store = useAuthStore()
-const alert = inject('alert') as TAlert
-const formContainer = ref<HTMLDivElement | null>(null)
+const emit = defineEmits<{ (e: 'on:next'): void }>();
+const store = useAuthStore();
+const alert = inject('alert') as TAlert;
+const formContainer = ref<HTMLDivElement | null>(null);
 const formData = reactive<Partial<IAddress>>({
   street_address: '',
   route: '',
   route_type: '',
   locality: '',
   state_id: null,
-  zip: '',
-})
+  zip: ''
+});
 
-Object.assign(formData, store.profile.home_address)
+Object.assign(formData, store.profile.home_address);
 
 if (import.meta.env.VITE_DEBUG_MODE === 'true') {
-  formData.street_address = formData.street_address || '123 Street R'
-  formData.route = ''
-  formData.route_type = ''
-  formData.locality = formData.locality || 'San Antonio'
-  formData.state_id = formData.state_id || 44
-  formData.zip = formData.zip || '78216'
+  formData.street_address = formData.street_address || '123 Street R';
+  formData.route = '';
+  formData.route_type = '';
+  formData.locality = formData.locality || 'San Antonio';
+  formData.state_id = formData.state_id || 44;
+  formData.zip = formData.zip || '78216';
 }
 
 function updateForm(data: Partial<IAddress>) {
-  Object.assign(formData, data)
+  Object.assign(formData, data);
 }
 
 function submit() {
-  const error = validateInputs(formContainer.value as Element)
+  const error = validateInputs(formContainer.value as Element);
   if (error !== null) {
-    return alert(error)
+    return alert(error);
   }
   if (!formData.state_id) {
-    return alert('State is required.')
+    return alert('State is required.');
   }
 
   // @ts-ignore
-  store.setHomeAddress(formData)
-  emit('on:next')
+  store.setHomeAddress(formData);
+  emit('on:next');
 }
 </script>

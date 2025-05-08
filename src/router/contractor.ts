@@ -4,7 +4,7 @@ import DashboardLayout from '@/views/layouts/DashboardLayout.vue';
 import Renovations from '@/views/dashboard/Renovations.vue';
 import Renovation from '@/views/dashboard/Renovation.vue';
 import Task from '@/views/dashboard/contractor/pages/Task.vue';
-import Invoices from "@/views/dashboard/contractor/pages/invoice/Invoices.vue";
+import Invoices from '@/views/dashboard/contractor/pages/invoice/Invoices.vue';
 
 export default {
   path: '/',
@@ -16,7 +16,12 @@ export default {
   },
   children: [
     { path: '', name: 'dashboard', component: Dashboard, meta: { layout: DashboardLayout } },
-    { path: 'tasks/:renovation_id/:calendar_title_id', name: 'task', component: Task, meta: { layout: DashboardLayout }},
+    {
+      path: 'tasks/:renovation_id/:calendar_title_id',
+      name: 'task',
+      component: Task,
+      meta: { layout: DashboardLayout }
+    },
     { path: 'invoices', name: 'invoices', component: Invoices },
 
     {
