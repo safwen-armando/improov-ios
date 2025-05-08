@@ -87,7 +87,7 @@ const props = withDefaults(
     accept: 'image/jpeg,image/png,image/gif,image/webp,image/svg+xml,image/bmp,image/tiff,application/pdf',
     icon: () => ['far', 'cloud-arrow-up'],
     placeholder: 'Upload your file here',
-    files: undefined
+    files: null
   }
 );
 
@@ -140,11 +140,12 @@ function uploadedFiles(files: FileList | File[]) {
     .postForm('file-upload', form)
     .then(({ data }) => {
       for (const [name, value] of Object.entries(data)) {
-        uploads[name] = Object.assign({}, value, { progress: 100 });
+        uploads[name] = Object.assign({}, value as TempFile, { progress: 100 });
       }
 
-      emit('changed', props.multiple ? Object.values(data) : Object.values(data)[0]);
-      model.value = data;
+      const filesData = Object.values(data) as TempFile[];
+      emit('changed', props.multiple ? filesData : [filesData[0]]);
+      model.value = props.multiple ? filesData : filesData[0];
     })
     .catch((error) => {
       for (const [name, value] of Object.entries(uploads)) {
@@ -157,11 +158,20 @@ function uploadedFiles(files: FileList | File[]) {
 
 function fakeProgress(name: string) {
   if (uploads[name] === undefined) {
-    uploads[name] = { progress: 5 };
+    uploads[name] = {
+      name: name,
+      path: '',
+      type: '',
+      size: 0,
+      progress: 5
+    };
     const interval = setInterval(() => {
       // We guess, upload will be done before this progress gets to 95 but if it didn't
       // we want to stop the progress at 95 that way user to assume it's done when it gets to 100
-      if ((uploads[name].progress += Math.floor(Math.random() * 10)) >= 90 || uploads[name].error) {
+      if (
+        (uploads[name] && (uploads[name].progress! += Math.floor(Math.random() * 10)) >= 90) ||
+        uploads[name]?.error
+      ) {
         clearInterval(interval);
       }
     }, 1000);
@@ -171,8 +181,9 @@ function fakeProgress(name: string) {
 function remove(name: string) {
   delete uploads[name];
 
-  emit('changed', props.multiple ? Object.values(uploads) : Object.values(uploads)[0]);
-  model.value = uploads;
+  const filesArray = Object.values(uploads);
+  emit('changed', props.multiple ? filesArray : [filesArray[0]]);
+  model.value = props.multiple ? filesArray : filesArray.length > 0 ? filesArray[0] : undefined;
 }
 </script>
 

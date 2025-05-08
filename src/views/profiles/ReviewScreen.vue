@@ -30,7 +30,7 @@ const emit = defineEmits<{ (e: 'on:next'): void; (e: 'on:edit'): void }>();
 const store = useAuthStore();
 const loading = ref<boolean>(true);
 const profile = store.profile as UserResponseInterface;
-const pdfViewer = useTemplateRef('pdf-viewer');
+const pdfViewer = useTemplateRef<typeof PdfViewer>('pdf-viewer');
 
 axios
   .get(`contract-templates?role=${profile.role}&domain_id=${profile.domain_id}`)

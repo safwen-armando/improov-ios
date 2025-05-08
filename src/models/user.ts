@@ -62,4 +62,5 @@ export interface UserResponseInterface {
   initial: string | null;
   contract_paths: string[];
   investment_range: string | null;
+  banks?: unknown[];
 }

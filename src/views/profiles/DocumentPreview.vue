@@ -91,9 +91,9 @@ function switchView() {
 
 async function sign(data: { initial: string; signature: string }) {
   if (profile.role === 'operator') {
-    store.setSignature(data.signature, [agreementDocument.value as string]);
+    store.setSignature(data.signature, agreementDocument.value as string);
   } else {
-    store.setSignature(data.signature, [w9Document.value as string, achDocument.value as string]);
+    store.setSignature(data.signature, data.initial);
   }
   emit('on:next');
 }

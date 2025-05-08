@@ -31,7 +31,7 @@ export interface IAuthStore {
 
 export const useAuthStore = defineStore('auth', () => {
   // @ts-ignore
-  const profile = ref<UserResponseInterface>({ uploads: {} });
+  const profile = ref<UserResponseInterface>({ uploads: {}, banks: [] });
   const user = computed<UserInterface | undefined>(() => profile.value?.user);
   const isAuthenticated = computed<boolean>(() => {
     return user.value !== undefined && user.value.id !== undefined;
@@ -102,6 +102,9 @@ export const useAuthStore = defineStore('auth', () => {
       requiresLicense.value = response.trade?.requires_license === true;
 
       return response;
+    },
+    setBanks: (banks: unknown[]) => {
+      profile.value.banks = [...banks];
     },
     logout
   };
