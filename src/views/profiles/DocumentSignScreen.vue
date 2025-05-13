@@ -3,8 +3,8 @@
     <h1 class="text-base-300 font-medium text-sm sm:text-base">
       {{
         profile.role === 'contractor'
-        ? 'Make sure the following information is correct. If you need to make changes, click the edit button.'
-        : 'By signing below, you agree to the terms and conditions of the platform agreement.'
+          ? 'Make sure the following information is correct. If you need to make changes, click the edit button.'
+          : 'By signing below, you agree to the terms and conditions of the platform agreement.'
       }}
     </h1>
     <template v-if="contracts.length === 0">
@@ -48,21 +48,21 @@ interface IContract {
   require_sign: boolean;
 }
 
-const contracts           = ref<IContract[]>([]);
+const contracts = ref<IContract[]>([]);
 const activeContractIndex = ref<number>(0);
-const store               = useAuthStore();
-const profile             = store.profile as UserResponseInterface;
-const signatureEl         = ref<typeof SignatureModal>(SignatureModal);
+const store = useAuthStore();
+const profile = store.profile as UserResponseInterface;
+const signatureEl = ref<typeof SignatureModal>(SignatureModal);
 
-
-axios.get(`contract-templates?role=${profile.role}&domain_id=${profile.domain_id}`)
-     .then(async ({ data }: { data: IContractTemplate[] }) => {
-       for (const { name, signature_placements } of data) {
-         axios.post(`user/contract-preview/${encodeURIComponent(name)}`, profile).then(response => {
-           contracts.value.push({ name, url: response.data, require_sign: signature_placements !== null });
-         });
-       }
-     });
+axios
+  .get(`contract-templates?role=${profile.role}&domain_id=${profile.domain_id}`)
+  .then(async ({ data }: { data: IContractTemplate[] }) => {
+    for (const { name, signature_placements } of data) {
+      axios.post(`user/contract-preview/${encodeURIComponent(name)}`, profile).then((response) => {
+        contracts.value.push({ name, url: response.data, require_sign: signature_placements !== null });
+      });
+    }
+  });
 
 function handleConfirm() {
   // let's collect signature at the very first contract.

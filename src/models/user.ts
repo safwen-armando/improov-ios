@@ -51,10 +51,10 @@ export interface UserResponseInterface {
   user: UserInterface;
   trade: TradeInterface | null;
   role: string | null;
-  domain_id: int | null;
+  domain_id: number | null;
   experience: ExperienceInterface | null;
   business: BusinessInterface | null;
-  uploads: Record<string, TempFile|TempFile[]> | null;
+  uploads: Record<string, TempFile | TempFile[]> | null;
   mailing_address: IAddress | null;
   home_address: IAddress | null;
   bank_address: (IAddress & { same_as_home?: boolean }) | null;
@@ -62,4 +62,5 @@ export interface UserResponseInterface {
   initial: string | null;
   contract_paths: string[];
   investment_range: string | null;
+  banks?: unknown[];
 }

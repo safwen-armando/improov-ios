@@ -47,7 +47,7 @@ const emit = defineEmits<{ (e: 'on:next'): void }>();
 const store = useAuthStore();
 const alert = inject('alert') as TAlert;
 const formContainer = ref<HTMLDivElement | null>(null);
-const formData = reactive<Partial<IAddress & { same_as_home: boolean }>>({
+const formData = reactive<Partial<IAddress>>({
   same_as_home: false,
   street_address: '',
   route: '',

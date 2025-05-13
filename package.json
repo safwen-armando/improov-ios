@@ -9,7 +9,7 @@
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
     "build-only": "vite build",
-    "type-check": "vue-tsc --build --force",
+    "type-check": "vue-tsc --noEmit -p tsconfig.app.json",
     "lint": "eslint src --ext .vue,.ts --fix --ignore-path .gitignore",
     "format": "prettier --write src/",
     "cap-on-android": "run-cap-on-android -id com.improov.biz --sdk /mnt/e/Android/Sdk"

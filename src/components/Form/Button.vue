@@ -18,12 +18,17 @@
 
       'bg-base-50 !text-base-default': transparent && disabled,
       'opacity-40': disabled || loading,
-      'inline-flex items-center gap-x-2 text-center justify-center': loading,
+      'inline-flex items-center gap-x-2 text-center justify-center': loading
     }"
     :type="type"
     :disabled="disabled || loading"
   >
-    <span v-if="loading" class="animate-spin size-4 border-[3px] border-current border-t-transparent rounded-full" role="status" aria-label="loading"></span>
+    <span
+      v-if="loading"
+      class="animate-spin size-4 border-[3px] border-current border-t-transparent rounded-full"
+      role="status"
+      aria-label="loading"
+    ></span>
     <slot />
   </button>
 </template>

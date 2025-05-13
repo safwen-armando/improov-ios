@@ -17,9 +17,7 @@
           :id="id"
           @input="changed"
         />
-        <span
-          class="block border-2 rounded-full sm:h-7 sm:w-7 h-6 w-6 border-primary-800 relative"
-        />
+        <span class="block border-2 rounded-full sm:h-7 sm:w-7 h-6 w-6 border-primary-800 relative" />
       </label>
     </div>
 
@@ -27,37 +25,35 @@
   </div>
 </template>
 <script setup lang="ts">
-import uniqid from 'uniqid'
-import { computed } from 'vue'
+import uniqid from 'uniqid';
+import { computed } from 'vue';
 
 const emit = defineEmits<{
-  (e: 'update:modelValue', value: string): void
-}>()
+  (e: 'update:modelValue', value: string): void;
+}>();
 
 const props = withDefaults(
   defineProps<{
-    modelValue?: string | null
-    value?: string | number
-    checked?: boolean
-    name?: string
-    required?: boolean
-    label?: string
-    id?: string | undefined
-    size?: string
+    modelValue?: string | null;
+    value?: string | number;
+    checked?: boolean;
+    name?: string;
+    required?: boolean;
+    label?: string;
+    id?: string | undefined;
+    size?: string;
   }>(),
   {
-    id: () => 'i-radio-' + uniqid(),
-  },
-)
+    id: () => 'i-radio-' + uniqid()
+  }
+);
 
 const isChecked = computed(() => {
-  return (
-    props.checked || props.modelValue === props.value || (props.modelValue || props.value) === 'on'
-  )
-})
+  return props.checked || props.modelValue === props.value || (props.modelValue || props.value) === 'on';
+});
 
 function changed(e: Event): void {
-  emit('update:modelValue', (e.target as HTMLInputElement).value)
+  emit('update:modelValue', (e.target as HTMLInputElement).value);
 }
 </script>
 <style scoped lang="scss">

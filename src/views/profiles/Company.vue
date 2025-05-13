@@ -120,6 +120,5 @@ function submit(): void {
     .post('auth/validate?type=ein', store.profile)
     .then(() => emit('on:next'))
     .catch(() => (isProcessing.value = false));
-
 }
 </script>

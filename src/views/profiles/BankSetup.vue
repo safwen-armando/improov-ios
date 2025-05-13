@@ -89,7 +89,7 @@ import { useAuthStore } from '@/stores/auth';
 import { inject, reactive, ref } from 'vue';
 import type { TAlert } from '@/models/generic';
 import { validateInputs } from '@/middlewares/form';
-import { type AccountType, type BankInterface } from '@/models/user';
+import { type AccountType } from '@/models/user';
 import InputRadio from '@/components/Form/InputRadio.vue';
 
 const emit = defineEmits<{ (e: 'on:next'): void }>();
@@ -97,6 +97,14 @@ const store = useAuthStore();
 const alert = inject('alert') as TAlert;
 const formContainer = ref<HTMLDivElement | null>(null);
 const accountTypeInput = ref<HTMLInputElement | null>(null);
+
+type BankInterface = {
+  name: string | null;
+  account_name: string | null;
+  account_number: string | null;
+  routing_number: string | null;
+  account_type: string | null;
+};
 
 const formData = reactive<BankInterface>({
   name: null,
