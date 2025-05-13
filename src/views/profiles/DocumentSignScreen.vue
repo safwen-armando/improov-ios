@@ -65,8 +65,8 @@ axios.get(`contract-templates?role=${profile.role}&domain_id=${profile.domain_id
      });
 
 function handleConfirm() {
-  const contract = contracts.value[activeContractIndex.value];
-  if (contract.require_sign && !profile.signature) {
+  // let's collect signature at the very first contract.
+  if (!profile.signature) {
     signatureEl.value.openModal();
     return;
   }
