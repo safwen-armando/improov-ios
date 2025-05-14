@@ -44,11 +44,19 @@ const busy = ref<boolean>(false);
 const pdfs = ref<{ pdf: Ref<PDFDocumentLoadingTask>; pages: Ref<number> }[]>([]);
 const loadings = ref<Record<number, boolean>>({});
 const isLoading = computed<boolean>(() => Object.values(loadings.value).includes(true));
-const signature = ref<string>('');
+const signature = ref<string>(props.signatureVal || '');
 const hasSignature = computed(() => Boolean(signature.value));
 const signaturePositions = computed(() => props.signaturePosition || []);
 const pdfContainerRef = ref<HTMLElement | null>(null);
-// const pdfScale = ref<number>(1);
+
+watch(
+  () => props.signatureVal,
+  (newValue) => {
+    if (newValue) {
+      signature.value = newValue;
+    }
+  }
+);
 
 if (props.src !== undefined) {
   const sources = Array.isArray(props.src) ? props.src : [props.src];

@@ -27,6 +27,7 @@
               contract.signature_placements &&
               contract.signature_placements.filter((placement) => placement.type === 'user')
             "
+            :signature-val="profile.signature || undefined"
             @on:openSignatureModal="openSignatureModal"
           />
         </template>
