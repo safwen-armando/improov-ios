@@ -18,7 +18,7 @@
           <SignablePdfViewer
             cancel-text="Edit"
             :busy-on-confirm="false"
-            :confirm-text="i === contracts.length - 1 ? 'Submit' : 'Next Document'"
+            :confirm-text="activeContractIndex === contracts.length - 1 ? 'Continue' : 'Next Document'"
             :src="contracts[activeContractIndex].url"
             @on:cancel="emit('on:edit')"
             @on:confirm="handleConfirm"
