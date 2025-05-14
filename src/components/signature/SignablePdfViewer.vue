@@ -197,7 +197,7 @@ defineExpose({ addNewSource });
                 v-for="(pos, idx) in signaturePositions"
                 :key="idx"
                 v-show="isPositionOnCurrentPage(pos)"
-                class="absolute cursor-pointer border-2 border-dashed border-blue-500 flex flex-col items-center justify-center signature-area bg-white/85 z-10"
+                class="absolute cursor-pointer border-4 border-dashed border-blue-600 flex flex-col items-center justify-center signature-area bg-white/90 z-10"
                 :style="{
                   ...defaultPosition(pos),
                   pointerEvents: 'all'
@@ -206,9 +206,9 @@ defineExpose({ addNewSource });
               >
                 <div v-if="hasSignature" class="w-full flex flex-col items-center">
                   <img :src="signature" class="w-full object-contain" style="max-height: 85%" />
-                  <span class="text-xs text-blue-700 font-medium mt-1 bg-white px-2 py-0.5 rounded">Click to edit</span>
+                  <span class="text-sm text-blue-800 font-medium mt-1 bg-white px-2 py-0.5 rounded">Click to edit</span>
                 </div>
-                <span v-else class="text-xs text-blue-700 font-medium px-2 py-1"> Click to sign </span>
+                <span v-else class="text-sm text-blue-800 font-medium px-2 py-1"> Click to sign </span>
               </div>
             </template>
           </template>
@@ -247,7 +247,7 @@ defineExpose({ addNewSource });
   @apply transition-all duration-200;
 
   &:hover {
-    @apply border-blue-600;
+    @apply border-blue-300;
   }
 }
 
