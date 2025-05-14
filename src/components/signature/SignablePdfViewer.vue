@@ -110,6 +110,15 @@ function openSignatureModal(positionIdx: number) {
           signature: newSignature
         };
 
+        signaturePositions.value.forEach((_, idx) => {
+          if (!signedPositions.value[idx] && idx !== positionIdx) {
+            signedPositions.value[idx] = {
+              signed: true,
+              signature: newSignature
+            };
+          }
+        });
+
         signature.value = newSignature;
       },
       positionIdx
@@ -159,6 +168,8 @@ function getSignatureForPosition(positionIdx: number): string {
 }
 
 function forceOpenSignatureModal(positionIdx: number) {
+  const oldSignature = signature.value;
+
   emit(
     'on:openSignatureModal',
     (newSignature: string) => {
@@ -166,6 +177,15 @@ function forceOpenSignatureModal(positionIdx: number) {
         signed: true,
         signature: newSignature
       };
+
+      if (oldSignature) {
+        Object.keys(signedPositions.value).forEach((key) => {
+          const idx = parseInt(key);
+          if (idx !== positionIdx && signedPositions.value[idx].signature === oldSignature) {
+            signedPositions.value[idx].signature = newSignature;
+          }
+        });
+      }
 
       signature.value = newSignature;
     },
