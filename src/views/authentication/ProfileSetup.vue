@@ -27,7 +27,8 @@
         <Role v-if="pageIndex === 0" @on:next="onNext" />
         <Address v-else-if="pageIndex === 5" @on:next="onNext" />
         <MailingAddress v-else-if="pageIndex === 6" @on:next="onNext" />
-        <DocumentSignScreen v-else-if="pageIndex === 8" @on:next="onNext" @on:edit="backClick" />
+        <!-- <DocumentSignScreen v-else-if="pageIndex === 8" @on:next="onNext" @on:edit="backClick" /> -->
+        <SignatureFlow v-else-if="pageIndex === 8" @on:next="onNext" @on:edit="backClick" />
         <ReviewScreen v-else-if="pageIndex === 9" @on:next="onNext" @on:edit="backClick" />
         <ProfileComplete v-else-if="pageIndex === 11" @on:next="onNext" />
         <template v-if="profile.role === 'operator'">
@@ -84,6 +85,7 @@ import OperatorDocuments from '@/views/profiles/OperatorDocuments.vue';
 import BankSetup from '@/views/profiles/BankSetup.vue';
 import BankAddress from '@/views/profiles/BankAddress.vue';
 import MailingAddress from '@/views/profiles/MailingAddress.vue';
+import SignatureFlow from '@/components/signature/SignatureFlow.vue';
 const pageMeta: {
   index: number;
   role: string | null;

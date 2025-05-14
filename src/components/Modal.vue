@@ -1,6 +1,6 @@
 <template>
   <Overlay v-if="show" @click="emit('on:close')">
-    <div class="px-1 sm:px-3 flex flex-col h-screen justify-center items-center">
+    <div class="px-1 sm:px-3 flex flex-col h-screen justify-center items-center" :class="modalClass">
       <div
         class="bg-white flex flex-col max-h-screen rounded-xl w-full relative overflow-hidden"
         :class="{ 'px-2 sm:px-3': !noGutters }"
@@ -41,10 +41,12 @@ const props = withDefaults(
     title?: string;
     noGutters?: boolean;
     show?: boolean;
+    modalClass?: string;
   }>(),
   {
     noGutters: false,
-    isClosable: true
+    isClosable: true,
+    modalClass: ''
   }
 );
 

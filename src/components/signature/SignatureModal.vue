@@ -5,6 +5,7 @@
     @on:close="closeModal"
     class="sm:px-5"
     @on:toggle="modalReady"
+    :modal-class="modalClass"
   >
     <div class="mt-2 sm:mt-3" ref="container">
       <p class="font-sans font-medium text-sm leading-5 text-gray-500 mb-2">
@@ -53,6 +54,7 @@ withDefaults(
   defineProps<{
     type: 'name' | 'initial' | 'signature';
     title: string;
+    modalClass?: string;
   }>(),
   {
     type: 'signature'
