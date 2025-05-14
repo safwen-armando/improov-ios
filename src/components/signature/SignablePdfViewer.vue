@@ -200,6 +200,14 @@ function forceOpenSignatureModal(positionIdx: number) {
   );
 }
 
+const hasUnsignedPositions = computed(() => {
+  // Check if any position in the document is unsigned
+  return signaturePositions.value.some((position) => {
+    const positionIdx = signaturePositions.value.indexOf(position);
+    return !isPositionSigned(positionIdx);
+  });
+});
+
 defineExpose({ addNewSource });
 </script>
 
@@ -215,9 +223,9 @@ defineExpose({ addNewSource });
           {{ cancelText ?? e('cancel') }}
         </Button>
         <Button
-          class="w-full bg-primary-300 py-1.5 cursor-pointer !rounded-none p-0"
+          class="w-full bg-primary-300 py-1.5 cursor-pointer !rounded-none p-0 disabled:cursor-not-allowed"
           :loading="busy"
-          :disabled="isLoading"
+          :disabled="isLoading || hasUnsignedPositions"
           @click="confirm"
         >
           {{ confirmText ?? e('continue') }}
