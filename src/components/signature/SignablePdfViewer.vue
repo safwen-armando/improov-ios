@@ -47,7 +47,7 @@ const loadings = ref<Record<number, boolean>>({});
 const isLoading = computed<boolean>(() => Object.values(loadings.value).includes(true));
 const signature = ref<string>(props.signatureVal || '');
 // Track which positions have been signed by their index
-const signedPositions = ref<Record<number, { signed: boolean; signature: string }>>({});
+const signedPositions = ref<Record<number, { signed: boolean; signature: string; timestamp?: string }>>({});
 const signaturePositions = computed(() => props.signaturePosition || []);
 const pdfContainerRef = ref<HTMLElement | null>(null);
 
@@ -99,7 +99,8 @@ function openSignatureModal(positionIdx: number) {
   if (signature.value) {
     signedPositions.value[positionIdx] = {
       signed: true,
-      signature: signature.value
+      signature: signature.value,
+      timestamp: new Date().toLocaleDateString()
     };
   } else {
     emit(
@@ -107,17 +108,9 @@ function openSignatureModal(positionIdx: number) {
       (newSignature: string) => {
         signedPositions.value[positionIdx] = {
           signed: true,
-          signature: newSignature
+          signature: newSignature,
+          timestamp: new Date().toLocaleDateString()
         };
-
-        signaturePositions.value.forEach((_, idx) => {
-          if (!signedPositions.value[idx] && idx !== positionIdx) {
-            signedPositions.value[idx] = {
-              signed: true,
-              signature: newSignature
-            };
-          }
-        });
 
         signature.value = newSignature;
       },
@@ -133,9 +126,9 @@ function isPositionOnCurrentPage(position: SignaturePosition) {
 function defaultPosition(pos: SignaturePosition) {
   return {
     left: `${pos.x * 1.1}px`,
-    top: `${pos.y * 1.125}px`,
+    top: `${pos.y * 1.12}px`,
     width: `${pos.width + 120}px`,
-    height: `${pos.height}px`
+    height: `${pos.height + 5}px`
   };
 }
 
@@ -167,22 +160,36 @@ function getSignatureForPosition(positionIdx: number): string {
   return signedPositions.value[positionIdx]?.signature || '';
 }
 
+function getSignatureTimestamp(positionIdx: number): string {
+  return signedPositions.value[positionIdx]?.timestamp || '';
+}
+
 function forceOpenSignatureModal(positionIdx: number) {
   const oldSignature = signature.value;
 
   emit(
     'on:openSignatureModal',
     (newSignature: string) => {
+      // Update the current position
+      const currentTimestamp = signedPositions.value[positionIdx]?.timestamp || new Date().toLocaleDateString();
       signedPositions.value[positionIdx] = {
         signed: true,
-        signature: newSignature
+        signature: newSignature,
+        timestamp: currentTimestamp
       };
 
+      // Update all other positions that have the same signature
       if (oldSignature) {
         Object.keys(signedPositions.value).forEach((key) => {
           const idx = parseInt(key);
-          if (idx !== positionIdx && signedPositions.value[idx].signature === oldSignature) {
+          if (
+            idx !== positionIdx &&
+            signedPositions.value[idx]?.signed &&
+            signedPositions.value[idx].signature === oldSignature
+          ) {
+            const timestamp = signedPositions.value[idx].timestamp;
             signedPositions.value[idx].signature = newSignature;
+            signedPositions.value[idx].timestamp = timestamp;
           }
         });
       }
@@ -227,15 +234,15 @@ defineExpose({ addNewSource });
       </div>
 
       <div class="h-screen mx-auto overflow-auto relative max-w-6xl" ref="pdfContainerRef">
-        <div class="max-w-6xl mx-auto fixed top-16 right-6 z-50 px-4 py-2 flex justify-end">
+        <div class="max-w-6xl mx-auto sticky top-4 right-6 z-50 px-4 py-2 flex justify-end">
           <Button
             v-if="isSignable && signaturePositions.length > 0 && !hasSignatureOnCurrentPage"
             @click="goToSignaturePage"
             :disabled="isLoading"
-            class="!bg-blue-600 text-white font-semibold rounded-md shadow-md hover:bg-blue-700 transition-colors flex items-center space-x-2"
+            class="!bg-blue-600 text-white font-semibold rounded-md shadow-md hover:bg-blue-700 transition-colors flex items-center space-x-2 px-5 opacity-50 hover:opacity-100"
           >
             <FontAwesomeIcon :icon="['fal', 'signature']" />
-            <span>Jump to signature</span>
+            <span>Jump to Signature</span>
           </Button>
         </div>
 
@@ -257,8 +264,11 @@ defineExpose({ addNewSource });
                 v-for="(pos, idx) in signaturePositions"
                 :key="idx"
                 v-show="isPositionOnCurrentPage(pos)"
-                class="absolute cursor-pointer border-4 border-dashed border-blue-600 hover:border-blue-300 flex flex-col items-center justify-center bg-white/90 z-10 transition-all duration-200 signature-area !min-w-max"
-                :class="{ '!bg-white': isPositionSigned(idx) }"
+                class="absolute cursor-pointer flex flex-col items-center justify-center z-10 transition-all duration-200 signature-area !min-w-max"
+                :class="{
+                  'border-4 border-dashed border-blue-600 hover:border-blue-400 bg-white/90': !isPositionSigned(idx),
+                  'bg-white border border-blue-600': isPositionSigned(idx)
+                }"
                 :style="{
                   ...defaultPosition(pos),
                   pointerEvents: 'all'
@@ -267,20 +277,24 @@ defineExpose({ addNewSource });
               >
                 <div
                   v-if="isPositionSigned(idx)"
-                  class="w-full h-full flex flex-col items-center justify-center bg-white p-4"
+                  class="w-full h-full flex flex-col items-center justify-center bg-blue-50 hover:bg-blue-200/50"
                 >
                   <div class="w-full flex justify-center items-center pt-5">
                     <img
                       :src="getSignatureForPosition(idx)"
                       class="w-auto h-auto contrast-[1.4] brightness-[0.85] filter"
-                      style="max-width: 85%; max-height: 55px"
+                      style="max-width: 40%; max-height: 40px"
                     />
                   </div>
+                  <div class="text-blue-800 text-[10px] leading-tight mt-0.5 font-medium">
+                    {{ getSignatureTimestamp(idx) }}
+                  </div>
                   <span
-                    class="text-sm text-blue-800 font-medium mt-2 bg-white px-2 py-0.5 rounded cursor-pointer hover:bg-blue-50"
+                    role="button"
+                    class="text-sm text-blue-800 font-medium mt-2 bg-white px-2 py-1 rounded cursor-pointer hover:bg-blue-50"
                     @click.stop="forceOpenSignatureModal(idx)"
                   >
-                    Edit signature
+                    Edit Signature
                   </span>
                 </div>
                 <div v-else class="flex flex-col items-center justify-center p-4 w-full h-full">
