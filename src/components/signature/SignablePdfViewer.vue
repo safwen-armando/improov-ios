@@ -198,14 +198,19 @@ defineExpose({ addNewSource });
                 :key="idx"
                 v-show="isPositionOnCurrentPage(pos)"
                 class="absolute cursor-pointer border-4 border-dashed border-blue-600 flex flex-col items-center justify-center signature-area bg-white/90 z-10"
+                :class="{ '!bg-white': hasSignature }"
                 :style="{
                   ...defaultPosition(pos),
                   pointerEvents: 'all'
                 }"
                 @click="openSignatureModal"
               >
-                <div v-if="hasSignature" class="w-full flex flex-col items-center">
-                  <img :src="signature" class="w-full object-contain" style="max-height: 85%" />
+                <div v-if="hasSignature" class="w-full h-full flex flex-col items-center justify-center">
+                  <img
+                    :src="signature"
+                    class="max-w-[95%] max-h-[80%] w-auto h-auto"
+                    style="min-width: 200px; min-height: 60px"
+                  />
                   <span class="text-sm text-blue-800 font-medium mt-1 bg-white px-2 py-0.5 rounded">Click to edit</span>
                 </div>
                 <span v-else class="text-sm text-blue-800 font-medium px-2 py-1"> Click to sign </span>
