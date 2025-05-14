@@ -52,7 +52,10 @@ onMounted(() => {
   signaturePad = new SignaturePad(canvasEl?.value as HTMLCanvasElement, {
     // It's Necessary to use an opaque color when saving image as JPEG;
     // this option can be omitted if only saving as PNG or SVG
-    penColor: props.penColor
+    penColor: props.penColor,
+    dotSize: 3, // Increase dot size for thicker signature
+    minWidth: 2, // Minimum width of signature
+    maxWidth: 4 // Maximum width of signature
   });
 
   signaturePad.addEventListener('beginStroke', checkIfEmpty);
