@@ -74,7 +74,8 @@ let validator: FormValidator;
 
 const formData = reactive({
   initial: '',
-  signature: ''
+  signature: '',
+  signatureWithNoTimeStamp: ''
 });
 
 function modalReady(): void {
@@ -84,7 +85,7 @@ function modalReady(): void {
   }
 }
 
-function signed(signature: string): void {
+function signed(signature: string, signatureWithNoTimeStamp?: string): void {
   const error = validator.validate();
   alert();
   if (error !== null) {
@@ -92,6 +93,9 @@ function signed(signature: string): void {
   }
 
   formData.signature = signature;
+  if (signatureWithNoTimeStamp) {
+    formData.signatureWithNoTimeStamp = signatureWithNoTimeStamp;
+  }
   closeModal();
   emit('on:confirm', formData);
 }

@@ -29,7 +29,7 @@ import SignaturePad from 'signature_pad';
 const emit = defineEmits<{
   (e: 'update:modelValue', value: string): void;
   (e: 'on:cancel'): void;
-  (e: 'on:done', value: string): void;
+  (e: 'on:done', signature: string, secondSignatureWithTimestamp?: string): void;
 }>();
 
 const props = withDefaults(
@@ -114,16 +114,16 @@ function save() {
 
   if (props.name || (props.showTimestamp && !isEmpty.value)) {
     addNameAndTimestamp(img).then((newImg) => {
-      emitSignature(newImg);
+      emitSignature(newImg, img);
     });
   } else {
     emitSignature(img);
   }
 }
 
-function emitSignature(img: string) {
+function emitSignature(img: string, secondImage?: string) {
   emit('update:modelValue', img);
-  emit('on:done', img);
+  emit('on:done', img, secondImage);
   if (props.closeOnSave) {
     emit('on:cancel');
   }

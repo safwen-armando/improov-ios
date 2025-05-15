@@ -60,6 +60,7 @@ export interface UserResponseInterface {
   home_address: IAddress | null;
   bank_address: (IAddress & { same_as_home?: boolean }) | null;
   signature: string | null;
+  signatureWithNoTimeStamp?: string | null;
   initial: string | null;
   contract_paths: string[];
   investment_range: string | null;

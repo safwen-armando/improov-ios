@@ -118,8 +118,11 @@ function openSignatureModal(callback: (signature: string) => void) {
   signatureEl.value.openModal();
 }
 
-async function sign(data: { initial: string; signature: string }) {
+async function sign(data: { initial: string; signature: string; signatureWithNoTimeStamp?: string }) {
   store.setSignature(data.signature, data.initial);
+  if (data.signatureWithNoTimeStamp) {
+    store.setSignatureWithNoTimeStamp(data.signatureWithNoTimeStamp);
+  }
   // Call the callback if it exists
   if (signatureCallback.value) {
     signatureCallback.value(data.signature);

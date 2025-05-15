@@ -160,6 +160,11 @@ function onNext(): void {
   }
 
   if (pageIndex.value === 10) {
+    if (profile.signatureWithNoTimeStamp) {
+      profile.signature = profile.signatureWithNoTimeStamp;
+      delete profile.signatureWithNoTimeStamp;
+    }
+
     axios
       .post('/auth/register', profile)
       .then(({ data }) => store.login(data))
