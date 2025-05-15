@@ -37,6 +37,8 @@ const props = defineProps<{
   signaturePosition?: SignaturePosition[];
   debug?: boolean;
   signatureVal?: string;
+  name?: string;
+  showTimestamp?: boolean;
 }>();
 
 const page = ref<number>(1);
@@ -126,9 +128,10 @@ function isPositionOnCurrentPage(position: SignaturePosition) {
 function defaultPosition(pos: SignaturePosition) {
   return {
     left: `${pos.x * 1.1}px`,
-    top: `${pos.y * 1.12}px`,
-    width: `${pos.width + 120}px`,
-    height: `${pos.height + 5}px`
+    top: `${pos.y * 1.123}px`,
+    width: `300px`,
+    height: `70px`,
+    pointerEvents: 'all' as const
   };
 }
 
@@ -158,10 +161,6 @@ function isPositionSigned(positionIdx: number): boolean {
 
 function getSignatureForPosition(positionIdx: number): string {
   return signedPositions.value[positionIdx]?.signature || '';
-}
-
-function getSignatureTimestamp(positionIdx: number): string {
-  return signedPositions.value[positionIdx]?.timestamp || '';
 }
 
 function forceOpenSignatureModal(positionIdx: number) {
@@ -206,6 +205,13 @@ const hasUnsignedPositions = computed(() => {
     const positionIdx = signaturePositions.value.indexOf(position);
     return !isPositionSigned(positionIdx);
   });
+});
+
+// Compute visible edit buttons
+const visibleEditButtons = computed(() => {
+  return signaturePositions.value
+    .map((pos, idx) => ({ pos, idx }))
+    .filter(({ pos, idx }) => isPositionSigned(idx) && isPositionOnCurrentPage(pos));
 });
 
 defineExpose({ addNewSource });
@@ -272,49 +278,59 @@ defineExpose({ addNewSource });
                 v-for="(pos, idx) in signaturePositions"
                 :key="idx"
                 v-show="isPositionOnCurrentPage(pos)"
-                class="absolute cursor-pointer flex flex-col items-center justify-center z-10 transition-all duration-200 signature-area !min-w-max"
+                class="absolute cursor-pointer z-10 transition-all duration-200 signature-area"
                 :class="{
                   'border-4 border-dashed border-blue-600 hover:border-blue-400 bg-white/90': !isPositionSigned(idx),
-                  'bg-white border border-blue-600': isPositionSigned(idx)
+                  'border border-blue-400 bg-white': isPositionSigned(idx)
                 }"
-                :style="{
-                  ...defaultPosition(pos),
-                  pointerEvents: 'all'
-                }"
-                @click="openSignatureModal(idx)"
+                :style="defaultPosition(pos)"
               >
+                <!-- Signature container -->
                 <div
                   v-if="isPositionSigned(idx)"
-                  class="w-full h-full flex flex-col items-center justify-center bg-blue-50 hover:bg-blue-200/50"
+                  class="w-full h-full flex items-center justify-center"
+                  @click="openSignatureModal(idx)"
                 >
-                  <div class="w-full flex justify-center items-center pt-5">
-                    <img
-                      :src="getSignatureForPosition(idx)"
-                      class="w-auto h-auto contrast-[1.4] brightness-[0.85] filter"
-                      style="max-width: 40%; max-height: 40px"
-                    />
-                  </div>
-                  <div class="text-blue-800 text-[10px] leading-tight mt-0.5 font-medium">
-                    {{ getSignatureTimestamp(idx) }}
-                  </div>
-                  <span
-                    role="button"
-                    class="text-sm text-blue-800 font-medium mt-2 bg-white px-2 py-1 rounded cursor-pointer hover:bg-blue-50"
-                    @click.stop="forceOpenSignatureModal(idx)"
-                  >
-                    Edit Signature
-                  </span>
+                  <img
+                    :src="getSignatureForPosition(idx)"
+                    class="h-auto max-w-[90%] contrast-[1.4] brightness-[0.85] filter"
+                    style="max-height: 55px"
+                  />
                 </div>
-                <div v-else class="flex flex-col items-center justify-center p-4 w-full h-full">
+
+                <!-- Unsigned state -->
+                <div
+                  v-else
+                  class="flex flex-col items-center justify-center p-4 w-full h-full"
+                  @click="openSignatureModal(idx)"
+                >
                   <div
                     class="flex items-center gap-3 cursor-pointer bg-white/60 rounded-md px-4 py-3 border border-transparent"
                   >
                     <span class="text-blue-600 text-sm tracking-normal font-semibold">CLICK HERE TO SIGN</span>
-
                     <div class="mb-2">
                       <FontAwesomeIcon :icon="['fal', 'pen-fancy']" class="text-blue-600 text-base" />
                     </div>
                   </div>
+                </div>
+              </div>
+
+              <div
+                v-for="item in visibleEditButtons"
+                :key="`edit-btn-${item.idx}`"
+                class="absolute z-20"
+                :style="{
+                  left: `${item.pos.x * 1.1 + 150}px`,
+                  top: `${item.pos.y * 1.12 + 85}px`,
+                  transform: 'translateX(-50%)'
+                }"
+                @click.stop="forceOpenSignatureModal(item.idx)"
+              >
+                <div
+                  class="bg-blue-100 hover:bg-blue-200 text-blue-700 text-[9px] px-2 py-0.5 rounded cursor-pointer flex items-center gap-1 shadow-sm"
+                >
+                  <FontAwesomeIcon :icon="['fal', 'pencil']" class="text-blue-700" style="font-size: 0.6rem" />
+                  <span>Edit Signature</span>
                 </div>
               </div>
             </template>

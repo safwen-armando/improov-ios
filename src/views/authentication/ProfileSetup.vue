@@ -28,7 +28,12 @@
         <Address v-else-if="pageIndex === 5" @on:next="onNext" />
         <MailingAddress v-else-if="pageIndex === 6" @on:next="onNext" />
         <!-- <DocumentSignScreen v-else-if="pageIndex === 8" @on:next="onNext" @on:edit="backClick" /> -->
-        <SignatureFlow v-else-if="pageIndex === 8" @on:next="onNext" @on:edit="backClick" />
+        <SignatureFlow
+          v-else-if="pageIndex === 8"
+          @on:next="onNext"
+          @on:edit="backClick"
+          :name="profile.user.full_name as string"
+        />
         <ReviewScreen v-else-if="pageIndex === 9" @on:next="onNext" @on:edit="backClick" />
         <ProfileComplete v-else-if="pageIndex === 11" @on:next="onNext" />
         <template v-if="profile.role === 'operator'">
@@ -75,7 +80,7 @@ import axios from 'axios';
 import { useDeviceDetection } from '@/utils/deviceDetection';
 const { isNativeView, isWebView } = useDeviceDetection();
 
-import DocumentSignScreen from '@/views/profiles/DocumentSignScreen.vue';
+// import DocumentSignScreen from '@/views/profiles/DocumentSignScreen.vue';
 import { onMounted } from 'vue';
 import BusinessType from '@/views/profiles/BusinessType.vue';
 import type { UserResponseInterface } from '@/models/user.ts';

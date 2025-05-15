@@ -41,6 +41,8 @@
     type="signature"
     title="Signature Modal"
     @on:confirm="sign"
+    :name="props.name"
+    :show-timestamp="true"
   />
 </template>
 <script lang="ts" setup>
@@ -54,6 +56,10 @@ import type { IContractTemplate } from '@/models/contractTemplate.ts';
 import SignablePdfViewer from './SignablePdfViewer.vue';
 
 const emit = defineEmits<{ (e: 'on:next'): void; (e: 'on:edit'): void }>();
+
+const props = defineProps<{
+  name: string;
+}>();
 
 interface IContract {
   name: string;

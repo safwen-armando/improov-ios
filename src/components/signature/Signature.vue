@@ -1,6 +1,13 @@
 <template>
   <div class="relative">
-    <div :class="{ 'empty content-body': isEmpty, 'content-body': !isEmpty }" class="border rounded relative">
+    <div
+      :class="{
+        'relative border rounded before:content-[\'Please_Sign_Here...\'] before:absolute before:w-full before:left-0 before:top-[40%] before:text-[#e5e5e5] before:text-4xl before:max-sm:text-xl before:pointer-events-none before:text-center before:italic before:hover:content-[\'\']':
+          isEmpty,
+        'relative border rounded': !isEmpty
+      }"
+      class=""
+    >
       <canvas ref="canvasEl" :style="{ 'background-color': backgroundColor }" />
     </div>
     <div class="flex px-4 py-3 gap-1 pr-0 pl-0">
@@ -34,13 +41,16 @@ const props = withDefaults(
     format?: string;
     hasInitial?: boolean;
     initial?: string;
+    name?: string;
+    showTimestamp?: boolean;
   }>(),
   {
     backgroundColor: 'rgb(255, 255, 255)',
     penColor: '#000000',
     saveText: 'Adopt and Sign',
     format: 'image/png',
-    closeOnSave: true
+    closeOnSave: true,
+    showTimestamp: false
   }
 );
 
@@ -97,9 +107,21 @@ function cancel() {
 }
 
 function save() {
+  if (isEmpty.value) return;
+
   //@ts-ignore
   const img = signaturePad.removeBlanks(props.format);
 
+  if (props.name || (props.showTimestamp && !isEmpty.value)) {
+    addNameAndTimestamp(img).then((newImg) => {
+      emitSignature(newImg);
+    });
+  } else {
+    emitSignature(img);
+  }
+}
+
+function emitSignature(img: string) {
   emit('update:modelValue', img);
   emit('on:done', img);
   if (props.closeOnSave) {
@@ -157,6 +179,83 @@ SignaturePad.prototype.removeBlanks = function (type: string): string {
 
   return croppedCanvas.toDataURL(type);
 };
+
+function addNameAndTimestamp(signatureImg: string): Promise<string> {
+  if (!props.name && !props.showTimestamp) return Promise.resolve(signatureImg);
+
+  const tempCanvas = document.createElement('canvas');
+  const tempCtx = tempCanvas.getContext('2d');
+  if (!tempCtx) return Promise.resolve(signatureImg);
+
+  const img = new Image();
+  img.src = signatureImg;
+
+  return new Promise<string>((resolve) => {
+    img.onload = () => {
+      const padding = 120;
+      const horizontalPadding = 20;
+
+      tempCtx.font = '48px Arial';
+
+      let totalTextWidth = 0;
+      let nameText = '';
+      let timestampText = '';
+
+      if (props.name) {
+        nameText = props.name;
+        totalTextWidth += tempCtx.measureText(nameText).width;
+      }
+
+      if (props.showTimestamp) {
+        const date = new Date();
+        const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+        timestampText = `(${date.toLocaleDateString('en-US', options)})`;
+
+        if (nameText) totalTextWidth += 30;
+
+        totalTextWidth += tempCtx.measureText(timestampText).width;
+      }
+
+      const neededWidth = totalTextWidth + horizontalPadding * 2;
+      const canvasWidth = Math.max(img.width, neededWidth);
+
+      tempCanvas.width = canvasWidth;
+      tempCanvas.height = img.height + padding;
+
+      tempCtx.imageSmoothingEnabled = true;
+      tempCtx.imageSmoothingQuality = 'high';
+
+      const imageX = (canvasWidth - img.width) / 2;
+      tempCtx.drawImage(img, imageX, 0);
+
+      tempCtx.font = '48px Arial';
+      tempCtx.fillStyle = '#002366';
+
+      const lineY = img.height + 20;
+
+      tempCtx.beginPath();
+      tempCtx.moveTo(0, lineY);
+      tempCtx.lineTo(canvasWidth, lineY);
+      tempCtx.strokeStyle = '#002366';
+      tempCtx.lineWidth = 1.5;
+      tempCtx.stroke();
+
+      const textY = lineY + 70;
+      const textStartX = horizontalPadding;
+
+      if (nameText) {
+        tempCtx.fillText(nameText, textStartX, textY);
+      }
+
+      if (timestampText) {
+        const timestampX = nameText ? textStartX + tempCtx.measureText(nameText).width + 30 : textStartX;
+        tempCtx.fillText(timestampText, timestampX, textY);
+      }
+
+      resolve(tempCanvas.toDataURL(props.format));
+    };
+  });
+}
 </script>
 <style scoped>
 .smooth-scroll-ios {

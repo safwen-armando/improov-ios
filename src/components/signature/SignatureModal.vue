@@ -17,7 +17,7 @@
         <Input
           v-model="formData.initial"
           id="initial"
-          :placeholder="`e.g. ${user.first_name[0]}.${user.last_name[0]}.`"
+          :placeholder="`e.g. ${user?.first_name?.[0] || ''}.${user?.last_name?.[0] || ''}.`"
           class="border"
           size="sm"
           required
@@ -29,6 +29,8 @@
         <Signature
           has-initial
           :initial="formData.initial"
+          :name="props.name"
+          :showTimestamp="props.showTimestamp"
           @on:done="signed"
           @on:cancel="closeModal"
           :close-on-save="false"
@@ -50,14 +52,17 @@ const emit = defineEmits<{
   (e: 'on:confirm', data: { initial: string; signature: string }): void;
 }>();
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     type: 'name' | 'initial' | 'signature';
     title: string;
     modalClass?: string;
+    name?: string;
+    showTimestamp?: boolean;
   }>(),
   {
-    type: 'signature'
+    type: 'signature',
+    showTimestamp: false
   }
 );
 
