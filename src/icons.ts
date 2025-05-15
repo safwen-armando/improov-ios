@@ -40,7 +40,11 @@ import {
   faHouse,
   faFile,
   faTrashCan,
-  faBuilding
+  faBuilding,
+  faPenFancy,
+  faCircleArrowLeft,
+  faCircleArrowRight,
+  faSignature
 } from '@fortawesome/pro-light-svg-icons';
 
 import {
@@ -140,5 +144,9 @@ export default [
   faCaretDown,
   faFile,
   faTrashCan,
-  faBuilding
+  faBuilding,
+  faPenFancy,
+  faCircleArrowLeft,
+  faCircleArrowRight,
+  faSignature
 ];
