@@ -159,6 +159,13 @@ function onNext(): void {
     }
   }
 
+  if (pageIndex.value === 8) {
+    if (profile.role === 'operator') {
+      pageIndex.value += 2;
+      return;
+    }
+  }
+
   if (pageIndex.value === 10) {
     if (profile.signatureWithNoTimeStamp) {
       profile.signature = profile.signatureWithNoTimeStamp;
@@ -167,7 +174,9 @@ function onNext(): void {
 
     axios
       .post('/auth/register', profile)
-      .then(({ data }) => store.login(data))
+      .then(() => {
+        // store.login(data)
+      })
       .catch(() => (processing.value = false));
   }
 
