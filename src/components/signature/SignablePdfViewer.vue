@@ -253,7 +253,7 @@ defineExpose({ addNewSource });
             v-if="isSignable && signaturePositions.length > 0 && !hasSignatureOnCurrentPage"
             @click="goToSignaturePage"
             :disabled="isLoading"
-            class="!bg-blue-600 text-white font-semibold rounded-md shadow-md hover:bg-blue-700 transition-colors flex items-center space-x-2 px-5 opacity-50 hover:opacity-100"
+            class="!bg-blue-600 text-white font-semibold rounded-md shadow-md hover:bg-blue-700 transition-colors flex items-center space-x-2 px-5 hover:opacity-95"
           >
             <FontAwesomeIcon :icon="['fal', 'signature']" />
             <span>Jump to Signature</span>
@@ -327,9 +327,9 @@ defineExpose({ addNewSource });
                 @click.stop="forceOpenSignatureModal(item.idx)"
               >
                 <div
-                  class="bg-blue-100 hover:bg-blue-200 text-blue-700 text-[9px] px-2 py-0.5 rounded cursor-pointer flex items-center gap-1 shadow-sm"
+                  class="bg-blue-100 hover:bg-blue-200 text-blue-800 font-semibold text-[9px] px-2 py-0.5 rounded cursor-pointer flex items-center gap-1 shadow-sm"
                 >
-                  <FontAwesomeIcon :icon="['fal', 'pencil']" class="text-blue-700" style="font-size: 0.6rem" />
+                  <FontAwesomeIcon :icon="['fal', 'pencil']" class="text-blue-800" style="font-size: 0.6rem" />
                   <span>Edit Signature</span>
                 </div>
               </div>
