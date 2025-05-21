@@ -85,19 +85,45 @@ const signatureCallback = ref<((signature: string) => void) | null>(null);
 axios
   .get(`contract-templates?role=${profile.role}&domain_id=${profile.domain_id}`)
   .then(async ({ data }: { data: IContractTemplate[] }) => {
-    if (data && data.length > 0) {
-      for (const template of data) {
-        const { name, signature_placements } = template;
-        axios.post(`user/contract-preview/${encodeURIComponent(name)}`, profile).then((response) => {
-          contracts.value.push({
-            name,
-            url: response.data,
-            require_sign: signature_placements !== null,
-            signature_placements
-          });
-        });
-      }
+    if (!data || data.length === 0) {
+      return;
     }
+    const documentOrder = [
+      'Platform Agreement',
+      'Long Form',
+      'Wire Fraud Warning',
+      'Property Insurance',
+      'Brokerage Service'
+    ];
+
+    const sortedTemplates = data.sort((a, b) => {
+      const indexA = documentOrder.indexOf(a.name);
+      const indexB = documentOrder.indexOf(b.name);
+
+      if (indexA !== -1 && indexB !== -1) {
+        return indexA - indexB;
+      }
+
+      return a.name.localeCompare(b.name);
+    });
+
+    const contractPromises = sortedTemplates.map((template) => {
+      const { name, signature_placements } = template;
+      return axios
+        .post(`user/contract-preview/${encodeURIComponent(name)}`, profile)
+        .then((response) => ({
+          name,
+          url: response.data,
+          require_sign: signature_placements !== null,
+          signature_placements
+        }))
+    });
+
+    const fetchedContracts = await Promise.all(contractPromises);
+    contracts.value = fetchedContracts.filter(Boolean);
+  })
+  .catch((error) => {
+    console.error('Error fetching contract templates:', error);
   });
 
 function handleConfirm() {
