@@ -1,38 +1,138 @@
 <template>
   <div class="w-full flex flex-col gap-5">
-    <h1 class="text-base-300 font-medium text-sm sm:text-base">
-      {{
-        profile.role === 'contractor'
-          ? 'Make sure the following information is correct. If you need to make changes, click the edit button.'
-          : 'By signing below, you agree to the terms and conditions of the platform agreement.'
-      }}
-    </h1>
-    <template v-if="contracts.length === 0">
-      <div class="w-full h-full min-h-[30vh] flex justify-center items-center">
-        <Loading />
+    <!-- Disclosure Modal -->
+    <div
+      v-if="showDisclosureModal"
+      class="fixed inset-0 bg-gray-50 z-50 flex flex-col justify-center items-center p-5 overflow-auto"
+    >
+      <div class="max-w-4xl w-full mx-auto bg-white shadow-sm p-6 md:p-8 overflow-auto">
+        <div class="mb-8">
+          <h1 class="text-2xl font-bold text-gray-800 mb-3">You're Almost There!</h1>
+          <p class="text-sm text-gray-600 max-w-2xl">
+            There are a few documents that need to be reviewed and signed before your profile is set up!
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 mb-8">
+          <div class="bg-gray-50 rounded-lg p-5 border border-gray-200">
+            <h2 class="text-base font-semibold text-primary-800 mb-3 flex items-center">
+              <span class="mr-2">For Improov</span>
+            </h2>
+            <ul class="space-y-2">
+              <li class="flex items-start">
+                <span class="text-xs text-gray-700">Improov Platform Agreement</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-gray-50 rounded-lg p-5 border border-gray-200">
+            <h2 class="text-base font-semibold text-primary-800 mb-3 flex items-center">
+              <span class="mr-2">For BT Realty & Associates</span>
+            </h2>
+            <ul class="space-y-2">
+              <li class="flex items-start">
+                <span class="text-xs text-gray-700">Residential Buyer/Tenant Representation Agreement Long Form</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-xs text-gray-700">Wire Fraud Warning</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-xs text-gray-700">Information About Property Insurance</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-xs text-gray-700">Information About Brokerage Services</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-blue-50 rounded-lg p-5 border border-blue-100 mb-8">
+          <h3 class="text-sm font-semibold text-blue-800 mb-2">Important Disclosure</h3>
+          <p class="text-xs text-blue-900 leading-relaxed">
+            Improov Technologies, Inc. and BT Realty & Associates, LLC are independent and separate entities. Im'proov
+            Technologies owns and operates the investor software platform and does not engage in real estate brokerage
+            services. BT Realty & Associates, LLC is a Texas licensed real estate brokerage and is not affiliated with
+            the operation or management of the Im'proov platform.
+          </p>
+        </div>
+
+        <div class="flex justify-end gap-4">
+          <Button @click="closeDisclosureModal" variant="primary" size="lg" class="w-full max-w-80"> Continue </Button>
+        </div>
       </div>
-    </template>
-    <template v-else>
-      <div :key="activeContractIndex" class="w-full h-full relative">
-        <template v-for="(contract, i) in [contracts[activeContractIndex]]" :key="i">
-          <SignablePdfViewer
-            cancel-text="Edit"
-            :busy-on-confirm="false"
-            :confirm-text="activeContractIndex === contracts.length - 1 ? 'Continue' : 'Next Document'"
-            :src="contracts[activeContractIndex].url"
-            @on:cancel="emit('on:edit')"
-            @on:confirm="handleConfirm"
-            :is-signable="contract.require_sign"
-            :signature-position="
-              contract.signature_placements &&
-              contract.signature_placements.filter((placement) => placement.type === 'user')
-            "
-            :signature-val="profile.signature || undefined"
-            @on:openSignatureModal="openSignatureModal"
-          />
-        </template>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div
+      v-if="showConfirmationModal"
+      class="fixed inset-0 bg-gray-50 z-50 flex flex-col justify-center items-center p-5 overflow-auto"
+    >
+      <div class="max-w-4xl w-full mx-auto bg-white shadow-sm p-6 md:p-8 overflow-auto">
+        <div class="mb-8">
+          <h1 class="text-2xl font-bold text-gray-800 mb-3">Congratulations!</h1>
+          <p class="text-sm text-gray-600 max-w-2xl">Your copies have been sent to your email.</p>
+          <p class="text-sm text-gray-600 max-w-2xl mt-2">
+            Please look for an email from <span class="text-primary-500 font-medium">noreply@improov.com</span>.
+          </p>
+        </div>
+
+        <div class="mb-8">
+          <h2 class="text-xl font-semibold text-primary-800 mb-3">One Last Step To Go!</h2>
+        </div>
+
+        <div class="bg-blue-50 rounded-lg p-5 border border-blue-100 mb-8">
+          <h3 class="text-sm font-semibold text-blue-800 mb-2">Disclosure</h3>
+          <p class="text-xs text-blue-900 leading-relaxed">
+            Im'proov Technologies, Inc. and BT Realty & Associates, LLC are independent and separate entities. Im'proov
+            Technologies owns and operates the investor software platform and does not engage in real estate brokerage
+            services. BT Realty & Associates, LLC is a Texas licensed real estate brokerage and is not affiliated with
+            the operation or management of the Im'proov platform.
+          </p>
+        </div>
+
+        <div class="flex justify-end gap-4">
+          <Button @click="handleConfirmationContinue" variant="primary" size="lg" class="w-full max-w-80">
+            Continue
+          </Button>
+        </div>
       </div>
-    </template>
+    </div>
+
+    <div v-if="!showDisclosureModal && !showConfirmationModal" class="w-full flex flex-col gap-5">
+      <h1 class="text-base-300 font-medium text-sm sm:text-base">
+        {{
+          profile.role === 'contractor'
+            ? 'Make sure the following information is correct. If you need to make changes, click the edit button.'
+            : 'By signing below, you agree to the terms and conditions of the platform agreement.'
+        }}
+      </h1>
+      <template v-if="contracts.length === 0">
+        <div class="w-full h-full min-h-[30vh] flex justify-center items-center">
+          <Loading />
+        </div>
+      </template>
+      <template v-else>
+        <div :key="activeContractIndex" class="w-full h-full relative">
+          <template v-for="(contract, i) in [contracts[activeContractIndex]]" :key="i">
+            <SignablePdfViewer
+              cancel-text="Edit"
+              :busy-on-confirm="false"
+              :confirm-text="activeContractIndex === contracts.length - 1 ? 'Continue' : 'Next Document'"
+              :src="contracts[activeContractIndex].url"
+              @on:cancel="emit('on:edit')"
+              @on:confirm="handleConfirm"
+              :is-signable="contract.require_sign"
+              :signature-position="
+                contract.signature_placements &&
+                contract.signature_placements.filter((placement) => placement.type === 'user')
+              "
+              :signature-val="profile.signature || undefined"
+              @on:openSignatureModal="openSignatureModal"
+            />
+          </template>
+        </div>
+      </template>
+    </div>
   </div>
 
   <SignatureModal
@@ -54,12 +154,26 @@ import type { UserResponseInterface } from '@/models/user.ts';
 import { useAuthStore } from '@/stores/auth.ts';
 import type { IContractTemplate } from '@/models/contractTemplate.ts';
 import SignablePdfViewer from './SignablePdfViewer.vue';
+import Button from '@/components/Form/Button.vue';
 
 const emit = defineEmits<{ (e: 'on:next'): void; (e: 'on:edit'): void }>();
 
 const props = defineProps<{
   name: string;
 }>();
+
+// New ref for disclosure modal
+const showDisclosureModal = ref<boolean>(true);
+const showConfirmationModal = ref<boolean>(false);
+
+const closeDisclosureModal = () => {
+  showDisclosureModal.value = false;
+};
+
+const handleConfirmationContinue = () => {
+  showConfirmationModal.value = false;
+  emit('on:next');
+};
 
 interface IContract {
   name: string;
@@ -133,7 +247,7 @@ function handleConfirm() {
   }
 
   if (contracts.value.length === activeContractIndex.value + 1) {
-    emit('on:next');
+    showConfirmationModal.value = true;
   } else {
     activeContractIndex.value += 1;
   }
