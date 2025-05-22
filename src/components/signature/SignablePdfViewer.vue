@@ -320,7 +320,6 @@ defineExpose({ addNewSource });
                   </div>
                 </div>
               </div>
-
             </template>
           </template>
         </div>

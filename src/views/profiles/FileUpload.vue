@@ -14,6 +14,7 @@
         :placeholder="`Click here to upload your ${file.name}`"
         @changed="(uploadedFiles) => $emit('changed', uploadedFiles, file.name)"
         class="!mt-1"
+        :allow-photo="false"
       />
     </template>
   </div>

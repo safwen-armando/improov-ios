@@ -5,7 +5,12 @@
     <div
       class="flex flex-col bg-white border border-gray-200 shadow-2xs rounded-xl dark:bg-neutral-800 dark:border-neutral-700"
     >
-      <Popper v-if="Object.keys(uploads).length === 0" class="w-full" placement="auto" offset-distance="-100px">
+      <Popper
+        v-if="Object.keys(uploads).length === 0 && allowPhoto"
+        class="w-full"
+        placement="auto"
+        offset-distance="-100px"
+      >
         <div class="py-3 w-full cursor-pointer text-center">
           <FontAwesomeIcon :icon="icon" fill="text-primary-500" class="flex-shrink-0 size-8 !text-primary-800" />
           <div class="text-primary-800">{{ placeholder }}</div>
@@ -14,6 +19,12 @@
           <UploadingOptions @on-select-option="handleFileUploaderTypeSelect($event, close)" />
         </template>
       </Popper>
+      <div v-else-if="Object.keys(uploads).length === 0 && !allowPhoto" class="p-4 md:p-5 space-y-7">
+        <div role="button" @click="inputElement.click()" class="py-3 w-full cursor-pointer text-center">
+          <FontAwesomeIcon :icon="icon" fill="text-primary-500" class="flex-shrink-0 size-8 !text-primary-800" />
+          <div class="text-primary-800">{{ placeholder }}</div>
+        </div>
+      </div>
       <div v-else class="p-4 md:p-5 space-y-7">
         <div v-for="(tmpFile, name) in uploads" :key="name">
           <!-- Uploading File Content -->
@@ -82,12 +93,14 @@ const props = withDefaults(
     files?: TempFile | TempFile[] | null;
     placeholder?: string;
     multiple?: boolean;
+    allowPhoto?: boolean;
   }>(),
   {
     accept: 'image/jpeg,image/png,image/gif,image/webp,image/svg+xml,image/bmp,image/tiff,application/pdf',
     icon: () => ['far', 'cloud-arrow-up'],
     placeholder: 'Upload your file here',
-    files: null
+    files: null,
+    allowPhoto: true
   }
 );
 
