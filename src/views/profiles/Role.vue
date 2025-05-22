@@ -5,6 +5,7 @@
         v-for="(role, index) in roles"
         :key="role.value"
         class="bg-white p-3 mb-4 rounded-md border-gray-88 border position-relative"
+        :class="{'opacity-50 pointer-events-none': role.value === 'contractor'}"
         @click="submitRole(role.value)"
       >
         <InputRadio v-model="value" :value="role.value" :id="index.toString()">

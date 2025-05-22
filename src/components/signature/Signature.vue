@@ -183,77 +183,101 @@ SignaturePad.prototype.removeBlanks = function (type: string): string {
 function addNameAndTimestamp(signatureImg: string): Promise<string> {
   if (!props.name && !props.showTimestamp) return Promise.resolve(signatureImg);
 
-  const tempCanvas = document.createElement('canvas');
-  const tempCtx = tempCanvas.getContext('2d');
-  if (!tempCtx) return Promise.resolve(signatureImg);
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('2d');
+  if (!context) return Promise.resolve(signatureImg);
 
   const img = new Image();
   img.src = signatureImg;
 
   return new Promise<string>((resolve) => {
     img.onload = () => {
-      const padding = 120;
+      // How much extra space to add above/below the image for the text area
+      const verticalPadding = 120;
+      // Space to leave on the left and right of the text
       const horizontalPadding = 20;
 
-      tempCtx.font = '48px Arial';
+      // Set up font for measuring and drawing
+      context.font = '48px Arial';
 
+      // Will accumulate the total width needed to fit both name and date
       let totalTextWidth = 0;
-      let nameText = '';
-      let timestampText = '';
+      let authorName = '';
+      let dateText = '';
 
+      // If a name prop is provided, include it
       if (props.name) {
-        nameText = props.name;
-        totalTextWidth += tempCtx.measureText(nameText).width;
+        authorName = props.name;
+        totalTextWidth += context.measureText(authorName).width;
       }
 
+      // If we should show the timestamp, format today’s date
       if (props.showTimestamp) {
-        const date = new Date();
-        const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' };
-        timestampText = `(${date.toLocaleDateString('en-US', options)})`;
+        const today = new Date();
+        const options: Intl.DateTimeFormatOptions = {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        };
+        dateText = `(${today.toLocaleDateString('en-US', options)})`;
 
-        if (nameText) totalTextWidth += 30;
-
-        totalTextWidth += tempCtx.measureText(timestampText).width;
+        // Add a little gap between name and date if both are present
+        if (authorName) totalTextWidth += 30;
+        totalTextWidth += context.measureText(dateText).width;
       }
 
-      const neededWidth = totalTextWidth + horizontalPadding * 2;
-      const canvasWidth = Math.max(img.width, neededWidth);
+      // Compute how wide the canvas needs to be
+      const requiredWidth = totalTextWidth + horizontalPadding * 2;
+      // Ensure it’s at least as wide as the image
+      const canvasWidth = Math.max(img.width, requiredWidth);
 
-      tempCanvas.width = canvasWidth;
-      tempCanvas.height = img.height + padding;
+      // Resize the offscreen canvas
+      canvas.width = canvasWidth;
+      canvas.height = img.height + verticalPadding;
 
-      tempCtx.imageSmoothingEnabled = true;
-      tempCtx.imageSmoothingQuality = 'high';
+      // Improve image drawing quality
+      context.imageSmoothingEnabled = true;
+      context.imageSmoothingQuality = 'high';
 
-      const imageX = (canvasWidth - img.width) / 2;
-      tempCtx.drawImage(img, imageX, 0);
+      // Center the image horizontally
+      const imageOffsetX = (canvasWidth - img.width) / 2;
+      context.drawImage(img, imageOffsetX, 0);
 
-      tempCtx.font = '48px Arial';
-      tempCtx.fillStyle = '#002366';
+      // Set font and fill style for the text
+      context.font = '35px Arial';
+      context.fillStyle = '#002366';
 
-      const lineY = img.height + 20;
+      // Y position for the separator line, just below the image
+      const separatorY = img.height + 40;
 
-      tempCtx.beginPath();
-      tempCtx.moveTo(0, lineY);
-      tempCtx.lineTo(canvasWidth, lineY);
-      tempCtx.strokeStyle = '#002366';
-      tempCtx.lineWidth = 1.5;
-      tempCtx.stroke();
+      // Draw a horizontal line under the image
+      context.beginPath();
+      context.moveTo(0, separatorY);
+      context.lineTo(canvasWidth, separatorY);
+      context.strokeStyle = '#002366';
+      context.lineWidth = 1.5;
+      context.stroke();
 
-      const textY = lineY + 70;
-      const textStartX = horizontalPadding;
+      // Y position where we’ll draw the text
+      const textBaselineY = separatorY + 40;
+      // Starting X position for the first piece of text
+      const textOffsetX = horizontalPadding;
 
-      if (nameText) {
-        tempCtx.fillText(nameText, textStartX, textY);
+      // Draw the author’s name if present
+      if (authorName) {
+        context.fillText(authorName, textOffsetX, textBaselineY);
       }
 
-      if (timestampText) {
-        const timestampX = nameText ? textStartX + tempCtx.measureText(nameText).width + 30 : textStartX;
-        tempCtx.fillText(timestampText, timestampX, textY);
+      // Draw the date text if present, to the right of the name
+      if (dateText) {
+        const dateTextX = authorName ? textOffsetX + context.measureText(authorName).width + 30 : textOffsetX;
+        context.fillText(dateText, dateTextX, textBaselineY);
       }
 
-      resolve(tempCanvas.toDataURL(props.format));
+      // Return the final image data URL in the requested format
+      resolve(canvas.toDataURL(props.format));
     };
+
   });
 }
 </script>

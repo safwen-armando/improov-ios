@@ -30,7 +30,7 @@
           has-initial
           :initial="formData.initial"
           :name="props.name"
-          :showTimestamp="props.showTimestamp"
+          :show-timestamp="props.showTimestamp"
           @on:done="signed"
           @on:cancel="closeModal"
           :close-on-save="false"
