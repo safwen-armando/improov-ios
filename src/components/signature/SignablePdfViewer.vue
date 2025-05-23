@@ -132,8 +132,8 @@ function defaultPosition(pos: SignaturePosition) {
   };
 }
 
-function fitFontSize(text, maxWidth, initialSize = 100): number {
-  const ctx = document.createElement('canvas').getContext('2d');
+function fitFontSize(text: string, maxWidth: number, initialSize: number = 100): number {
+  const ctx = document.createElement('canvas').getContext('2d') as CanvasRenderingContext2D;
   ctx.font = `${initialSize}px ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"`;
   const measured = ctx.measureText(text).width;
   const scale = maxWidth / measured;
