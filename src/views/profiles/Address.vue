@@ -29,8 +29,8 @@ const alert = inject('alert') as TAlert;
 const formContainer = ref<HTMLDivElement | null>(null);
 const formData = reactive<Partial<IAddress>>({
   street_address: '',
-  route: '',
-  route_type: '',
+  unit: '',
+  unit_type: '',
   locality: '',
   state_id: null,
   zip: ''
@@ -40,8 +40,8 @@ Object.assign(formData, store.profile.home_address);
 
 if (import.meta.env.VITE_DEBUG_MODE === 'true') {
   formData.street_address = formData.street_address || '123 Street R';
-  formData.route = '';
-  formData.route_type = '';
+  formData.unit = '';
+  formData.unit_type = '';
   formData.locality = formData.locality || 'San Antonio';
   formData.state_id = formData.state_id || 44;
   formData.zip = formData.zip || '78216';

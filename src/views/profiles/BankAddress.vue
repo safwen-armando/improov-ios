@@ -50,8 +50,8 @@ const formContainer = ref<HTMLDivElement | null>(null);
 const formData = reactive<Partial<IAddress>>({
   same_as_home: false,
   street_address: '',
-  route: '',
-  route_type: '',
+  unit: '',
+  unit_type: '',
   locality: '',
   state_id: null,
   zip: ''

@@ -19,7 +19,7 @@
     <div class="w-full flex flex-col sm:flex-row justify-start items-start sm:gap-4">
       <div class="w-full sm:w-3/5 mb-4 space-y-1">
         <Input
-          v-model="addressData.route"
+          v-model="addressData.unit"
           placeholder="Address 2"
           class="address-input-group"
           minlength="1"
@@ -33,7 +33,7 @@
       </div>
       <div class="w-full sm:w-2/5">
         <SelectInput
-          v-model="addressData.route_type"
+          v-model="addressData.unit_type"
           :options="['Apartment', 'Suite', 'Floor', 'Building', 'Unit', 'Other']"
           class="mb-4 address-input-group"
         >
@@ -110,8 +110,8 @@ axios.get('states').then(({ data }) => {
 
 const defaultAddressData: Partial<IAddress> = {
   street_address: '',
-  route: '',
-  route_type: '',
+  unit: '',
+  unit_type: '',
   locality: '',
   state_id: null,
   zip: ''

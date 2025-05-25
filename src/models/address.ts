@@ -18,6 +18,7 @@ export interface IAddress {
   route: string;
   route_type: null | string;
   route_suffix: string;
+  unit: null | string;
   unit_type: null | string;
   unit_number: string;
   intersection: null | string;
