@@ -117,8 +117,10 @@
             <SignablePdfViewer
               cancel-text="Edit"
               :busy-on-confirm="false"
+              ref="signature-viewer-container"
               :confirm-text="activeContractIndex === contracts.length - 1 ? 'Continue' : 'Next Document'"
               :src="contracts[activeContractIndex].url"
+              :refresh-token="contracts[activeContractIndex].updated_at"
               @on:cancel="emit('on:edit')"
               @on:confirm="handleConfirm"
               :is-signable="contract.require_sign"
@@ -179,6 +181,7 @@ interface IContract {
   name: string;
   url: string;
   require_sign: boolean;
+  updated_at: number;
   signature_placements: {
     x: number;
     y: number;
@@ -195,6 +198,7 @@ const store = useAuthStore();
 const profile = store.profile as UserResponseInterface;
 const signatureEl = ref<typeof SignatureModal>(SignatureModal);
 const signatureCallback = ref<((signature: string) => void) | null>(null);
+let templates: IContractTemplate[] = [];
 
 axios
   .get(`contract-templates?role=${profile.role}&domain_id=${profile.domain_id}`)
@@ -202,43 +206,27 @@ axios
     if (!data || data.length === 0) {
       return;
     }
-    const documentOrder = [
-      'Platform Agreement',
-      'Long Form',
-      'Wire Fraud Warning',
-      'Property Insurance',
-      'Brokerage Service'
-    ];
-
-    const sortedTemplates = data.sort((a, b) => {
-      const indexA = documentOrder.indexOf(a.name);
-      const indexB = documentOrder.indexOf(b.name);
-
-      if (indexA !== -1 && indexB !== -1) {
-        return indexA - indexB;
-      }
-
-      return a.name.localeCompare(b.name);
-    });
-
-    const contractPromises = sortedTemplates.map((template) => {
-      const { name, signature_placements } = template;
-      return axios
-        .post(`user/contract-preview/${encodeURIComponent(name)}`, profile)
-        .then((response) => ({
-          name,
-          url: response.data,
-          require_sign: signature_placements !== null,
-          signature_placements
-        }))
-    });
-
-    const fetchedContracts = await Promise.all(contractPromises);
-    contracts.value = fetchedContracts.filter(Boolean);
+    fetchContractTemplates((templates = data));
   })
   .catch((error) => {
     console.error('Error fetching contract templates:', error);
   });
+
+async function fetchContractTemplates(templates: IContractTemplate[]): Promise<void> {
+  const time = Date.now();
+  for (const [index, template] of templates.entries()) {
+    const { name, signature_placements } = template;
+    const { data } = await axios.post(`user/contract-preview/${encodeURIComponent(name)}`, profile);
+
+    contracts.value[index] = {
+      name,
+      url: data,
+      updated_at: time,
+      require_sign: signature_placements !== null,
+      signature_placements
+    };
+  }
+}
 
 function handleConfirm() {
   if (!profile.signature) {
@@ -259,10 +247,17 @@ function openSignatureModal(callback: (signature: string) => void) {
 }
 
 async function sign(data: { initial: string; signature: string; signatureWithNoTimeStamp?: string }) {
+  if (data.initial !== store.profile.initial) {
+    store.setSignature(null, data.initial);
+    // We are making this request here since we don't want to add the signatures yet.
+    fetchContractTemplates(templates);
+  }
+
   store.setSignature(data.signature, data.initial);
   if (data.signatureWithNoTimeStamp) {
     store.setSignatureWithNoTimeStamp(data.signatureWithNoTimeStamp);
   }
+
   // Call the callback if it exists
   if (signatureCallback.value) {
     signatureCallback.value(data.signature);

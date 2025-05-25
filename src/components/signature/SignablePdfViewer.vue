@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { usePDF, VuePDF } from '@tato30/vue-pdf';
-import { computed, type Ref, ref, watch, nextTick, useTemplateRef } from 'vue';
+import { computed, type Ref, ref, watch, nextTick } from 'vue';
 import Overlay from '@/components/Overlay.vue';
 import type { PDFSrc } from '@tato30/vue-pdf/src/components/types.ts';
 import { serviceUrl } from '@/helpers/uri.ts';
@@ -34,6 +34,7 @@ const props = defineProps<{
   raw?: boolean;
   busyOnConfirm?: boolean;
   isSignable?: boolean;
+  refreshToken?: number;
   signaturePosition?: SignaturePosition[];
   debug?: boolean;
   signatureVal?: string;
@@ -51,7 +52,6 @@ const signature = ref<string>(props.signatureVal || '');
 // Track which positions have been signed by their index
 const signedPositions = ref<Record<number, { signed: boolean; signature: string; timestamp?: string }>>({});
 const signaturePositions = computed(() => props.signaturePosition || []);
-const pdfContainerRef = useTemplateRef<HTMLElement | null>('vue-pdf-container');
 
 watch(
   () => props.signatureVal,
@@ -64,6 +64,18 @@ watch(
 );
 
 if (props.src !== undefined) {
+  init();
+}
+
+watch(
+  () => props.refreshToken,
+  () => {
+    pdfs.value = [];
+    init();
+  }
+);
+
+function init() {
   const sources = Array.isArray(props.src) ? props.src : [props.src];
   sources.forEach((source) => addNewSource(source as string, props.raw));
 }
@@ -105,7 +117,9 @@ function openSignatureModal(positionIdx: number) {
       timestamp: new Date().toLocaleDateString()
     };
   } else {
-    emit('on:openSignatureModal', (newSignature: string) => {
+    emit(
+      'on:openSignatureModal',
+      (newSignature: string) => {
         signedPositions.value[positionIdx] = {
           signed: true,
           signature: newSignature,
@@ -126,7 +140,7 @@ function isPositionOnCurrentPage(position: SignaturePosition) {
 function defaultPosition(pos: SignaturePosition) {
   return {
     left: `${pos.x * 1.1}px`,
-    top: `${pos.y * 1.140}px`,
+    top: `${pos.y * 1.14}px`,
     fontSize: `${Math.min(fitFontSize('CLICK HERE TO SIGN ', pos.width) - 4, 16)}px`,
     pointerEvents: 'all' as const
   };
@@ -172,7 +186,9 @@ function getSignatureForPosition(positionIdx: number): string {
 function forceOpenSignatureModal(positionIdx: number) {
   const oldSignature = signature.value;
 
-  emit('on:openSignatureModal', (newSignature: string) => {
+  emit(
+    'on:openSignatureModal',
+    (newSignature: string) => {
       // Update the current position
       const currentTimestamp = signedPositions.value[positionIdx]?.timestamp || new Date().toLocaleDateString();
       signedPositions.value[positionIdx] = {
@@ -210,7 +226,6 @@ const hasUnsignedPositions = computed(() => {
     return !isPositionSigned(positionIdx);
   });
 });
-
 
 defineExpose({ addNewSource });
 </script>
@@ -266,7 +281,7 @@ defineExpose({ addNewSource });
           <div v-if="loadings[i]" class="absolute inset-0 flex items-center justify-center">
             <Loading />
           </div>
-          <template v-else>
+          <div v-else>
             <VuePDF :pdf="pdf" :page="page" fit-parent />
             <!-- Signature placeholders for single page mode -->
             <template v-if="isSignable && signaturePositions.length > 0">
@@ -274,11 +289,12 @@ defineExpose({ addNewSource });
                 v-for="(pos, idx) in signaturePositions"
                 :style="defaultPosition(pos)"
                 v-show="isPositionOnCurrentPage(pos)"
-                :key="idx" class="absolute cursor-pointer z-10 transition-all duration-200 signature-area"
+                :key="idx"
+                class="absolute cursor-pointer z-10 transition-all duration-200 signature-area"
               >
                 <div
                   role="button"
-                  :style="{ width: `${pos.width}px`, height: `${pos.height}px`, }"
+                  :style="{ width: `${pos.width}px`, height: `${pos.height}px` }"
                   :class="{
                     'border-4 border-dashed border-blue-600 hover:border-blue-400 bg-white/90': !isPositionSigned(idx),
                     'border border-blue-400 bg-white': isPositionSigned(idx)
@@ -300,7 +316,7 @@ defineExpose({ addNewSource });
                     @click="openSignatureModal(idx)"
                   >
                     <div class="w-full h-full flex items-center justify-center gap-2 cursor-pointer bg-white/60">
-                      <span class="text-blue-600  font-semibold">CLICK HERE TO SIGN</span>
+                      <span class="text-blue-600 font-semibold">CLICK HERE TO SIGN</span>
                       <FontAwesomeIcon :icon="['fal', 'pen-fancy']" class="text-blue-600" />
                     </div>
                   </div>
@@ -321,7 +337,7 @@ defineExpose({ addNewSource });
                 </div>
               </div>
             </template>
-          </template>
+          </div>
         </div>
       </div>
       <div

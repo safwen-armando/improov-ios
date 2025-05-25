@@ -19,3 +19,7 @@ export function getFormattedTime(date: Date | string, format: string = 'mediumTi
 export function getIsoDate(date: Date | string, format: string = 'isoDate'): string {
   return dateFormat(date, format, true);
 }
+
+export function sleep(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
