@@ -140,7 +140,7 @@ function isPositionOnCurrentPage(position: SignaturePosition) {
 function defaultPosition(pos: SignaturePosition) {
   return {
     left: `${pos.x * 1.1}px`,
-    top: `${pos.y * 1.14}px`,
+    top: `${pos.y * 1.116}px`,
     fontSize: `${Math.min(fitFontSize('CLICK HERE TO SIGN ', pos.width) - 4, 16)}px`,
     pointerEvents: 'all' as const
   };
