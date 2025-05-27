@@ -128,8 +128,16 @@
                 contract.signature_placements &&
                 contract.signature_placements.filter((placement) => placement.type === 'user')
               "
+              :initials-position="
+                contract.signature_placements &&
+                contract.signature_placements.filter((placement) => placement.type === 'initials').length > 0
+                  ? contract.signature_placements.filter((placement) => placement.type === 'initials')
+                  : undefined
+              "
               :signature-val="profile.signature || undefined"
+              :initials-val="profile.initial || undefined"
               @on:open-signature-modal="openSignatureModal"
+              @on:open-initials-modal="openInitialsModal"
             />
           </template>
         </div>
@@ -137,7 +145,7 @@
     </div>
   </div>
 
-  <SignatureModal
+  <SignaturePad
     modal-class="!w-[768px] mx-auto"
     ref="signatureEl"
     type="signature"
@@ -146,12 +154,22 @@
     :name="props.name"
     :show-timestamp="true"
   />
+
+  <SignaturePad
+    modal-class="!w-[768px] mx-auto"
+    ref="initialsEl"
+    type="initials"
+    title="Initials Modal"
+    @on:confirm="signInitials"
+    :name="props.name"
+    :show-timestamp="false"
+  />
 </template>
 <script lang="ts" setup>
 import { ref } from 'vue';
 import axios from 'axios';
 import Loading from '@/components/Loading.vue';
-import SignatureModal from '@/components/signature/SignatureModal.vue';
+import SignaturePad from '@/components/signature/SignaturePad.vue';
 import type { UserResponseInterface } from '@/models/user.ts';
 import { useAuthStore } from '@/stores/auth.ts';
 import type { IContractTemplate } from '@/models/contractTemplate.ts';
@@ -196,9 +214,11 @@ const contracts = ref<IContract[]>([]);
 const activeContractIndex = ref<number>(0);
 const store = useAuthStore();
 const profile = store.profile as UserResponseInterface;
-const signatureEl = ref<typeof SignatureModal>(SignatureModal);
+const signatureEl = ref<typeof SignaturePad>(SignaturePad);
 const signatureCallback = ref<((signature: string) => void) | null>(null);
-let templates: IContractTemplate[] = [];
+
+const initialsEl = ref<typeof SignaturePad>(SignaturePad);
+const initialsCallback = ref<((initials: string) => void) | null>(null);
 
 axios
   .get(`contract-templates?role=${profile.role}&domain_id=${profile.domain_id}`)
@@ -206,7 +226,7 @@ axios
     if (!data || data.length === 0) {
       return;
     }
-    fetchContractTemplates((templates = data));
+    fetchContractTemplates(data);
   })
   .catch((error) => {
     console.error('Error fetching contract templates:', error);
@@ -246,14 +266,13 @@ function openSignatureModal(callback: (signature: string) => void) {
   signatureEl.value.openModal();
 }
 
-async function sign(data: { initial: string; signature: string; signatureWithNoTimeStamp?: string }) {
-  if (data.initial !== store.profile.initial) {
-    store.setSignature(null, data.initial);
-    // We are making this request here since we don't want to add the signatures yet.
-    fetchContractTemplates(templates);
-  }
+function openInitialsModal(callback: (initial: string) => void) {
+  initialsCallback.value = callback;
+  initialsEl.value.openModal();
+}
 
-  store.setSignature(data.signature, data.initial);
+async function sign(data: { signature: string; signatureWithNoTimeStamp?: string }) {
+  store.setSignature(data.signature, '');
   if (data.signatureWithNoTimeStamp) {
     store.setSignatureWithNoTimeStamp(data.signatureWithNoTimeStamp);
   }
@@ -264,5 +283,13 @@ async function sign(data: { initial: string; signature: string; signatureWithNoT
     signatureCallback.value = null;
   }
   // handleConfirm();
+}
+
+async function signInitials(data: { signature: string; signatureWithNoTimeStamp?: string }) {
+  // Call the callback if it exists
+  if (initialsCallback.value) {
+    initialsCallback.value(data.signature); // Use signature as initials since we're drawing initials
+    initialsCallback.value = null;
+  }
 }
 </script>
