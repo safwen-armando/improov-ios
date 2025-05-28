@@ -134,6 +134,7 @@
               :initials-val="profile.initial || undefined"
               @on:open-signature-modal="openSignatureModal"
               @on:open-initials-modal="openInitialsModal"
+              @on:initials-updated="handleInitialsUpdate"
             />
           </template>
         </div>
@@ -158,7 +159,7 @@
     title="Initials Modal"
     @on:confirm="signInitials"
     :name="props.name"
-    :show-timestamp="false"
+    :show-timestamp="true"
   />
 </template>
 <script lang="ts" setup>
@@ -279,6 +280,12 @@ async function signInitials(data: { signature: string; signatureWithNoTimeStamp?
   if (initialsCallback.value) {
     initialsCallback.value(data.signature); // Use signature as initials since we're drawing initials
     initialsCallback.value = null;
+  }
+}
+
+function handleInitialsUpdate(newInitials: string) {
+  if (profile) {
+    profile.initial = newInitials;
   }
 }
 </script>

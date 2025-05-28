@@ -5,7 +5,7 @@
     @on:close="closeModal"
     class="sm:px-5"
     @on:toggle="modalReady"
-    :modal-class="modalClass"
+    :modal-class="computedModalClass"
   >
     <div class="mt-2 sm:mt-3" ref="container">
       <p class="font-sans font-medium text-sm leading-5 text-gray-500 mb-2">
@@ -13,6 +13,15 @@
       </p>
       <div class="relative">
         <Signature
+          v-if="props.type === 'signature'"
+          :name="props.name"
+          :show-timestamp="props.showTimestamp"
+          @on:done="signed"
+          @on:cancel="closeModal"
+          :close-on-save="false"
+        />
+        <TypedInitials
+          v-else
           :name="props.name"
           :show-timestamp="props.showTimestamp"
           @on:done="signed"
@@ -26,6 +35,7 @@
 
 <script setup lang="ts">
 import Signature from '@/components/signature/Signature.vue';
+import TypedInitials from '@/components/signature/TypedInitials.vue';
 import Modal from '@/components/Modal.vue';
 import { inject, reactive, ref, computed } from 'vue';
 import { FormValidator } from '@/middlewares/form';
@@ -99,6 +109,16 @@ function openModal(): void {
 function closeModal(): void {
   open.value = false;
 }
+
+const computedModalClass = computed(() => {
+  let classes = props.modalClass || '';
+
+  if (props.type === 'initials') {
+    classes += ' max-w-2xl';
+  }
+
+  return classes;
+});
 
 defineExpose({ openModal });
 </script>
