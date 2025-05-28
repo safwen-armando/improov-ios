@@ -18,11 +18,21 @@ type SignaturePosition = {
   page: number;
 };
 
+type InitialsPosition = {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  type: string;
+  page: number;
+};
+
 const emit = defineEmits<{
   (e: 'on:confirm'): void;
   (e: 'on:cancel'): void;
   (e: 'on:additionalButtonAction'): void;
   (e: 'on:openSignatureModal', callback: (signature: string) => void, positionIdx: number): void;
+  (e: 'on:openInitialsModal', callback: (initials: string) => void, positionIdx: number): void;
 }>();
 
 const props = defineProps<{
@@ -36,8 +46,10 @@ const props = defineProps<{
   isSignable?: boolean;
   refreshToken?: number;
   signaturePosition?: SignaturePosition[];
+  initialsPosition?: InitialsPosition[];
   debug?: boolean;
   signatureVal?: string;
+  initialsVal?: string;
   name?: string;
   showTimestamp?: boolean;
 }>();
@@ -53,11 +65,33 @@ const signature = ref<string>(props.signatureVal || '');
 const signedPositions = ref<Record<number, { signed: boolean; signature: string; timestamp?: string }>>({});
 const signaturePositions = computed(() => props.signaturePosition || []);
 
+const initials = ref<string>(props.initialsVal || '');
+
+const signedInitialsPositions = ref<Record<number, { signed: boolean; initials: string; timestamp?: string }>>({});
+const initialsPositions = computed(
+  () =>
+    props.initialsPosition || [
+      { x: 100, y: 200, width: 120, height: 60, type: 'initials', page: 1 },
+      { x: 300, y: 400, width: 120, height: 60, type: 'initials', page: 1 },
+      { x: 500, y: 600, width: 120, height: 60, type: 'initials', page: 2 }
+    ]
+);
+
 watch(
   () => props.signatureVal,
   (newValue) => {
     if (newValue) {
       signature.value = newValue;
+    }
+  },
+  { immediate: true }
+);
+
+watch(
+  () => props.initialsVal,
+  (newValue) => {
+    if (newValue) {
+      initials.value = newValue;
     }
   },
   { immediate: true }
@@ -133,14 +167,42 @@ function openSignatureModal(positionIdx: number) {
   }
 }
 
+function openInitialsModal(positionIdx: number) {
+  if (initials.value) {
+    signedInitialsPositions.value[positionIdx] = {
+      signed: true,
+      initials: initials.value,
+      timestamp: new Date().toLocaleDateString()
+    };
+  } else {
+    emit(
+      'on:openInitialsModal',
+      (newInitials: string) => {
+        signedInitialsPositions.value[positionIdx] = {
+          signed: true,
+          initials: newInitials,
+          timestamp: new Date().toLocaleDateString()
+        };
+
+        initials.value = newInitials;
+      },
+      positionIdx
+    );
+  }
+}
+
 function isPositionOnCurrentPage(position: SignaturePosition) {
+  return position.page === page.value;
+}
+
+function isInitialsPositionOnCurrentPage(position: InitialsPosition) {
   return position.page === page.value;
 }
 
 function defaultPosition(pos: SignaturePosition) {
   return {
     left: `${pos.x * 1.1}px`,
-    top: `${pos.y * 1.14}px`,
+    top: `${pos.y * 1.116}px`,
     fontSize: `${Math.min(fitFontSize('CLICK HERE TO SIGN ', pos.width) - 4, 16)}px`,
     pointerEvents: 'all' as const
   };
@@ -183,6 +245,14 @@ function getSignatureForPosition(positionIdx: number): string {
   return signedPositions.value[positionIdx]?.signature || '';
 }
 
+function isInitialsPositionSigned(positionIdx: number): boolean {
+  return signedInitialsPositions.value[positionIdx]?.signed || false;
+}
+
+function getInitialsForPosition(positionIdx: number): string {
+  return signedInitialsPositions.value[positionIdx]?.initials || '';
+}
+
 function forceOpenSignatureModal(positionIdx: number) {
   const oldSignature = signature.value;
 
@@ -221,11 +291,54 @@ function forceOpenSignatureModal(positionIdx: number) {
 
 const hasUnsignedPositions = computed(() => {
   // Check if any position in the document is unsigned
-  return signaturePositions.value.some((position) => {
+  const hasUnsignedSignatures = signaturePositions.value.some((position) => {
     const positionIdx = signaturePositions.value.indexOf(position);
     return !isPositionSigned(positionIdx);
   });
+
+  const hasUnsignedInitials = initialsPositions.value.some((position) => {
+    const positionIdx = initialsPositions.value.indexOf(position);
+    return !isInitialsPositionSigned(positionIdx);
+  });
+
+  return hasUnsignedSignatures || hasUnsignedInitials;
 });
+
+function forceOpenInitialsModal(positionIdx: number) {
+  const oldInitials = initials.value;
+
+  emit(
+    'on:openInitialsModal',
+    (newInitials: string) => {
+      // Update the current position
+      const currentTimestamp = signedInitialsPositions.value[positionIdx]?.timestamp || new Date().toLocaleDateString();
+      signedInitialsPositions.value[positionIdx] = {
+        signed: true,
+        initials: newInitials,
+        timestamp: currentTimestamp
+      };
+
+      // Update all other positions that have the same initials
+      if (oldInitials) {
+        Object.keys(signedInitialsPositions.value).forEach((key) => {
+          const idx = parseInt(key);
+          if (
+            idx !== positionIdx &&
+            signedInitialsPositions.value[idx]?.signed &&
+            signedInitialsPositions.value[idx].initials === oldInitials
+          ) {
+            const timestamp = signedInitialsPositions.value[idx].timestamp;
+            signedInitialsPositions.value[idx].initials = newInitials;
+            signedInitialsPositions.value[idx].timestamp = timestamp;
+          }
+        });
+      }
+
+      initials.value = newInitials;
+    },
+    positionIdx
+  );
+}
 
 defineExpose({ addNewSource });
 </script>
@@ -333,6 +446,62 @@ defineExpose({ addNewSource });
                   >
                     <FontAwesomeIcon :icon="['fal', 'pencil']" class="text-blue-700" style="font-size: 0.6rem" />
                     <span>Edit Signature</span>
+                  </div>
+                </div>
+              </div>
+            </template>
+
+            <!-- Initials placeholders for single page mode -->
+            <template v-if="isSignable && initialsPositions.length > 0">
+              <div
+                v-for="(pos, idx) in initialsPositions"
+                :style="defaultPosition(pos)"
+                v-show="isInitialsPositionOnCurrentPage(pos)"
+                :key="`initials-${idx}`"
+                class="absolute cursor-pointer z-10 transition-all duration-200 signature-area"
+              >
+                <div
+                  role="button"
+                  :style="{ width: `${pos.width}px`, height: `${pos.height}px` }"
+                  :class="{
+                    'border-4 border-dashed border-blue-600 hover:border-blue-400 bg-white/90':
+                      !isInitialsPositionSigned(idx),
+                    'border border-blue-400 bg-white': isInitialsPositionSigned(idx)
+                  }"
+                >
+                  <!-- Initials container -->
+                  <div
+                    v-if="isInitialsPositionSigned(idx)"
+                    class="w-full h-full flex items-center justify-center"
+                    @click="openInitialsModal(idx)"
+                  >
+                    <img :src="getInitialsForPosition(idx)" class="h-auto w-full filter" />
+                  </div>
+
+                  <!-- Unsigned state -->
+                  <div
+                    v-else
+                    class="flex flex-col items-center justify-center w-full h-full"
+                    @click="openInitialsModal(idx)"
+                  >
+                    <div class="w-full h-full flex items-center justify-center gap-2 cursor-pointer bg-white/60">
+                      <span class="text-blue-600 font-semibold">CLICK TO INITIAL</span>
+                      <FontAwesomeIcon :icon="['fal', 'pen-fancy']" class="text-blue-600" />
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  v-if="isInitialsPositionSigned(idx)"
+                  :key="`edit-initials-btn-${idx}`"
+                  class="absolute bottom-[-1.9rem]"
+                  @click.stop="forceOpenInitialsModal(idx)"
+                >
+                  <div
+                    class="bg-blue-100 hover:bg-blue-200 text-blue-700 text-[9px] px-2 py-0.5 rounded cursor-pointer flex items-center gap-1 shadow-sm"
+                  >
+                    <FontAwesomeIcon :icon="['fal', 'pencil']" class="text-blue-700" style="font-size: 0.6rem" />
+                    <span>Edit Initials</span>
                   </div>
                 </div>
               </div>
