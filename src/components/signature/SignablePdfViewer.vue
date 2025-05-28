@@ -68,14 +68,7 @@ const signaturePositions = computed(() => props.signaturePosition || []);
 const initials = ref<string>(props.initialsVal || '');
 
 const signedInitialsPositions = ref<Record<number, { signed: boolean; initials: string; timestamp?: string }>>({});
-const initialsPositions = computed(
-  () =>
-    props.initialsPosition || [
-      { x: 100, y: 200, width: 120, height: 60, type: 'initials', page: 1 },
-      { x: 300, y: 400, width: 120, height: 60, type: 'initials', page: 1 },
-      { x: 500, y: 600, width: 120, height: 60, type: 'initials', page: 2 }
-    ]
-);
+const initialsPositions = ref(props.initialsPosition || []);
 
 watch(
   () => props.signatureVal,

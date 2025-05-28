@@ -174,13 +174,11 @@ function onNext(): void {
 
     axios
       .post('/auth/register', profile)
-      .then(() => {
-        // store.login(data)
-      })
+      .then(() => (pageIndex.value += 1))
       .catch(() => (processing.value = false));
+  } else {
+    pageIndex.value += 1;
   }
-
-  pageIndex.value += 1;
 }
 
 function backClick(): void {

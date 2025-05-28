@@ -125,14 +125,10 @@
               @on:confirm="handleConfirm"
               :is-signable="contract.require_sign"
               :signature-position="
-                contract.signature_placements &&
-                contract.signature_placements.filter((placement) => placement.type === 'user')
+                contract.signature_placements?.filter((p) => p.type === 'signature' && p.name === 'user')
               "
               :initials-position="
-                contract.signature_placements &&
-                contract.signature_placements.filter((placement) => placement.type === 'initials').length > 0
-                  ? contract.signature_placements.filter((placement) => placement.type === 'initials')
-                  : undefined
+                contract.signature_placements?.filter((p) => p.type === 'initials' && p.name === 'user')
               "
               :signature-val="profile.signature || undefined"
               :initials-val="profile.initial || undefined"
@@ -156,7 +152,7 @@
   />
 
   <SignaturePad
-    modal-class="!w-[768px] mx-auto"
+    modal-class="!w-[408px] mx-auto"
     ref="initialsEl"
     type="initials"
     title="Initials Modal"
@@ -172,7 +168,7 @@ import Loading from '@/components/Loading.vue';
 import SignaturePad from '@/components/signature/SignaturePad.vue';
 import type { UserResponseInterface } from '@/models/user.ts';
 import { useAuthStore } from '@/stores/auth.ts';
-import type { IContractTemplate } from '@/models/contractTemplate.ts';
+import type { IContractTemplate, ISignaturePlacement } from '@/models/contractTemplate.ts';
 import SignablePdfViewer from './SignablePdfViewer.vue';
 import Button from '@/components/Form/Button.vue';
 
@@ -200,14 +196,7 @@ interface IContract {
   url: string;
   require_sign: boolean;
   updated_at: number;
-  signature_placements: {
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-    type: string;
-    page: number;
-  }[];
+  signature_placements: ISignaturePlacement[] | null;
 }
 
 const contracts = ref<IContract[]>([]);

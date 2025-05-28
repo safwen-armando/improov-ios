@@ -5,6 +5,7 @@ export interface ISignaturePlacement {
   height: number;
   type: string;
   page: number;
+  name: string;
 }
 
 export interface IContractTemplate {
