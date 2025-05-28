@@ -33,6 +33,7 @@ const emit = defineEmits<{
   (e: 'on:additionalButtonAction'): void;
   (e: 'on:openSignatureModal', callback: (signature: string) => void, positionIdx: number): void;
   (e: 'on:openInitialsModal', callback: (initials: string) => void, positionIdx: number): void;
+  (e: 'on:initialsUpdated', initials: string): void;
 }>();
 
 const props = defineProps<{
@@ -65,7 +66,7 @@ const signature = ref<string>(props.signatureVal || '');
 const signedPositions = ref<Record<number, { signed: boolean; signature: string; timestamp?: string }>>({});
 const signaturePositions = computed(() => props.signaturePosition || []);
 
-const initials = ref<string>(props.initialsVal || '');
+const initials = ref<string>(props.initialsVal || localStorage.getItem('userInitials') || '');
 
 const signedInitialsPositions = ref<Record<number, { signed: boolean; initials: string; timestamp?: string }>>({});
 const initialsPositions = ref(props.initialsPosition || []);
@@ -85,6 +86,7 @@ watch(
   (newValue) => {
     if (newValue) {
       initials.value = newValue;
+      localStorage.setItem('userInitials', newValue);
     }
   },
   { immediate: true }
@@ -161,10 +163,13 @@ function openSignatureModal(positionIdx: number) {
 }
 
 function openInitialsModal(positionIdx: number) {
-  if (initials.value) {
+  const savedInitials = localStorage.getItem('userInitials') || props.initialsVal;
+
+  if (savedInitials) {
+    initials.value = savedInitials;
     signedInitialsPositions.value[positionIdx] = {
       signed: true,
-      initials: initials.value,
+      initials: savedInitials,
       timestamp: new Date().toLocaleDateString()
     };
   } else {
@@ -178,6 +183,18 @@ function openInitialsModal(positionIdx: number) {
         };
 
         initials.value = newInitials;
+        localStorage.setItem('userInitials', newInitials);
+        emit('on:initialsUpdated', newInitials);
+
+        initialsPositions.value.forEach((position, idx) => {
+          if (idx !== positionIdx && !isInitialsPositionSigned(idx)) {
+            signedInitialsPositions.value[idx] = {
+              signed: true,
+              initials: newInitials,
+              timestamp: new Date().toLocaleDateString()
+            };
+          }
+        });
       },
       positionIdx
     );
@@ -198,6 +215,16 @@ function defaultPosition(pos: SignaturePosition) {
     top: `${pos.y * 1.116}px`,
     fontSize: `${Math.min(fitFontSize('CLICK HERE TO SIGN ', pos.width) - 4, 16)}px`,
     pointerEvents: 'all' as const
+  };
+}
+
+function getAdjustedDimensions(pos: SignaturePosition | InitialsPosition) {
+  const widthPadding = Math.max(10, pos.width * 0.1);
+  const heightPadding = Math.max(15, pos.height * 0.2);
+
+  return {
+    width: pos.width + widthPadding,
+    height: pos.height + heightPadding
   };
 }
 
@@ -303,7 +330,6 @@ function forceOpenInitialsModal(positionIdx: number) {
   emit(
     'on:openInitialsModal',
     (newInitials: string) => {
-      // Update the current position
       const currentTimestamp = signedInitialsPositions.value[positionIdx]?.timestamp || new Date().toLocaleDateString();
       signedInitialsPositions.value[positionIdx] = {
         signed: true,
@@ -311,23 +337,23 @@ function forceOpenInitialsModal(positionIdx: number) {
         timestamp: currentTimestamp
       };
 
-      // Update all other positions that have the same initials
-      if (oldInitials) {
-        Object.keys(signedInitialsPositions.value).forEach((key) => {
-          const idx = parseInt(key);
-          if (
-            idx !== positionIdx &&
-            signedInitialsPositions.value[idx]?.signed &&
-            signedInitialsPositions.value[idx].initials === oldInitials
-          ) {
-            const timestamp = signedInitialsPositions.value[idx].timestamp;
-            signedInitialsPositions.value[idx].initials = newInitials;
-            signedInitialsPositions.value[idx].timestamp = timestamp;
+      initialsPositions.value.forEach((position, idx) => {
+        if (idx !== positionIdx) {
+          const existingPosition = signedInitialsPositions.value[idx];
+          if (!existingPosition?.signed || (existingPosition?.signed && existingPosition.initials === oldInitials)) {
+            const timestamp = existingPosition?.timestamp || new Date().toLocaleDateString();
+            signedInitialsPositions.value[idx] = {
+              signed: true,
+              initials: newInitials,
+              timestamp: timestamp
+            };
           }
-        });
-      }
+        }
+      });
 
       initials.value = newInitials;
+      localStorage.setItem('userInitials', newInitials);
+      emit('on:initialsUpdated', newInitials);
     },
     positionIdx
   );
@@ -400,7 +426,10 @@ defineExpose({ addNewSource });
               >
                 <div
                   role="button"
-                  :style="{ width: `${pos.width}px`, height: `${pos.height}px` }"
+                  :style="{
+                    width: `${getAdjustedDimensions(pos).width}px`,
+                    height: `${getAdjustedDimensions(pos).height}px`
+                  }"
                   :class="{
                     'border-4 border-dashed border-blue-600 hover:border-blue-400 bg-white/90': !isPositionSigned(idx),
                     'border border-blue-400 bg-white': isPositionSigned(idx)
@@ -409,10 +438,23 @@ defineExpose({ addNewSource });
                   <!-- Signature container -->
                   <div
                     v-if="isPositionSigned(idx)"
-                    class="w-full h-full flex items-center justify-center"
+                    class="w-full h-full flex flex-col items-center justify-center p-2"
                     @click="openSignatureModal(idx)"
                   >
-                    <img :src="getSignatureForPosition(idx)" class="h-auto w-full filter" />
+                    <div class="flex-1 flex items-center justify-center w-full overflow-hidden">
+                      <img
+                        :src="getSignatureForPosition(idx)"
+                        class="h-full w-auto object-contain filter"
+                        style="max-width: 100%"
+                      />
+                    </div>
+                    <div
+                      v-if="showTimestamp && signedPositions[idx]?.timestamp"
+                      class="text-[8px] text-gray-600 mt-1 text-center leading-tight"
+                    >
+                      <div v-if="name" class="font-medium">{{ name }}</div>
+                      <div>{{ signedPositions[idx].timestamp }}</div>
+                    </div>
                   </div>
 
                   <!-- Unsigned state -->
@@ -455,7 +497,10 @@ defineExpose({ addNewSource });
               >
                 <div
                   role="button"
-                  :style="{ width: `${pos.width}px`, height: `${pos.height}px` }"
+                  :style="{
+                    width: `${getAdjustedDimensions(pos).width}px`,
+                    height: `${getAdjustedDimensions(pos).height}px`
+                  }"
                   :class="{
                     'border-4 border-dashed border-blue-600 hover:border-blue-400 bg-white/90':
                       !isInitialsPositionSigned(idx),
@@ -465,10 +510,22 @@ defineExpose({ addNewSource });
                   <!-- Initials container -->
                   <div
                     v-if="isInitialsPositionSigned(idx)"
-                    class="w-full h-full flex items-center justify-center"
-                    @click="openInitialsModal(idx)"
+                    class="w-full h-full flex flex-col items-center justify-center p-2"
                   >
-                    <img :src="getInitialsForPosition(idx)" class="h-auto w-full filter" />
+                    <div class="flex-1 flex items-center justify-center w-full overflow-hidden">
+                      <img
+                        :src="getInitialsForPosition(idx)"
+                        class="h-full w-auto object-contain filter"
+                        style="max-width: 100%"
+                      />
+                    </div>
+                    <div
+                      v-if="showTimestamp && signedInitialsPositions[idx]?.timestamp"
+                      class="text-[8px] text-gray-600 mt-1 text-center leading-tight"
+                    >
+                      <div v-if="name" class="font-medium">{{ name }}</div>
+                      <div>{{ signedInitialsPositions[idx].timestamp }}</div>
+                    </div>
                   </div>
 
                   <!-- Unsigned state -->
