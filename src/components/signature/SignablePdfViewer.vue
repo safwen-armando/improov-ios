@@ -129,8 +129,12 @@ function addNewSource(source: string, isRaw: boolean = false): void {
 }
 
 function confirm() {
-  busy.value = props.busyOnConfirm !== false;
-  emit('on:confirm');
+  if (hasUnsignedPositions.value) {
+    goToNextSignatureOrInitial();
+  } else {
+    busy.value = props.busyOnConfirm !== false;
+    emit('on:confirm');
+  }
 }
 
 function additionalButtonAction() {
@@ -481,7 +485,7 @@ defineExpose({ addNewSource });
         <Button
           class="w-full bg-primary-300 py-1.5 cursor-pointer !rounded-none p-0 disabled:cursor-not-allowed"
           :loading="busy"
-          :disabled="isLoading || hasUnsignedPositions"
+          :disabled="isLoading"
           @click="confirm"
         >
           {{ confirmText ?? e('continue') }}
