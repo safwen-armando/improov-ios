@@ -44,7 +44,8 @@ import {
   faPenFancy,
   faCircleArrowLeft,
   faCircleArrowRight,
-  faSignature
+  faSignature,
+  faCheck
 } from '@fortawesome/pro-light-svg-icons';
 
 import {
@@ -148,5 +149,6 @@ export default [
   faPenFancy,
   faCircleArrowLeft,
   faCircleArrowRight,
-  faSignature
+  faSignature,
+  faCheck
 ];

@@ -129,8 +129,12 @@ function addNewSource(source: string, isRaw: boolean = false): void {
 }
 
 function confirm() {
-  busy.value = props.busyOnConfirm !== false;
-  emit('on:confirm');
+  if (hasUnsignedPositions.value) {
+    goToNextSignatureOrInitial();
+  } else {
+    busy.value = props.busyOnConfirm !== false;
+    emit('on:confirm');
+  }
 }
 
 function additionalButtonAction() {
@@ -209,7 +213,7 @@ function isInitialsPositionOnCurrentPage(position: InitialsPosition) {
   return position.page === page.value;
 }
 
-function defaultPosition(pos: SignaturePosition) {
+function defaultPosition(pos: SignaturePosition | InitialsPosition) {
   return {
     left: `${pos.x * 1.1}px`,
     top: `${pos.y * 1.116}px`,
@@ -237,24 +241,129 @@ function fitFontSize(text: string, maxWidth: number, initialSize: number = 100):
   return initialSize * scale;
 }
 
-function goToSignaturePage() {
-  const firstSignaturePage = signaturePositions.value.find((pos) => pos.page)?.page;
-  if (firstSignaturePage) {
-    page.value = firstSignaturePage;
+function isInitialBoxTooSmall(pos: InitialsPosition): boolean {
+  const adjustedDimensions = getAdjustedDimensions(pos);
+  const availableWidth = adjustedDimensions.width - 40;
 
+  const fontSize = fitFontSize('CLICK TO INITIAL', availableWidth);
+  return fontSize < 10;
+}
+
+function getInitialTextFontSize(pos: InitialsPosition): string {
+  const adjustedDimensions = getAdjustedDimensions(pos);
+
+  if (isInitialBoxTooSmall(pos)) {
+    const availableWidth = adjustedDimensions.width - 20;
+    const fontSize = Math.max(12, Math.min(fitFontSize('Initial', availableWidth), 20));
+    return `${fontSize}px`;
+  } else {
+    return `${Math.min(fitFontSize('CLICK TO INITIAL ', adjustedDimensions.width) - 4, 16)}px`;
+  }
+}
+
+function goToNextSignatureOrInitial() {
+  const allPositions = [
+    ...signaturePositions.value.map((pos, idx) => ({
+      ...pos,
+      type: 'signature' as const,
+      index: idx,
+      isSigned: isPositionSigned(idx)
+    })),
+    ...initialsPositions.value.map((pos, idx) => ({
+      ...pos,
+      type: 'initial' as const,
+      index: idx,
+      isSigned: isInitialsPositionSigned(idx)
+    }))
+  ];
+
+  allPositions.sort((a, b) => {
+    if (a.page !== b.page) return a.page - b.page;
+    return a.y - b.y;
+  });
+
+  const currentPageUnsigned = allPositions.filter((pos) => pos.page === page.value && !pos.isSigned);
+
+  if (currentPageUnsigned.length > 0) {
+    scrollToElement(currentPageUnsigned[0]);
+    return;
+  }
+
+  let nextPosition = allPositions.find((pos) => pos.page > page.value && !pos.isSigned);
+
+  if (!nextPosition) {
+    nextPosition = allPositions.find((pos) => !pos.isSigned);
+  }
+
+  if (!nextPosition && allPositions.length > 0) {
+    nextPosition = allPositions[0];
+  }
+
+  if (nextPosition) {
+    page.value = nextPosition.page;
     nextTick(() => {
       setTimeout(() => {
-        const elements = document.querySelectorAll('.signature-area');
-        if (elements && elements.length > 0) {
-          elements[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      }, 200);
+        scrollToElement(nextPosition!);
+      }, 800);
     });
   }
 }
 
-const hasSignatureOnCurrentPage = computed(() => {
-  return signaturePositions.value.some((position) => isPositionOnCurrentPage(position));
+function scrollToElement(position: { x: number; y: number; type: string }) {
+  nextTick(() => {
+    setTimeout(() => {
+      const allElements = document.querySelectorAll('.signature-area');
+      let closestElement: Element | null = null;
+      let minDistance = Infinity;
+
+      Array.from(allElements).forEach((element) => {
+        const rect = element.getBoundingClientRect();
+        const elementCenterX = rect.left + rect.width / 2;
+        const elementCenterY = rect.top + rect.height / 2;
+        const targetX = position.x * 1.1 + 50;
+        const targetY = position.y * 1.116 + 25;
+
+        const distance = Math.sqrt(Math.pow(elementCenterX - targetX, 2) + Math.pow(elementCenterY - targetY, 2));
+
+        if (distance < minDistance) {
+          minDistance = distance;
+          closestElement = element;
+        }
+      });
+
+      if (closestElement) {
+        (closestElement as HTMLElement).scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+          inline: 'center'
+        });
+      } else if (allElements.length > 0) {
+        (allElements[0] as HTMLElement).scrollIntoView({
+          behavior: 'smooth',
+          block: 'center'
+        });
+      }
+    }, 200);
+  });
+}
+
+const remainingPositionsCount = computed(() => {
+  const unsignedSignatures = signaturePositions.value.filter((pos, idx) => !isPositionSigned(idx)).length;
+  const unsignedInitials = initialsPositions.value.filter((pos, idx) => !isInitialsPositionSigned(idx)).length;
+  return unsignedSignatures + unsignedInitials;
+});
+
+const allPositionsCompleted = computed(() => {
+  return (
+    remainingPositionsCount.value === 0 && (signaturePositions.value.length > 0 || initialsPositions.value.length > 0)
+  );
+});
+
+const buttonText = computed(() => {
+  if (allPositionsCompleted.value) {
+    return 'All Done';
+  }
+  return `Jump to Next Signature (${remainingPositionsCount.value})`;
 });
 
 function isPositionSigned(positionIdx: number): boolean {
@@ -376,7 +485,7 @@ defineExpose({ addNewSource });
         <Button
           class="w-full bg-primary-300 py-1.5 cursor-pointer !rounded-none p-0 disabled:cursor-not-allowed"
           :loading="busy"
-          :disabled="isLoading || hasUnsignedPositions"
+          :disabled="isLoading"
           @click="confirm"
         >
           {{ confirmText ?? e('continue') }}
@@ -395,15 +504,21 @@ defineExpose({ addNewSource });
       <div class="h-screen mx-auto overflow-auto relative max-w-6xl" ref="vue-pdf-container">
         <div class="max-w-6xl mx-auto sticky top-4 right-6 z-50 px-4 py-2 flex justify-end">
           <Button
-            v-if="isSignable && signaturePositions.length > 0 && !hasSignatureOnCurrentPage"
-            @click="goToSignaturePage"
-            :disabled="isLoading"
-            class="!bg-blue-600 text-white font-semibold rounded-md shadow-md hover:!bg-blue-700 transition-colors flex items-center space-x-2 px-5"
+            v-if="isSignable && (signaturePositions.length > 0 || initialsPositions.length > 0)"
+            @click="goToNextSignatureOrInitial"
+            :disabled="isLoading || allPositionsCompleted"
+            :class="
+              allPositionsCompleted
+                ? '!bg-green-600 hover:!bg-green-700 disabled:!opacity-80'
+                : '!bg-blue-600 hover:!bg-blue-700'
+            "
+            class="text-white font-semibold rounded-md shadow-md transition-colors flex items-center space-x-2 px-5"
           >
-            <FontAwesomeIcon :icon="['fal', 'signature']" />
-            <span> Jump to Signature</span>
+            <FontAwesomeIcon :icon="allPositionsCompleted ? ['fal', 'check'] : ['fal', 'signature']" />
+            <span>{{ buttonText }}</span>
           </Button>
         </div>
+
         <div
           v-for="({ pdf }, i) in pdfs"
           :key="i"
@@ -535,8 +650,14 @@ defineExpose({ addNewSource });
                     @click="openInitialsModal(idx)"
                   >
                     <div class="w-full h-full flex items-center justify-center gap-2 cursor-pointer bg-white/60">
-                      <span class="text-blue-600 font-semibold">CLICK TO INITIAL</span>
-                      <FontAwesomeIcon :icon="['fal', 'pen-fancy']" class="text-blue-600" />
+                      <span class="text-blue-600 font-semibold" :style="{ fontSize: getInitialTextFontSize(pos) }">
+                        {{ isInitialBoxTooSmall(pos) ? 'Initial' : 'CLICK TO INITIAL' }}
+                      </span>
+                      <FontAwesomeIcon
+                        v-if="!isInitialBoxTooSmall(pos)"
+                        :icon="['fal', 'pen-fancy']"
+                        class="text-blue-600"
+                      />
                     </div>
                   </div>
                 </div>
