@@ -262,7 +262,7 @@ function openInitialsModal(callback: (initial: string) => void) {
 }
 
 async function sign(data: { signature: string; signatureWithNoTimeStamp?: string }) {
-  store.setSignature(data.signature, '');
+  store.setSignature(data.signature);
   if (data.signatureWithNoTimeStamp) {
     store.setSignatureWithNoTimeStamp(data.signatureWithNoTimeStamp);
   }
@@ -275,11 +275,15 @@ async function sign(data: { signature: string; signatureWithNoTimeStamp?: string
   // handleConfirm();
 }
 
-async function signInitials(data: { signature: string; signatureWithNoTimeStamp?: string }) {
+async function signInitials(data: { initial: string; initialWithNoTimeStamp?: string }) {
+  store.setInitial(data.initial);
+  if (data.initialWithNoTimeStamp) {
+    store.setInitialWithNoTimeStamp(data.initialWithNoTimeStamp);
+  }
   // Call the callback if it exists
   if (initialsCallback.value) {
-    initialsCallback.value(data.signature); // Use signature as initials since we're drawing initials
-    initialsCallback.value = null;
+    initialsCallback.value(data.initial);
+    signatureCallback.value = null;
   }
 }
 

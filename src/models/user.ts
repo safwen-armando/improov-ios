@@ -62,6 +62,7 @@ export interface UserResponseInterface {
   signature: string | null;
   signatureWithNoTimeStamp?: string | null;
   initial: string | null;
+  initialWithNoTimeStamp?: string | null;
   contract_paths: string[];
   investment_range: string | null;
   banks?: unknown[];

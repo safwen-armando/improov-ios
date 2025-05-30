@@ -74,6 +74,7 @@ let validator: FormValidator;
 
 const formData = reactive({
   initial: '',
+  initialWithNoTimeStamp: '',
   signature: '',
   signatureWithNoTimeStamp: ''
 });

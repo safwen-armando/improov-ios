@@ -87,9 +87,14 @@ export const useAuthStore = defineStore('auth', () => {
     setInvestmentRange: (investmentRange: string) => {
       profile.value.investment_range = investmentRange;
     },
-    setSignature: (signature: string | null, initial: string) => {
+    setSignature: (signature: string | null) => {
       profile.value.signature = signature;
+    },
+    setInitial: (initial: string | null) => {
       profile.value.initial = initial;
+    },
+    setInitialWithNoTimeStamp: (initialWithNoTimeStamp: string | null) => {
+      profile.value.initialWithNoTimeStamp = initialWithNoTimeStamp;
     },
     setSignatureWithNoTimeStamp: (signatureWithNoTimeStamp: string) => {
       profile.value.signatureWithNoTimeStamp = signatureWithNoTimeStamp;

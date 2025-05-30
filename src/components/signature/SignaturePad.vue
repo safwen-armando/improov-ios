@@ -24,7 +24,7 @@
           v-else
           :name="props.name"
           :show-timestamp="props.showTimestamp"
-          @on:done="signed"
+          @on:done="signedInitial"
           @on:cancel="closeModal"
           :close-on-save="false"
         />
@@ -43,7 +43,7 @@ import type { TAlert } from '@/models/generic';
 
 const emit = defineEmits<{
   (e: 'on:close'): void;
-  (e: 'on:confirm', data: { signature: string }): void;
+  (e: 'on:confirm', data: { signature: string; initial: string }): void;
 }>();
 
 const props = withDefaults(
@@ -77,7 +77,9 @@ let validator: FormValidator;
 
 const formData = reactive({
   signature: '',
-  signatureWithNoTimeStamp: ''
+  signatureWithNoTimeStamp: '',
+  initial: '',
+  initialWithNoTimeStamp: ''
 });
 
 function modalReady(): void {
@@ -97,6 +99,20 @@ function signed(signature: string, signatureWithNoTimeStamp?: string): void {
   formData.signature = signature;
   if (signatureWithNoTimeStamp) {
     formData.signatureWithNoTimeStamp = signatureWithNoTimeStamp;
+  }
+  closeModal();
+  emit('on:confirm', formData);
+}
+function signedInitial(initial: string, initialWithNoTimeStamp?: string): void {
+  const error = validator.validate();
+  alert();
+  if (error !== null) {
+    return alert(error);
+  }
+
+  formData.initial = initial;
+  if (initialWithNoTimeStamp) {
+    formData.initialWithNoTimeStamp = initialWithNoTimeStamp;
   }
   closeModal();
   emit('on:confirm', formData);

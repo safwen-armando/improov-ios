@@ -79,7 +79,7 @@ function handleConfirm() {
 }
 
 async function sign(data: { initial: string; signature: string }) {
-  store.setSignature(data.signature, data.initial);
+  store.setSignature(data.signature);
   handleConfirm();
 }
 </script>

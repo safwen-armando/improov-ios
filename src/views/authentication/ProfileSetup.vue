@@ -172,6 +172,11 @@ function onNext(): void {
       delete profile.signatureWithNoTimeStamp;
     }
 
+    if (profile.initialWithNoTimeStamp) {
+      profile.initial = profile.initialWithNoTimeStamp;
+      delete profile.initialWithNoTimeStamp;
+    }
+
     axios
       .post('/auth/register', profile)
       .then(() => (pageIndex.value += 1))
