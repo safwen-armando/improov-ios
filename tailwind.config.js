@@ -1,27 +1,29 @@
 /** @type {import('tailwindcss').Config} */
+import forms from '@tailwindcss/forms';
+
 export default {
   content: ['./index.html', './src/**/*.{vue,js,ts,jsx,tsx}'],
   theme: {
     extend: {
       scale: {
-        '10': '0.1',
-        '15': '0.15',
-        '20': '0.2',
-        '25': '0.25',
-        '30': '0.3',
-        '35': '0.35',
-        '40': '0.4',
-        '45': '0.45',
-        '60': '0.6',
-        '65': '0.65'
+        10: '0.1',
+        15: '0.15',
+        20: '0.2',
+        25: '0.25',
+        30: '0.3',
+        35: '0.35',
+        40: '0.4',
+        45: '0.45',
+        60: '0.6',
+        65: '0.65'
       },
       colors: {
         'background': '#f4f4f4',
         'primary': {
-          200: '#C2E969',
-          300: '#8AC53E',
-          500: '#6A994E',
-          800: '#386641'
+          200: '#C7D2FE',
+          300: '#93A3FE',
+          500: '#1A2FC2',
+          800: '#1423A1'
         },
         'red': {
           650: '#C33647'
@@ -45,7 +47,5 @@ export default {
     }
   },
   darkMode: 'class',
-  plugins: [
-    require('@tailwindcss/forms')
-  ]
+  plugins: [forms]
 };

@@ -1,6 +1,9 @@
 import LayoutWrapper from '@/views/dashboard/operator/LayoutWrapper.vue';
-import Dashboard from '@/views/dashboard/operator/pages/Dashboard.vue';
+import DashboardNew from '@/views/dashboard/operator/pages/Dashboard.new.vue';
+import UnderConstruction from '@/views/dashboard/operator/pages/construction/UnderConstruction.vue';
+import PropertyOverview from '@/views/dashboard/operator/pages/construction/PropertyOverview.vue';
 import DashboardLayout from '@/views/layouts/DashboardLayout.vue';
+import DashboardLayoutNew from '@/views/layouts/DashboardLayout.new.vue';
 import ScopeOfWork from '@/views/dashboard/components/property/scope-of-work/ScopeOfWork.vue';
 import Renovations from '@/views/dashboard/Renovations.vue';
 import InspectionPhase from '@/views/dashboard/operator/pages/inspection/InspectionPhase.vue';
@@ -25,8 +28,20 @@ export default {
     {
       path: '',
       name: 'dashboard',
-      component: Dashboard,
-      meta: { layout: DashboardLayout }
+      component: DashboardNew,
+      meta: { layout: DashboardLayoutNew }
+    },
+    {
+      path: 'construction',
+      name: 'construction',
+      component: UnderConstruction,
+      meta: { layout: DashboardLayoutNew }
+    },
+    {
+      path: 'construction/:id',
+      name: 'construction-property',
+      component: PropertyOverview,
+      meta: { layout: DashboardLayoutNew }
     },
     {
       path: 'scope-of-work/:property_id',
