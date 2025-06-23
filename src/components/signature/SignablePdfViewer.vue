@@ -215,7 +215,7 @@ function isInitialsPositionOnCurrentPage(position: InitialsPosition) {
 
 function defaultPosition(pos: SignaturePosition | InitialsPosition) {
   return {
-    left: `${pos.x * 1.1}px`,
+    left: `${pos.x}px`,
     top: `${pos.y * 1.116}px`,
     fontSize: `${Math.min(fitFontSize('CLICK HERE TO SIGN ', pos.width) - 4, 16)}px`,
     pointerEvents: 'all' as const
