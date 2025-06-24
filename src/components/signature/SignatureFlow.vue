@@ -181,6 +181,8 @@ const props = defineProps<{
   name: string;
 }>();
 
+localStorage.removeItem('userInitials');
+
 // New ref for disclosure modal
 const showDisclosureModal = ref<boolean>(true);
 const showConfirmationModal = ref<boolean>(false);
