@@ -284,7 +284,7 @@ async function signInitials(data: { initial: string; initialWithNoTimeStamp?: st
   }
   // Call the callback if it exists
   if (initialsCallback.value) {
-    initialsCallback.value(data.initial);
+    initialsCallback.value(data.initialWithNoTimeStamp || data.initial);
     signatureCallback.value = null;
   }
 }
