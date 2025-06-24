@@ -143,11 +143,12 @@ function additionalButtonAction() {
 }
 
 function openSignatureModal(positionIdx: number) {
+  const opts: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' };
   if (signature.value) {
     signedPositions.value[positionIdx] = {
       signed: true,
       signature: signature.value,
-      timestamp: new Date().toLocaleDateString()
+      timestamp: new Date().toLocaleDateString('en-US', opts)
     };
   } else {
     emit(
@@ -156,7 +157,7 @@ function openSignatureModal(positionIdx: number) {
         signedPositions.value[positionIdx] = {
           signed: true,
           signature: newSignature,
-          timestamp: new Date().toLocaleDateString()
+          timestamp: new Date().toLocaleDateString('en-US', opts)
         };
 
         signature.value = newSignature;
@@ -174,7 +175,7 @@ function openInitialsModal(positionIdx: number) {
     signedInitialsPositions.value[positionIdx] = {
       signed: true,
       initials: savedInitials,
-      timestamp: new Date().toLocaleDateString()
+      timestamp: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
     };
   } else {
     emit(
@@ -183,7 +184,7 @@ function openInitialsModal(positionIdx: number) {
         signedInitialsPositions.value[positionIdx] = {
           signed: true,
           initials: newInitials,
-          timestamp: new Date().toLocaleDateString()
+          timestamp: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
         };
 
         initials.value = newInitials;
@@ -195,7 +196,7 @@ function openInitialsModal(positionIdx: number) {
             signedInitialsPositions.value[idx] = {
               signed: true,
               initials: newInitials,
-              timestamp: new Date().toLocaleDateString()
+              timestamp: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
             };
           }
         });
@@ -553,7 +554,7 @@ defineExpose({ addNewSource });
                   <!-- Signature container -->
                   <div
                     v-if="isPositionSigned(idx)"
-                    class="w-full h-full flex flex-col items-center justify-center p-2"
+                    class="w-full h-full flex flex-col items-start justify-center !min-w-fit"
                     @click="openSignatureModal(idx)"
                   >
                     <div class="flex-1 flex items-center justify-center w-full overflow-hidden">
@@ -563,13 +564,14 @@ defineExpose({ addNewSource });
                         style="max-width: 100%"
                       />
                     </div>
-                    <div
+                    <span class="block w-full border-b border-sky-400 py-0.5" />
+                    <p
                       v-if="showTimestamp && signedPositions[idx]?.timestamp"
-                      class="text-[8px] text-gray-600 mt-1 text-center leading-tight"
+                      class="text-xs text-sky-700 text-center leading-tight p-1 whitespace-nowrap"
                     >
-                      <div v-if="name" class="font-medium">{{ name }}</div>
-                      <div>{{ signedPositions[idx].timestamp }}</div>
-                    </div>
+                      <span v-if="name">{{ name }}</span>
+                      <span> ({{ signedPositions[idx].timestamp }})</span>
+                    </p>
                   </div>
 
                   <!-- Unsigned state -->
@@ -625,22 +627,23 @@ defineExpose({ addNewSource });
                   <!-- Initials container -->
                   <div
                     v-if="isInitialsPositionSigned(idx)"
-                    class="w-full h-full flex flex-col items-center justify-center p-2"
+                    class="w-full h-full flex flex-col items-start justify-center !min-w-fit"
                   >
-                    <div class="flex-1 flex items-center justify-center w-full overflow-hidden">
+                    <div class="flex-1 flex items-center justify-center max-w-[50px] overflow-hidden mx-auto">
                       <img
                         :src="getInitialsForPosition(idx)"
                         class="h-full w-auto object-contain filter"
                         style="max-width: 100%"
                       />
                     </div>
-                    <div
+                    <span class="block w-full border-b border-sky-400 py-px" />
+                    <p
                       v-if="showTimestamp && signedInitialsPositions[idx]?.timestamp"
-                      class="text-[8px] text-gray-600 mt-1 text-center leading-tight"
+                      class="text-[9px] text-sky-700 text-center leading-tight p-1 whitespace-nowrap"
                     >
-                      <div v-if="name" class="font-medium">{{ name }}</div>
-                      <div>{{ signedInitialsPositions[idx].timestamp }}</div>
-                    </div>
+                      <span v-if="name">{{ name }}</span>
+                      <span> ({{ signedInitialsPositions[idx].timestamp }})</span>
+                    </p>
                   </div>
 
                   <!-- Unsigned state -->

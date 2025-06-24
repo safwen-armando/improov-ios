@@ -260,9 +260,7 @@ function addNameAndTimestamp(signatureImg: string): Promise<string> {
         ctx.fillText(authorName, textX, textY);
       }
       if (dateText) {
-        const dateX = authorName
-                      ? textX + ctx.measureText(authorName).width + 30
-                      : textX;
+        const dateX = authorName ? textX + ctx.measureText(authorName).width + 30 : textX;
         ctx.fillText(dateText, dateX, textY);
       }
 
@@ -274,7 +272,6 @@ function addNameAndTimestamp(signatureImg: string): Promise<string> {
     };
   });
 }
-
 </script>
 <style scoped>
 .smooth-scroll-ios {
