@@ -130,11 +130,13 @@
               :initials-position="
                 contract.signature_placements?.filter((p) => p.type === 'initials' && p.name === 'user')
               "
-              :signature-val="profile.signature || undefined"
-              :initials-val="profile.initial || undefined"
+              :signature-val="profile.signatureWithNoTimeStamp || undefined"
+              :initials-val="profile.initialWithNoTimeStamp || undefined"
               @on:open-signature-modal="openSignatureModal"
               @on:open-initials-modal="openInitialsModal"
               @on:initials-updated="handleInitialsUpdate"
+              show-timestamp
+              :name="props.name"
             />
           </template>
         </div>
@@ -178,6 +180,8 @@ const emit = defineEmits<{ (e: 'on:next'): void; (e: 'on:edit'): void }>();
 const props = defineProps<{
   name: string;
 }>();
+
+localStorage.removeItem('userInitials');
 
 // New ref for disclosure modal
 const showDisclosureModal = ref<boolean>(true);
@@ -269,7 +273,7 @@ async function sign(data: { signature: string; signatureWithNoTimeStamp?: string
 
   // Call the callback if it exists
   if (signatureCallback.value) {
-    signatureCallback.value(data.signature);
+    signatureCallback.value(data.signatureWithNoTimeStamp || data.signature);
     signatureCallback.value = null;
   }
   // handleConfirm();
@@ -282,7 +286,7 @@ async function signInitials(data: { initial: string; initialWithNoTimeStamp?: st
   }
   // Call the callback if it exists
   if (initialsCallback.value) {
-    initialsCallback.value(data.initial);
+    initialsCallback.value(data.initialWithNoTimeStamp || data.initial);
     signatureCallback.value = null;
   }
 }

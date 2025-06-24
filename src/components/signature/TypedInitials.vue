@@ -6,7 +6,7 @@
           v-model="initialsText"
           type="text"
           placeholder="Type your initials..."
-          class="text-4xl sm:text-6xl text-center border-none outline-none bg-transparent w-full"
+          class="text-4xl sm:text-6xl text-center border-none outline-none bg-transparent w-full !uppercase"
           style="font-family: 'Dancing Script', 'Brush Script MT', cursive; color: #002366"
           maxlength="5"
           @input="checkIfEmpty"
@@ -69,12 +69,17 @@ const currentDate = computed(() => {
 });
 
 onMounted(() => {
-  if (!document.querySelector('link[href*="Dancing+Script"]')) {
-    const link = document.createElement('link');
-    link.href = 'https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap';
-    link.rel = 'stylesheet';
-    document.head.appendChild(link);
-  }
+  // Simple font preload by creating an invisible element
+  const preloader = document.createElement('span');
+  preloader.style.fontFamily = '"Dancing Script", cursive';
+  preloader.style.fontSize = '1px';
+  preloader.style.fontWeight = 'bold';
+  preloader.style.position = 'absolute';
+  preloader.style.left = '-9999px';
+  preloader.textContent = 'preload';
+  document.body.appendChild(preloader);
+
+  setTimeout(() => document.body.removeChild(preloader), 50);
 });
 
 function checkIfEmpty() {
@@ -124,7 +129,7 @@ function createInitialsImage(): string {
   ctx.fillStyle = props.backgroundColor;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  ctx.font = 'bold 140px Dancing Script, cursive';
+  ctx.font = 'bold 140px "Dancing Script", "Brush Script MT", cursive';
   ctx.fillStyle = props.textColor;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -217,12 +222,12 @@ function addNameAndTimestamp(initialsImg: string): Promise<string> {
 </script>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=block');
 
 input::placeholder {
-  font-family: 'Dancing Script', 'Brush Script MT', cursive;
+  font-family: 'Dancing Script', 'Brush Script MT', cursive !important;
   color: #cbd5e0;
-  font-size: 0.8em;
+  font-size: 0.5em;
 }
 
 @media (max-width: 640px) {
