@@ -15,6 +15,7 @@ import ScopeOfWorkImages from '@/views/dashboard/components/property/scope-of-wo
 import Permits from '@/views/dashboard/operator/pages/permits/Permits.vue';
 import PermitStatus from '@/views/dashboard/operator/pages/permits/PermitStatus.vue';
 import Renovation from '@/views/dashboard/Renovation.vue';
+import Budget from '@/views/dashboard/operator/pages/construction/Budget/Budget.vue';
 
 export default {
   path: '/',
@@ -35,12 +36,25 @@ export default {
       path: 'construction',
       name: 'construction',
       component: UnderConstruction,
-      meta: { layout: DashboardLayoutNew }
+      meta: { layout: DashboardLayoutNew, title: 'Under Construction' }
     },
     {
       path: 'construction/:id',
       name: 'construction-property',
-      component: PropertyOverview,
+      children: [
+        {
+          path: '',
+          name: 'construction-property-overview',
+          component: PropertyOverview,
+          meta: { title: 'Overview', backButton: true }
+        },
+        {
+          path: 'budget',
+          name: 'budget-breakdown',
+          component: Budget,
+          meta: { title: 'Budget Breakdown', backButton: true }
+        }
+      ],
       meta: { layout: DashboardLayoutNew }
     },
     {
