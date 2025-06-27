@@ -1,16 +1,6 @@
 <template>
-  <div class="px-3 pt-5 pb-3">
-    <div class="w-full flex justify-start items-center gap-5 mb-2">
-      <button @click="goBack" class="flex items-center text-primary-500 gap-1">
-        <FontAwesomeIcon icon="fa-solid fa-chevron-left" class="size-3 pt-0.5" />
-        <span class="text-sm">Back</span>
-      </button>
-      <h1 class="font-semibold text-gray-800 text-lg">{{ toolsModalOpen ? 'Tools' : 'Overview' }}</h1>
-    </div>
-  </div>
-
-  <div class="flex-1 p-3 md:p-5 max-w-xl">
-    <div class="md:bg-white rounded-lg md:shadow-lg overflow-hidden">
+  <div class="flex-1 px-3 sm:px-5 lg:px-10">
+    <div class="md:bg-white rounded-lg md:shadow-lg overflow-hidden max-w-xl">
       <div class="relative">
         <img :src="property.image" :alt="property.fullAddress" class="w-full h-48 sm:h-72 lg:h-80 object-cover" />
         <div
@@ -116,13 +106,12 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { useRoute } from 'vue-router';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import Button from '@/components/Form/Button.vue';
 import Modal from '@/components/Modal.vue';
 
 const route = useRoute();
-const router = useRouter();
 
 const propertyId = ref(route.params.id);
 
@@ -193,17 +182,6 @@ const property = ref({
   targetRepairBudget: 85000.0,
   potentialProfit: 85000.0
 });
-
-function goBack() {
-  router.push('/construction');
-}
-
-function navigateToTool(route: string) {
-  toolsModalOpen.value = false;
-  // For now, we'll just close the modal. In the future, you can implement navigation
-  // router.push(route);
-  console.log('Navigating to:', route);
-}
 
 function formatCurrency(amount: number): string {
   return amount.toLocaleString('en-US', {

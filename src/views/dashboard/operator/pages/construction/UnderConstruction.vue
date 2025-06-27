@@ -1,16 +1,9 @@
 <template>
-  <!-- Page Header -->
-  <div class="px-3 pt-5 pb-3">
-    <h1 class="text-lg font-semibold text-black">Under Construction</h1>
-  </div>
-
-  <!-- Properties List -->
-  <div class="flex-1 px-3 pb-6">
+  <div class="px-3 sm:px-5 lg:px-10">
     <div v-if="properties.length > 0" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
       <PropertyItem v-for="property in properties" :key="property.id" :property="property" />
     </div>
 
-    <!-- Empty State -->
     <div v-else class="flex-1 flex flex-col items-center justify-center py-12">
       <div class="text-center space-y-3">
         <FontAwesomeIcon icon="fa-light fa-user-helmet-safety" class="w-16 h-16 text-gray-300 mx-auto" />
@@ -26,7 +19,6 @@ import { ref } from 'vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import PropertyItem from './PropertyItem.vue';
 
-// Sample data matching the design
 const properties = ref([
   {
     id: 1,
