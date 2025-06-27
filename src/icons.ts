@@ -46,11 +46,13 @@ import {
   faCircleArrowRight,
   faSignature,
   faCheck,
-  faImage as faImageLight
+  faImage as faImageLight,
+  faPlus
 } from '@fortawesome/pro-light-svg-icons';
 
 import {
   faBarsFilter,
+  faBars,
   faCameraAlt,
   faChevronDown,
   faChevronLeft,
@@ -69,7 +71,16 @@ import {
   faCaretDown,
   faBuilding as faBuildingSolid,
   faKey as faKeySolid,
-  faLocationDot as faLocationDotSolid
+  faLocationDot as faLocationDotSolid,
+  faListCheck,
+  faCalculator,
+  faFileCertificate,
+  faChartLine,
+  faAddressBook,
+  faHammer as faHammerSolid,
+  faInfoCircle,
+  faEye,
+  faEyeSlash
 } from '@fortawesome/pro-solid-svg-icons';
 
 import {
@@ -158,5 +169,16 @@ export default [
   faSignature,
   faCheck,
   faKeySolid,
-  faLocationDotSolid
+  faLocationDotSolid,
+  faBars,
+  faListCheck,
+  faCalculator,
+  faFileCertificate,
+  faChartLine,
+  faAddressBook,
+  faHammerSolid,
+  faInfoCircle,
+  faEye,
+  faEyeSlash,
+  faPlus
 ];
