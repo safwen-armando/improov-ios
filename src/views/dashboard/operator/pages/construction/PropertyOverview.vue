@@ -1,22 +1,18 @@
 <template>
-  <!-- Page Header -->
   <div class="px-3 pt-5 pb-3">
-    <div class="flex items-center mb-2">
-      <button @click="goBack" class="flex items-center text-primary-500 mr-3">
-        <FontAwesomeIcon icon="fa-solid fa-chevron-left" class="w-3.5 h-3.5 mr-1.5" />
-        <span class="text-sm font-medium">Back</span>
+    <div class="w-full flex justify-start items-center gap-5 mb-2">
+      <button @click="goBack" class="flex items-center text-primary-500 gap-1">
+        <FontAwesomeIcon icon="fa-solid fa-chevron-left" class="size-3 pt-0.5" />
+        <span class="text-sm">Back</span>
       </button>
-      <h1 class="text-lg font-semibold text-black">Overview</h1>
+      <h1 class="font-semibold text-gray-800 text-lg">{{ toolsModalOpen ? 'Tools' : 'Overview' }}</h1>
     </div>
   </div>
 
-  <!-- Property Content -->
-  <div class="flex-1 px-3 pb-6">
-    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
-      <!-- Property Image -->
+  <div class="flex-1 p-3 md:p-5 max-w-xl">
+    <div class="md:bg-white rounded-lg md:shadow-lg overflow-hidden">
       <div class="relative">
-        <img :src="property.image" :alt="property.fullAddress" class="w-full h-40 sm:h-44 lg:h-48 object-cover" />
-        <!-- Photo Count Overlay -->
+        <img :src="property.image" :alt="property.fullAddress" class="w-full h-48 sm:h-72 lg:h-80 object-cover" />
         <div
           class="absolute bottom-2.5 right-2.5 bg-black bg-opacity-70 text-white px-2 py-1 rounded flex items-center space-x-1"
         >
@@ -25,15 +21,12 @@
         </div>
       </div>
 
-      <!-- Property Details -->
-      <div class="p-3.5">
-        <!-- Address -->
+      <div class="p-3 md:p-5">
         <div class="flex items-start space-x-1.5 mb-3">
           <FontAwesomeIcon icon="fa-solid fa-location-dot" class="w-3.5 h-3.5 text-primary-500 mt-0.5" />
           <span class="text-xs sm:text-sm text-gray-700">{{ property.fullAddress }}</span>
         </div>
 
-        <!-- Property Stats -->
         <div class="flex flex-wrap items-center text-xs text-gray-600 mb-4 space-x-2">
           <span
             ><span class="font-semibold text-black">{{ property.beds }}</span> Beds</span
@@ -52,7 +45,6 @@
           >
         </div>
 
-        <!-- About this investment -->
         <div class="mb-5">
           <h3 class="text-sm font-semibold text-black mb-2.5">About this investment</h3>
           <div class="space-y-2">
@@ -75,29 +67,118 @@
           </div>
         </div>
 
-        <!-- Tools Button -->
-        <div class="mt-4">
-          <button
-            class="w-full py-2 bg-primary-50 border border-primary-500 rounded-lg flex items-center justify-center hover:bg-primary-100 transition-colors"
+        <div class="mt-10">
+          <Button
+            @click="toolsModalOpen = !toolsModalOpen"
+            is-outline
+            class="w-full py-2 border border-primary-500 rounded-lg flex items-center justify-center hover:bg-primary-100 transition-colors"
           >
-            <span class="text-primary-600 font-medium text-xs mr-2">Tools</span>
-            <FontAwesomeIcon icon="fa-solid fa-bars-filter" class="w-3.5 h-3.5 text-primary-600" />
-          </button>
+            <span class="text-primary-500 font-medium text-xs mr-2">Tools</span>
+            <FontAwesomeIcon icon="fa-solid fa-bars" class="w-3.5 h-3.5 text-primary-500" />
+          </Button>
         </div>
       </div>
     </div>
   </div>
+
+  <Modal
+    is-closable
+    is="page"
+    :show="toolsModalOpen"
+    title="Tools"
+    @on:close="toolsModalOpen = false"
+    modal-class="mx-auto max-w-2xl"
+  >
+    <div class="w-full min-h-[50vh] h-auto mx-auto">
+      <!-- Tools list -->
+      <div class="space-y-1 py-5">
+        <router-link
+          v-for="tool in tools"
+          :key="tool.id"
+          :to="`/construction/${propertyId}/${tool.route}`"
+          class="flex items-center justify-between rounded-lg hover:bg-gray-50 cursor-pointer transition-colors group p-3 shadow-sm shadow-gray-50"
+        >
+          <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 flex items-center justify-center rounded-lg bg-blue-100">
+              <FontAwesomeIcon :icon="tool.icon" class="w-4 h-4 text-primary-500" />
+            </div>
+            <span class="text-sm font-medium text-gray-900">{{ tool.label }}</span>
+          </div>
+          <FontAwesomeIcon
+            icon="fa-solid fa-chevron-right"
+            class="w-3 h-3 text-gray-400 group-hover:text-gray-600 transition-colors"
+          />
+        </router-link>
+      </div>
+    </div>
+  </Modal>
 </template>
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import Button from '@/components/Form/Button.vue';
+import Modal from '@/components/Modal.vue';
 
 const route = useRoute();
 const router = useRouter();
 
-// Property data - in a real app, this would be fetched based on the ID
+const propertyId = ref(route.params.id);
+
+const toolsModalOpen = ref(false);
+
+const tools = ref([
+  {
+    id: 1,
+    label: 'Scope of Work',
+    icon: 'fa-solid fa-list-check',
+    route: 'scope-of-work'
+  },
+  {
+    id: 2,
+    label: 'Budget',
+    icon: 'fa-solid fa-calculator',
+    route: 'budget'
+  },
+  {
+    id: 3,
+    label: 'Calendar',
+    icon: 'fa-solid fa-calendar',
+    route: 'calendar'
+  },
+  {
+    id: 4,
+    label: 'Materials',
+    icon: 'fa-solid fa-hammer',
+    route: 'materials'
+  },
+  {
+    id: 5,
+    label: 'Inspections',
+    icon: 'fa-solid fa-search',
+    route: 'inspections'
+  },
+  {
+    id: 6,
+    label: 'Permits',
+    icon: 'fa-solid fa-file-certificate',
+    route: 'permits'
+  },
+  {
+    id: 7,
+    label: 'Comparables',
+    icon: 'fa-solid fa-chart-line',
+    route: 'comparables'
+  },
+  {
+    id: 8,
+    label: 'Contacts',
+    icon: 'fa-solid fa-address-book',
+    route: 'contacts'
+  }
+]);
+
 const property = ref({
   id: 1,
   image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
@@ -117,6 +198,13 @@ function goBack() {
   router.push('/construction');
 }
 
+function navigateToTool(route: string) {
+  toolsModalOpen.value = false;
+  // For now, we'll just close the modal. In the future, you can implement navigation
+  // router.push(route);
+  console.log('Navigating to:', route);
+}
+
 function formatCurrency(amount: number): string {
   return amount.toLocaleString('en-US', {
     minimumFractionDigits: 2,
@@ -125,7 +213,6 @@ function formatCurrency(amount: number): string {
 }
 
 onMounted(() => {
-  // In a real app, fetch property data based on route.params.id
   const propertyId = route.params.id;
   console.log('Loading property:', propertyId);
 });

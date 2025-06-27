@@ -10,15 +10,15 @@
     </Button>
 
     <div class="mb-3">
-      <h2 class="text-base font-semibold text-black">Property Offer</h2>
+      <h2 class="font-semibold text-gray-800 text-lg">Property Offer</h2>
     </div>
 
-    <div class="bg-white rounded-lg shadow-lg overflow-hidden mb-5">
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden mb-5 max-w-xl">
       <div class="relative">
         <img
           :src="propertyData.image"
           alt="Property"
-          class="w-full h-40 sm:h-44 lg:h-48 object-cover cursor-pointer"
+          class="w-full h-48 sm:h-72 lg:h-80 object-cover cursor-pointer"
           @click="openGallery"
         />
         <!-- Photo Count Overlay -->

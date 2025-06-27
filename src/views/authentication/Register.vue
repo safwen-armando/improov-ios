@@ -153,7 +153,7 @@
               <div class="mt-4">
                 <router-link
                   to="login"
-                  class="block w-full text-center bg-primary-200/20 font-medium text-primary-800 py-2 rounded-md text-sm"
+                  class="block w-full text-center bg-primary-200/50 font-medium text-primary-800 py-2 rounded-md text-sm"
                 >
                   Sign in instead
                 </router-link>

@@ -7,7 +7,7 @@
 
       'font-semibold': !plain,
 
-      'bg-primary-200': !isOutline && isPrimary,
+      'bg-primary-500 text-white': !isOutline && isPrimary,
       'border border-primary-800': isOutline && isPrimary,
       'text-primary-800': isPrimary || transparent,
 

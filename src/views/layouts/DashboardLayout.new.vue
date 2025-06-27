@@ -37,23 +37,23 @@
     </nav>
 
     <aside class="hidden lg:block fixed left-0 top-0 h-full w-64 bg-white border-r border-gray-200 pt-16">
-      <nav class="px-3 py-5">
-        <div class="space-y-1.5">
+      <nav class="px-4 py-6">
+        <div class="space-y-1">
           <router-link
             v-for="item in navigationItems"
             :key="item.key"
             :to="item.route"
             :class="[
-              'w-full flex items-center px-3 rounded-lg transition-colors duration-200 text-left',
-              isActiveRoute(item) ? 'bg-primary-50 text-primary-600 font-medium' : 'text-gray-700 hover:bg-gray-50'
+              'w-full flex items-center px-3 py-2.5 rounded-lg transition-colors duration-200 text-left',
+              isActiveRoute(item) ? 'bg-primary-500 text-white' : 'text-gray-700 hover:bg-gray-100'
             ]"
           >
             <FontAwesomeIcon
               :icon="isActiveRoute(item) ? item.activeIcon : item.icon"
-              class="mr-2.5"
-              :class="{ 'text-primary-500': isActiveRoute(item) }"
+              class="mr-3 w-4 h-4"
+              :class="isActiveRoute(item) ? 'text-white' : 'text-gray-500'"
             />
-            <span class="text-sm">{{ item.label }}</span>
+            <span class="text-sm font-medium">{{ item.label }}</span>
           </router-link>
         </div>
       </nav>
