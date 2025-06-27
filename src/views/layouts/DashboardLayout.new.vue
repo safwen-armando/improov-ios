@@ -1,17 +1,29 @@
 <template>
   <div class="flex flex-col min-h-screen bg-gray-50 pb-16 lg:pb-0 lg:ml-64">
-    <header class="bg-white px-3 py-2 flex justify-between items-center shadow-md border-b">
-      <router-link to="/" class="flex items-center">
-        <Logo :size="24" />
-      </router-link>
+    <header class="bg-white px-3 py-2 shadow-md border-b space-y-2 mb-5 lg:mb-10">
+      <div class="w-full flex items-center justify-between gap-2">
+        <router-link to="/" class="flex items-center">
+          <Logo :size="24" />
+        </router-link>
 
-      <div class="flex items-center space-x-3">
-        <button class="relative p-1.5">
-          <FontAwesomeIcon icon="fa-light fa-bell" class="w-5 h-5 text-primary-500" />
-          <span class="absolute top-0.5 right-0.5 w-1.5 h-1.5 bg-red-500 rounded-full"></span>
+        <div class="flex items-center space-x-3">
+          <button class="relative p-1.5">
+            <FontAwesomeIcon icon="fa-light fa-bell" class="w-5 h-5 text-primary-500" />
+            <span class="absolute top-0.5 right-0.5 w-1.5 h-1.5 bg-red-500 rounded-full"></span>
+          </button>
+
+          <Avatar :user="store.user || null" class="cursor-pointer" @click="store.logout()" />
+        </div>
+      </div>
+
+      <div v-if="route.meta.title" class="flex items-baseline gap-2 w-full">
+        <button v-if="route.meta.backButton" class="p-2 text-xs space-x-1.5" @click="router.back()">
+          <FontAwesomeIcon icon="fa-solid fa-chevron-left" class="size-3 pt-0.5" />
+          <span class="text-sm">Back</span>
         </button>
-
-        <Avatar :user="store.user || null" class="cursor-pointer" @click="store.logout()" />
+        <h1 class="text-gray-800 text-base font-medium capitalize">
+          {{ route.meta.title || route.name || 'Dashboard' }}
+        </h1>
       </div>
     </header>
 
@@ -26,12 +38,12 @@
           :key="item.key"
           :to="item.route"
           :class="[
-            'flex flex-col items-center justify-center transition-colors duration-200 border-t-4 border-transparent py-2.5',
-            isActiveRoute(item) ? 'text-primary-500 border-t-primary-500 bg-primary-500/5' : 'text-gray-500'
+            'flex flex-col items-center justify-center transition-colors duration-200 border-t-4 border-transparent py-2.5 space-y-2',
+            isActiveRoute(item) ? 'text-primary-500 border-t-primary-500' : 'text-gray-500'
           ]"
         >
-          <FontAwesomeIcon :icon="isActiveRoute(item) ? item.activeIcon : item.icon" class="size-4 mb-0.5" />
-          <span class="text-xs">{{ item.label }}</span>
+          <FontAwesomeIcon :icon="isActiveRoute(item) ? item.activeIcon : item.icon" class="size-4" />
+          <span class="text-xxs">{{ item.label }}</span>
         </router-link>
       </div>
     </nav>
@@ -66,9 +78,10 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import Logo from '@/components/Logo.vue';
 import Avatar from '@/components/Avatar.vue';
 import { useAuthStore } from '@/stores/auth';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 
 const route = useRoute();
+const router = useRouter();
 
 const navigationItems = [
   {
