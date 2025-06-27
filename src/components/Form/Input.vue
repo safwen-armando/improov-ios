@@ -1,8 +1,13 @@
 <template>
   <div
     class="bg-white px-2 sm:px-3 rounded-lg input-container"
-    :class="{ 'py-1': !hasTopContent, 'pb-1': hasTopContent, 'is-invalid': isInvalid }"
-    @click="() => element?.focus()"
+    :class="{
+      'py-1': !hasTopContent,
+      'pb-1': hasTopContent,
+      'is-invalid': isInvalid,
+      'is-readonly': readonly
+    }"
+    @click="() => (readonly ? null : element?.focus())"
   >
     <slot name="prepend-top" />
     <div class="flex align-items-center gap-1 items-center">
@@ -11,10 +16,11 @@
         <input
           ref="element"
           class="h-full w-full focus:outline-none focus:ring-0 border-0 text-sm sm:text-base"
-          :class="[inputClass, { 'py-2': !hasTopContent && size === 'md' }]"
+          :class="[inputClass, { 'py-2': !hasTopContent && size === 'md', 'cursor-not-allowed': readonly }]"
           :value="model || value"
           :name="name"
           :required="required"
+          :readonly="readonly"
           :placeholder="placeholder"
           :maxlength="maxlength"
           :minlength="minlength"
@@ -70,6 +76,7 @@ const props = withDefaults(
     placeholder?: string;
     isNumber?: string;
     required?: boolean;
+    readonly?: boolean;
     maxlength?: string | number;
     minlength?: string | number;
     max?: string | number;
@@ -84,7 +91,8 @@ const props = withDefaults(
   }>(),
   {
     type: 'text',
-    size: 'md'
+    size: 'md',
+    readonly: false
   }
 );
 
@@ -95,6 +103,8 @@ const hasTopContent = computed(() => slots['prepend-top'] !== undefined);
 const error = ref<string | null>(null);
 
 function changed(e: Event): void {
+  if (props.readonly) return;
+
   emit('on:change', e);
   const value = (e.target as HTMLInputElement)?.value;
 
@@ -126,5 +136,13 @@ function validateNumber(value: string) {
 <style scoped lang="scss">
 .is-invalid {
   @apply border-2 border-red-300;
+}
+
+.is-readonly {
+  @apply bg-gray-50 cursor-not-allowed;
+
+  input {
+    @apply bg-transparent text-gray-600;
+  }
 }
 </style>

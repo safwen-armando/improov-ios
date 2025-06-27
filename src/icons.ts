@@ -47,7 +47,8 @@ import {
   faSignature,
   faCheck,
   faImage as faImageLight,
-  faPlus
+  faPlus,
+  faPencilAlt
 } from '@fortawesome/pro-light-svg-icons';
 
 import {
@@ -80,7 +81,8 @@ import {
   faHammer as faHammerSolid,
   faInfoCircle,
   faEye,
-  faEyeSlash
+  faEyeSlash,
+  faBox
 } from '@fortawesome/pro-solid-svg-icons';
 
 import {
@@ -180,5 +182,7 @@ export default [
   faInfoCircle,
   faEye,
   faEyeSlash,
-  faPlus
+  faPlus,
+  faPencilAlt,
+  faBox
 ];

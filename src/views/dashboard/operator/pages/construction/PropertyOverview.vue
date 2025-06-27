@@ -140,7 +140,7 @@ const tools = ref([
     id: 4,
     label: 'Materials',
     icon: 'fa-solid fa-hammer',
-    route: 'materials'
+    route: 'material'
   },
   {
     id: 5,

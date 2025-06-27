@@ -42,7 +42,7 @@
             isActiveRoute(item) ? 'text-primary-500 border-t-primary-500' : 'text-gray-500'
           ]"
         >
-          <FontAwesomeIcon :icon="isActiveRoute(item) ? item.activeIcon : item.icon" class="size-4" />
+          <FontAwesomeIcon :icon="getIcon(item)" class="size-4" />
           <span class="text-xxs">{{ item.label }}</span>
         </router-link>
       </div>
@@ -61,7 +61,7 @@
             ]"
           >
             <FontAwesomeIcon
-              :icon="isActiveRoute(item) ? item.activeIcon : item.icon"
+              :icon="getIcon(item)"
               class="mr-3 w-4 h-4"
               :class="isActiveRoute(item) ? 'text-white' : 'text-gray-500'"
             />
@@ -74,6 +74,7 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import Logo from '@/components/Logo.vue';
 import Avatar from '@/components/Avatar.vue';
@@ -128,10 +129,13 @@ const navigationItems = [
 
 const store = useAuthStore();
 
-function isActiveRoute(item: { routeName: string }) {
-  if (item.routeName === 'construction') {
-    return route.name === 'construction' || route.name === 'construction-property';
-  }
-  return route.name === item.routeName;
-}
+const isActiveRoute = computed(() => {
+  return (item: { routeName: string }) => {
+    return route.name?.toString().startsWith(item.routeName);
+  };
+});
+
+const getIcon = (item: { icon: string; activeIcon: string; routeName: string }) => {
+  return isActiveRoute.value(item) ? item.activeIcon : item.icon;
+};
 </script>

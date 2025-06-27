@@ -3,42 +3,69 @@
     <input type="file" :accept="accept" :multiple="multiple" class="hidden" ref="input" @change="handleImageUpload" />
     <!-- File Uploading Progress Form -->
     <div
-      class="flex flex-col bg-white border border-gray-200 shadow-2xs rounded-xl dark:bg-neutral-800 dark:border-neutral-700"
+      :class="
+        minimal
+          ? ''
+          : 'flex flex-col bg-white border border-gray-200 shadow-2xs rounded-xl dark:bg-neutral-800 dark:border-neutral-700'
+      "
     >
       <Popper
         v-if="Object.keys(uploads).length === 0 && allowPhoto"
-        class="w-full"
+        :class="minimal ? '' : 'w-full'"
         placement="auto"
         offset-distance="-100px"
       >
-        <div class="py-3 w-full cursor-pointer text-center">
-          <FontAwesomeIcon :icon="icon" fill="text-primary-500" class="flex-shrink-0 size-8 !text-primary-800" />
-          <div class="text-primary-800">{{ placeholder }}</div>
+        <div :class="minimal ? 'flex items-center gap-x-2 cursor-pointer' : 'py-3 w-full cursor-pointer text-center'">
+          <div v-if="minimal" :class="minimal ? 'text-xs text-gray-600' : 'text-primary-800'">{{ placeholder }}</div>
+          <FontAwesomeIcon
+            :icon="icon"
+            fill="text-primary-500"
+            :class="minimal ? 'flex-shrink-0 size-4 !text-primary-600' : 'flex-shrink-0 size-8 !text-primary-800'"
+          />
+          <div v-if="!minimal" class="text-primary-800">{{ placeholder }}</div>
         </div>
         <template #content="{ close }">
           <UploadingOptions @on-select-option="handleFileUploaderTypeSelect($event, close)" />
         </template>
       </Popper>
-      <div v-else-if="Object.keys(uploads).length === 0 && !allowPhoto" class="p-4 md:p-5 space-y-7">
-        <div role="button" @click="inputElement.click()" class="py-3 w-full cursor-pointer text-center">
-          <FontAwesomeIcon :icon="icon" fill="text-primary-500" class="flex-shrink-0 size-8 !text-primary-800" />
-          <div class="text-primary-800">{{ placeholder }}</div>
+      <div v-else-if="Object.keys(uploads).length === 0 && !allowPhoto" :class="minimal ? '' : 'p-4 md:p-5 space-y-7'">
+        <div
+          role="button"
+          @click="inputElement.click()"
+          :class="minimal ? 'flex items-center gap-x-2 cursor-pointer' : 'py-3 w-full cursor-pointer text-center'"
+        >
+          <div v-if="minimal" class="text-base text-primary-800 font-semibold">
+            {{ placeholder }}
+          </div>
+          <FontAwesomeIcon
+            icon="fa-solid fa-camera-alt"
+            :class="minimal ? 'flex-shrink-0 size-5 !text-primary-800' : 'flex-shrink-0 size-8'"
+          />
+          <div v-if="!minimal" class="text-primary-800">{{ placeholder }}</div>
         </div>
       </div>
-      <div v-else class="p-4 md:p-5 space-y-7">
+      <div v-else :class="minimal ? '' : 'p-4 md:p-5 space-y-7'">
         <div v-for="(tmpFile, name) in uploads" :key="name">
           <!-- Uploading File Content -->
-          <div class="mb-2 flex justify-between items-center">
+          <div :class="minimal ? 'mb-1 flex justify-between items-center' : 'mb-2 flex justify-between items-center'">
             <div class="flex items-center gap-x-3">
               <span
-                class="size-8 flex justify-center items-center border border-gray-200 text-gray-500 rounded-lg dark:border-neutral-700 dark:text-neutral-500"
+                :class="
+                  minimal
+                    ? 'size-4 flex justify-center items-center text-gray-500'
+                    : 'size-8 flex justify-center items-center border border-gray-200 text-gray-500 rounded-lg dark:border-neutral-700 dark:text-neutral-500'
+                "
               >
-                <FontAwesomeIcon icon="fa-light fa-file" class="shrink-0 size-5" />
+                <FontAwesomeIcon icon="fa-light fa-file" :class="minimal ? 'shrink-0 size-3' : 'shrink-0 size-5'" />
               </span>
               <div>
                 <p
-                  class="text-sm font-medium text-gray-800 dark:text-white"
-                  :class="{ '!text-red-600': tmpFile.error !== undefined }"
+                  :class="[
+                    minimal
+                      ? 'text-xs font-medium text-gray-800 dark:text-white'
+                      : 'text-sm font-medium text-gray-800 dark:text-white',
+                    { '!text-red-600': tmpFile.error !== undefined }
+                  ]"
                 >
                   {{ name }}
                 </p>
@@ -53,7 +80,10 @@
                 class="relative text-gray-500 hover:text-red-500 focus:outline-hidden focus:text-red-800"
                 @click="remove(name)"
               >
-                <FontAwesomeIcon icon="fa-light fa-trash-can" class="shrink-0 size-4" />
+                <FontAwesomeIcon
+                  icon="fa-light fa-trash-can"
+                  :class="minimal ? 'shrink-0 size-3' : 'shrink-0 size-4'"
+                />
                 <span class="sr-only">Delete</span>
               </button>
             </div>
@@ -94,13 +124,15 @@ const props = withDefaults(
     placeholder?: string;
     multiple?: boolean;
     allowPhoto?: boolean;
+    minimal?: boolean;
   }>(),
   {
     accept: 'image/jpeg,image/png,image/gif,image/webp,image/svg+xml,image/bmp,image/tiff,application/pdf',
     icon: () => ['far', 'cloud-arrow-up'],
     placeholder: 'Upload your file here',
     files: null,
-    allowPhoto: true
+    allowPhoto: true,
+    minimal: false
   }
 );
 

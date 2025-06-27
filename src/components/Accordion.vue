@@ -23,7 +23,7 @@
         {
           'cursor-pointer': !disabled,
           'cursor-not-allowed': disabled,
-          'bg-primary-200/50': isOpen
+          'bg-gray-200/50': isOpen
         }
       ]"
       @click="toggleAccordion"

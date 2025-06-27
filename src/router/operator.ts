@@ -4,7 +4,7 @@ import UnderConstruction from '@/views/dashboard/operator/pages/construction/Und
 import PropertyOverview from '@/views/dashboard/operator/pages/construction/PropertyOverview.vue';
 import DashboardLayout from '@/views/layouts/DashboardLayout.vue';
 import DashboardLayoutNew from '@/views/layouts/DashboardLayout.new.vue';
-import ScopeOfWork from '@/views/dashboard/components/property/scope-of-work/ScopeOfWork.vue';
+// import ScopeOfWork from '@/views/dashboard/components/property/scope-of-work/ScopeOfWork.vue';
 import Renovations from '@/views/dashboard/Renovations.vue';
 import InspectionPhase from '@/views/dashboard/operator/pages/inspection/InspectionPhase.vue';
 import InspectionPhaseDays from '@/views/dashboard/operator/pages/inspection/InspectionPhaseDays.vue';
@@ -16,6 +16,9 @@ import Permits from '@/views/dashboard/operator/pages/permits/Permits.vue';
 import PermitStatus from '@/views/dashboard/operator/pages/permits/PermitStatus.vue';
 import Renovation from '@/views/dashboard/Renovation.vue';
 import Budget from '@/views/dashboard/operator/pages/construction/Budget/Budget.vue';
+import ScopeOfWork from '@/views/dashboard/operator/pages/construction/ScopeOfWork/ScopeOfWork.vue';
+import Material from '@/views/dashboard/operator/pages/construction/material/Material.vue';
+import MaterialCategory from '@/views/dashboard/operator/pages/construction/material/MaterialCategory.vue';
 
 export default {
   path: '/',
@@ -50,9 +53,27 @@ export default {
         },
         {
           path: 'budget',
-          name: 'budget-breakdown',
+          name: 'construction-budget-breakdown',
           component: Budget,
           meta: { title: 'Budget Breakdown', backButton: true }
+        },
+        {
+          path: 'scope-of-work',
+          name: 'construction-scope-of-work',
+          component: ScopeOfWork,
+          meta: { title: 'Scope of Work', backButton: true }
+        },
+        {
+          path: 'material',
+          name: 'construction-material',
+          component: Material,
+          meta: { title: 'Material', backButton: true }
+        },
+        {
+          path: 'material/:category',
+          name: 'construction-material-category',
+          component: MaterialCategory,
+          meta: { title: 'Material Category', backButton: true }
         }
       ],
       meta: { layout: DashboardLayoutNew }
