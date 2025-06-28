@@ -19,6 +19,9 @@ import Budget from '@/views/dashboard/operator/pages/construction/Budget/Budget.
 import ScopeOfWork from '@/views/dashboard/operator/pages/construction/ScopeOfWork/ScopeOfWork.vue';
 import Material from '@/views/dashboard/operator/pages/construction/material/Material.vue';
 import MaterialCategory from '@/views/dashboard/operator/pages/construction/material/MaterialCategory.vue';
+import Invoice from '@/views/dashboard/operator/pages/construction/Invoice/Invoice.vue';
+import InvoiceList from '@/views/dashboard/operator/pages/construction/Invoice/InvoiceList.vue';
+import InvoiceDetails from '@/views/dashboard/operator/pages/construction/Invoice/InvoiceDetails.vue';
 
 export default {
   path: '/',
@@ -74,7 +77,52 @@ export default {
           name: 'construction-material-category',
           component: MaterialCategory,
           meta: { title: 'Material Category', backButton: true }
+        },
+        {
+          path: 'invoice',
+          name: 'construction-invoice',
+          component: Invoice,
+          meta: {
+            title: 'Invoices',
+            backButton: true
+          }
+        },
+        {
+          path: 'invoice-review',
+          name: 'construction-invoice-review',
+          component: InvoiceList,
+          meta: {
+            title: 'Invoices to review',
+            backButton: true
+          }
+        },
+        {
+          path: 'invoice/:invoiceId',
+          name: 'construction-invoice-details',
+          component: InvoiceDetails,
+          meta: {
+            title: 'Invoice Details',
+            backButton: true
+          }
+        },
+        {
+          path: 'trade/:trade/invoices',
+          name: 'construction-trade-invoices',
+          component: InvoiceList,
+          meta: {
+            title: `Invoices`,
+            backButton: true
+          }
         }
+        // {
+        //   path: 'change-order',
+        //   name: 'construction-change-order',
+        //   component: ChangeOrder,
+        //   meta: {
+        //     title: 'Change Order',
+        //     backButton: true
+        //   }
+        // }
       ],
       meta: { layout: DashboardLayoutNew }
     },
