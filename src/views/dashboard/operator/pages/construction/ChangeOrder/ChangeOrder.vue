@@ -5,16 +5,11 @@
       class="flex justify-between items-center space-x-3 w-full p-4 rounded-lg bg-primary-200/50 max-w-4xl"
     >
       <h1 class="text-lg font-semibold text-primary-500">Create New Change Order</h1>
-      <div class="flex items-center space-x-3">
-        <div class="bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-medium">
-          {{ pendingChangeOrdersCount }}
-        </div>
 
-        <FontAwesomeIcon
-          icon="fa-solid fa-chevron-right"
-          class="size-4 text-gray-400 group-hover:text-gray-600 transition-colors"
-        />
-      </div>
+      <FontAwesomeIcon
+        icon="fa-solid fa-chevron-right"
+        class="size-4 text-gray-400 group-hover:text-gray-600 transition-colors"
+      />
     </router-link>
 
     <!-- Invoice History Section -->
@@ -62,8 +57,6 @@ interface Trade {
   slug: string;
   hasNewInvoices: boolean;
 }
-
-const pendingChangeOrdersCount = ref(2);
 
 const trades = ref<Trade[]>([
   {
