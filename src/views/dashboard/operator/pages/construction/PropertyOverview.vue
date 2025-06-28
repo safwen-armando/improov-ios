@@ -61,7 +61,7 @@
           <Button
             @click="toolsModalOpen = !toolsModalOpen"
             is-outline
-            class="w-full py-2 border border-primary-500 rounded-lg flex items-center justify-center hover:bg-primary-100 transition-colors"
+            class="w-full py-2 border border-primary-500 rounded-lg flex items-center justify-center hover:bg-primary-200/50 transition-colors"
           >
             <span class="text-primary-500 font-medium text-xs mr-2">Tools</span>
             <FontAwesomeIcon icon="fa-solid fa-bars" class="w-3.5 h-3.5 text-primary-500" />
@@ -141,6 +141,18 @@ const tools = ref([
     label: 'Materials',
     icon: 'fa-solid fa-hammer',
     route: 'material'
+  },
+  {
+    id: 5,
+    label: 'Invoices',
+    icon: 'fa-solid fa-hammer',
+    route: 'invoice'
+  },
+  {
+    id: 6,
+    label: 'Change Orders',
+    icon: 'fa-solid fa-hammer',
+    route: 'change-order'
   },
   {
     id: 5,

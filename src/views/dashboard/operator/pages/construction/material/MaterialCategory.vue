@@ -21,8 +21,9 @@
 
     <!-- Materials List -->
     <section class="w-full max-w-4xl">
-      <div class="space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div
+          role="button"
           v-for="item in currentTabItems"
           :key="item.id"
           class="bg-white rounded-lg p-4 shadow-sm border border-gray-200 hover:shadow-md transition-shadow"
@@ -44,7 +45,7 @@
               </h3>
 
               <!-- Product Info Grid -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2">
+              <div class="max-w-2xl grid grid-cols-1 gap-x-8 gap-y-2">
                 <!-- Units Needed -->
                 <div class="flex items-center justify-between gap-2 text-xs">
                   <span>Units Needed</span>

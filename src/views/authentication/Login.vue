@@ -97,7 +97,7 @@
 
               <div class="flex items-center justify-end">
                 <div class="text-xs">
-                  <router-link to="forgot-password" class="font-medium text-primary-700 hover:text-primary-800">
+                  <router-link to="forgot-password" class="font-medium text-primary-500 hover:text-primary-800">
                     Forgot your password?
                   </router-link>
                 </div>

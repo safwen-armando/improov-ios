@@ -7,7 +7,7 @@
           v-for="material in materials"
           :key="material.name"
           :to="`material/${material.slug}`"
-          class="bg-white shadow-sm border border-gray-200 hover:shadow-md hover:border-primary-300 transition-all duration-200 cursor-pointer group block"
+          class="bg-white shadow-sm border border-gray-200 hover:shadow-md hover:border-primary-300 transition-all duration-200 cursor-pointer group block rounded-md"
         >
           <!-- Material Image -->
           <div class="w-full aspect-square overflow-hidden mb-3 bg-gray-50 flex items-center justify-center">
@@ -24,7 +24,7 @@
 
           <!-- Material Name -->
           <div class="text-center p-2 md:p-4">
-            <h3 class="text-sm font-medium text-gray-800 group-hover:text-primary-600 transition-colors">
+            <h3 class="text-sm font-medium text-gray-800 group-hover:text-primary-500 transition-colors">
               {{ material.name }}
             </h3>
           </div>

@@ -15,12 +15,18 @@
         placement="auto"
         offset-distance="-100px"
       >
-        <div :class="minimal ? 'flex items-center gap-x-2 cursor-pointer' : 'py-3 w-full cursor-pointer text-center'">
-          <div v-if="minimal" :class="minimal ? 'text-xs text-gray-600' : 'text-primary-800'">{{ placeholder }}</div>
+        <div
+          :class="
+            minimal
+              ? 'flex items-center gap-x-2 cursor-pointer text-primary-800'
+              : 'py-3 w-full cursor-pointer text-center'
+          "
+        >
+          <div v-if="minimal" class="text-xs">{{ placeholder }}</div>
           <FontAwesomeIcon
             :icon="icon"
             fill="text-primary-500"
-            :class="minimal ? 'flex-shrink-0 size-4 !text-primary-600' : 'flex-shrink-0 size-8 !text-primary-800'"
+            :class="minimal ? 'flex-shrink-0 size-4 !text-primary-500' : 'flex-shrink-0 size-8 !text-primary-800'"
           />
           <div v-if="!minimal" class="text-primary-800">{{ placeholder }}</div>
         </div>

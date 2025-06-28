@@ -325,7 +325,7 @@
           </div>
           <div class="flex justify-between items-center px-1">
             <p class="text-xs text-gray-500">{{ invoice.date }}</p>
-            <button @click="deleteInvoice(invoice)" class="text-red-500 hover:text-red-700">
+            <button @click.stop="deleteInvoice(invoice)" class="text-red-500 hover:text-red-700">
               <FontAwesomeIcon icon="fa-light fa-trash-can" class="size-4" />
             </button>
           </div>

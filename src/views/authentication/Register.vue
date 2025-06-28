@@ -118,11 +118,11 @@
 
               <div class="text-xs text-gray-600">
                 By signing up, I agree to the
-                <router-link to="login" class="font-medium text-primary-700 hover:text-primary-800">
+                <router-link to="login" class="font-medium text-primary-500 hover:text-primary-800">
                   Privacy Policy
                 </router-link>
                 and
-                <router-link to="login" class="font-medium text-primary-700 hover:text-primary-800">
+                <router-link to="login" class="font-medium text-primary-500 hover:text-primary-800">
                   Terms of Service
                 </router-link>
               </div>
