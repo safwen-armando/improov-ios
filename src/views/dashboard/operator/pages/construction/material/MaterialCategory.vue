@@ -26,11 +26,11 @@
           role="button"
           v-for="item in currentTabItems"
           :key="item.id"
-          class="bg-white rounded-lg p-4 shadow-sm border border-gray-200 hover:shadow-md transition-shadow"
+          class="bg-white rounded-lg p-3 md:p-4 shadow-sm border border-gray-200 hover:shadow-md transition-shadow"
         >
           <div class="flex items-center gap-4">
             <!-- Product Image -->
-            <div class="w-16 h-16 rounded-lg overflow-hidden bg-gray-50 flex items-center justify-center flex-shrink-0">
+            <div class="size-20 rounded-lg overflow-hidden bg-gray-50 flex items-center justify-center flex-shrink-0">
               <img v-if="item.image" :src="item.image" :alt="item.name" class="w-full h-full object-cover" />
               <div v-else class="w-8 h-8 bg-gray-200 rounded flex items-center justify-center">
                 <FontAwesomeIcon icon="fa-solid fa-box" class="text-gray-400 text-sm" />
@@ -40,21 +40,20 @@
             <!-- Product Details -->
             <div class="flex-1 min-w-0">
               <!-- Product Name -->
-              <h3 class="text-sm font-medium text-gray-900 leading-tight mb-3 pr-4">
+              <h3 class="text-xs md:text-sm font-medium text-gray-900 leading-tight mb-4 pr-4">
                 {{ item.name }}
               </h3>
 
               <!-- Product Info Grid -->
-              <div class="max-w-2xl grid grid-cols-1 gap-x-8 gap-y-2">
+              <div class="max-w-2xl grid grid-cols-1 gap-x-8 gap-y-2 text-xxs">
                 <!-- Units Needed -->
-                <div class="flex items-center justify-between gap-2 text-xs">
+                <div class="flex items-center justify-between gap-2">
                   <span>Units Needed</span>
-
                   <span>{{ item.unitsNeeded }}</span>
                 </div>
 
                 <!-- Estimated Total Price -->
-                <div class="flex items-center justify-between gap-2 text-xs">
+                <div class="flex items-center justify-between gap-2">
                   <span>Estimated Total Price</span>
                   <span>${{ item.totalPrice }}</span>
                 </div>
