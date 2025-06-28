@@ -12,9 +12,8 @@
       />
     </router-link>
 
-    <!-- Invoice History Section -->
     <div class="space-y-4">
-      <h2 class="text-sm text-gray-500">Invoice History</h2>
+      <h2 class="text-sm text-gray-500">Change Order History</h2>
 
       <!-- Trade Categories List -->
       <div class="space-y-3 max-w-4xl">
