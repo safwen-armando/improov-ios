@@ -22,6 +22,8 @@ import MaterialCategory from '@/views/dashboard/operator/pages/construction/mate
 import Invoice from '@/views/dashboard/operator/pages/construction/Invoice/Invoice.vue';
 import InvoiceList from '@/views/dashboard/operator/pages/construction/Invoice/InvoiceList.vue';
 import InvoiceDetails from '@/views/dashboard/operator/pages/construction/Invoice/InvoiceDetails.vue';
+import CreateChangeOrder from '@/views/dashboard/operator/pages/construction/ChangeOrder/CreateChangeOrder.vue';
+import ChangeOrder from '@/views/dashboard/operator/pages/construction/ChangeOrder/ChangeOrder.vue';
 
 export default {
   path: '/',
@@ -111,6 +113,24 @@ export default {
           component: InvoiceList,
           meta: {
             title: `Invoices`,
+            backButton: true
+          }
+        },
+        {
+          path: 'change-order',
+          name: 'construction-change-order',
+          component: ChangeOrder,
+          meta: {
+            title: 'Change Order',
+            backButton: true
+          }
+        },
+        {
+          path: 'change-order/create',
+          name: 'construction-change-order-create',
+          component: CreateChangeOrder,
+          meta: {
+            title: 'Create Change Order',
             backButton: true
           }
         }
