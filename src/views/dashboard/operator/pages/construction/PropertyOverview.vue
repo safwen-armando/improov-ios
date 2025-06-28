@@ -145,13 +145,13 @@ const tools = ref([
   {
     id: 5,
     label: 'Invoices',
-    icon: 'fa-solid fa-hammer',
+    icon: 'fa-solid fa-receipt',
     route: 'invoice'
   },
   {
     id: 6,
     label: 'Change Orders',
-    icon: 'fa-solid fa-hammer',
+    icon: 'fa-solid fa-file-edit',
     route: 'change-order'
   },
   {
