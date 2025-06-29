@@ -190,6 +190,10 @@ function handleAction(action: string) {
   console.log(`Action: ${action}`);
   if (action === 'sow') {
     router.push('/construction/1/scope-of-work');
+  } else if (action === 'comps') {
+    router.push('/construction/1/comps');
+  } else if (action === 'contacts') {
+    router.push('/construction/1/contacts');
   }
 }
 

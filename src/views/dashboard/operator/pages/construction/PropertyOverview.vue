@@ -170,7 +170,7 @@ const tools = ref([
     id: 7,
     label: 'Comparables',
     icon: 'fa-solid fa-chart-line',
-    route: 'comparables'
+    route: 'comps'
   },
   {
     id: 8,

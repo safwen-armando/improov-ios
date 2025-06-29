@@ -28,6 +28,7 @@ import ChangeOrderDetails from '@/views/dashboard/operator/pages/construction/Ch
 import ScopeOfworkPhase from '@/views/dashboard/operator/pages/construction/ScopeOfWork/ScopeOfworkPhase.vue';
 import ScopeOfWorkTrade from '@/views/dashboard/operator/pages/construction/ScopeOfWork/ScopeOfWorkTrade.vue';
 import CalendarView from '@/views/dashboard/operator/pages/construction/Calendar/CalendarView.vue';
+import Comps from '@/views/dashboard/operator/pages/construction/Comps/Comps.vue';
 
 export default {
   path: '/',
@@ -153,7 +154,6 @@ export default {
         {
           path: 'change-order/:changeOrderId',
           name: 'construction-change-order-details',
-          // todo
           component: ChangeOrderDetails,
           meta: {
             title: 'Change Order Details',
@@ -177,6 +177,12 @@ export default {
             title: 'Calendar',
             backButton: true
           }
+        },
+        {
+          path: 'comps',
+          name: 'construction-comps',
+          component: Comps,
+          meta: { title: 'Comparables', backButton: true }
         }
       ],
       meta: { layout: DashboardLayoutNew }
