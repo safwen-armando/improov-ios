@@ -10,10 +10,9 @@
         <FontAwesomeIcon icon="fa-solid fa-chevron-right" class="size-4" />
       </router-link>
 
-      <!-- Phase 1 -->
       <Accordion default-open :show-chevron="false" :collapsible="false">
         <template #title>
-          <router-link to="#" class="w-full flex justify-between items-center">
+          <router-link to="scope-of-work/phase/1" class="w-full flex justify-between items-center">
             <span class="text-base font-medium">Phase 1</span>
             <FontAwesomeIcon icon="fa-solid fa-chevron-right" class="size-4" />
           </router-link>
@@ -60,10 +59,9 @@
         </template>
       </Accordion>
 
-      <!-- Phase 2 -->
       <Accordion default-open :show-chevron="false" :collapsible="false">
         <template #title>
-          <router-link to="#" class="w-full flex justify-between items-center">
+          <router-link to="scope-of-work/phase/2" class="w-full flex justify-between items-center">
             <span class="text-base font-medium">Phase 2</span>
             <FontAwesomeIcon icon="fa-solid fa-chevron-right" class="size-4" />
           </router-link>
@@ -110,10 +108,9 @@
         </template>
       </Accordion>
 
-      <!-- Phase 3 -->
       <Accordion default-open :show-chevron="false" :collapsible="false">
         <template #title>
-          <router-link to="#" class="w-full flex justify-between items-center">
+          <router-link to="scope-of-work/phase/3" class="w-full flex justify-between items-center">
             <span class="text-base font-medium">Phase 3</span>
             <FontAwesomeIcon icon="fa-solid fa-chevron-right" class="size-4" />
           </router-link>

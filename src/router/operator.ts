@@ -9,7 +9,6 @@ import Renovations from '@/views/dashboard/Renovations.vue';
 import InspectionPhase from '@/views/dashboard/operator/pages/inspection/InspectionPhase.vue';
 import InspectionPhaseDays from '@/views/dashboard/operator/pages/inspection/InspectionPhaseDays.vue';
 import InspectionPhaseTasks from '@/views/dashboard/operator/pages/inspection/InspectionPhaseTasks.vue';
-import ScopeOfWorkTrade from '@/views/dashboard/operator/components/scopes-of-work/ScopeOfWorkTrade.vue';
 import ScopeOfWorkDailyTask from '@/views/dashboard/components/property/scope-of-work/ScopeOfWorkDailyTask.vue';
 import ScopeOfWorkImages from '@/views/dashboard/components/property/scope-of-work/ScopeOfWorkImages.vue';
 import Permits from '@/views/dashboard/operator/pages/permits/Permits.vue';
@@ -26,6 +25,8 @@ import CreateChangeOrder from '@/views/dashboard/operator/pages/construction/Cha
 import ChangeOrder from '@/views/dashboard/operator/pages/construction/ChangeOrder/ChangeOrder.vue';
 import ChangeOrderList from '@/views/dashboard/operator/pages/construction/ChangeOrder/ChangeOrderList.vue';
 import ChangeOrderDetails from '@/views/dashboard/operator/pages/construction/ChangeOrder/ChangeOrderDetails.vue';
+import ScopeOfworkPhase from '@/views/dashboard/operator/pages/construction/ScopeOfWork/ScopeOfworkPhase.vue';
+import ScopeOfWorkTrade from '@/views/dashboard/operator/pages/construction/ScopeOfWork/ScopeOfWorkTrade.vue';
 
 export default {
   path: '/',
@@ -68,6 +69,18 @@ export default {
           path: 'scope-of-work',
           name: 'construction-scope-of-work',
           component: ScopeOfWork,
+          meta: { title: 'Scope of Work', backButton: true }
+        },
+        {
+          path: 'scope-of-work/phase/:phase',
+          name: 'construction-scope-of-work-phase',
+          component: ScopeOfworkPhase,
+          meta: { title: 'Scope of Work', backButton: true }
+        },
+        {
+          path: 'scope-of-work/phase/:phase/trade/:trade',
+          name: 'construction-scope-of-work-trade',
+          component: ScopeOfWorkTrade,
           meta: { title: 'Scope of Work', backButton: true }
         },
         {
