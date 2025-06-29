@@ -62,11 +62,26 @@ const props = withDefaults(
   }
 );
 
-// Reactive data
+// Reactive data - Using dates around today for visibility
+const today = new Date();
+const currentYear = today.getFullYear();
+const currentMonth = today.getMonth();
+const currentDay = today.getDate();
+
+// Create events around today's date for better visibility
+console.log('Calendar Debug - Today:', today.toDateString());
+console.log('Calendar Debug - Current Day:', currentDay);
+console.log('Calendar Debug - Current Month:', currentMonth);
+console.log('Calendar Debug - Current Year:', currentYear);
+
 const events = ref<CalendarEvent<ITaskResponse>[]>([
   new CalendarEvent(
     'Demolition',
-    new Date(2024, 0, 15), // January 15, 2024
+    (() => {
+      const date = new Date(currentYear, currentMonth, Math.max(1, currentDay - 3));
+      date.setHours(1); // align all to the top of calendar
+      return date;
+    })(), // 3 days ago
     '',
     {
       id: '1',
@@ -86,12 +101,16 @@ const events = ref<CalendarEvent<ITaskResponse>[]>([
       scopes: {},
       trade_task_day: 1,
       renovation_task_day: 1,
-      start_date: '2024-01-15'
+      start_date: new Date(currentYear, currentMonth, Math.max(1, currentDay - 3)).toISOString().split('T')[0]
     } as ITaskResponse
   ),
   new CalendarEvent(
     'Framing',
-    new Date(2024, 0, 20), // January 20, 2024
+    (() => {
+      const date = new Date(currentYear, currentMonth, Math.max(1, currentDay - 1));
+      date.setHours(1);
+      return date;
+    })(), // 1 day ago
     '',
     {
       id: '2',
@@ -111,12 +130,16 @@ const events = ref<CalendarEvent<ITaskResponse>[]>([
       scopes: {},
       trade_task_day: 2,
       renovation_task_day: 6,
-      start_date: '2024-01-20'
+      start_date: new Date(currentYear, currentMonth, Math.max(1, currentDay - 1)).toISOString().split('T')[0]
     } as ITaskResponse
   ),
   new CalendarEvent(
     'Electrical Rough-In',
-    new Date(2024, 0, 25), // January 25, 2024
+    (() => {
+      const date = new Date(currentYear, currentMonth, currentDay);
+      date.setHours(1);
+      return date;
+    })(), // Today
     '',
     {
       id: '3',
@@ -136,12 +159,16 @@ const events = ref<CalendarEvent<ITaskResponse>[]>([
       scopes: {},
       trade_task_day: 1,
       renovation_task_day: 11,
-      start_date: '2024-01-25'
+      start_date: new Date(currentYear, currentMonth, currentDay).toISOString().split('T')[0]
     } as ITaskResponse
   ),
   new CalendarEvent(
     'Plumbing Rough-In',
-    new Date(2024, 0, 26), // January 26, 2024
+    (() => {
+      const date = new Date(currentYear, currentMonth, currentDay + 1);
+      date.setHours(1);
+      return date;
+    })(), // Tomorrow
     '',
     {
       id: '4',
@@ -161,12 +188,16 @@ const events = ref<CalendarEvent<ITaskResponse>[]>([
       scopes: {},
       trade_task_day: 1,
       renovation_task_day: 12,
-      start_date: '2024-01-26'
+      start_date: new Date(currentYear, currentMonth, currentDay + 1).toISOString().split('T')[0]
     } as ITaskResponse
   ),
   new CalendarEvent(
     'Drywall Installation',
-    new Date(2024, 1, 1), // February 1, 2024
+    (() => {
+      const date = new Date(currentYear, currentMonth, currentDay + 3);
+      date.setHours(1);
+      return date;
+    })(), // 3 days from now
     '',
     {
       id: '5',
@@ -186,12 +217,16 @@ const events = ref<CalendarEvent<ITaskResponse>[]>([
       scopes: {},
       trade_task_day: 1,
       renovation_task_day: 18,
-      start_date: '2024-02-01'
+      start_date: new Date(currentYear, currentMonth, currentDay + 3).toISOString().split('T')[0]
     } as ITaskResponse
   ),
   new CalendarEvent(
     'Flooring Installation',
-    new Date(2024, 1, 10), // February 10, 2024
+    (() => {
+      const date = new Date(currentYear, currentMonth, currentDay + 7);
+      date.setHours(1);
+      return date;
+    })(), // 1 week from now
     '',
     {
       id: '6',
@@ -211,10 +246,78 @@ const events = ref<CalendarEvent<ITaskResponse>[]>([
       scopes: {},
       trade_task_day: 1,
       renovation_task_day: 27,
-      start_date: '2024-02-10'
+      start_date: new Date(currentYear, currentMonth, currentDay + 7).toISOString().split('T')[0]
+    } as ITaskResponse
+  ),
+  new CalendarEvent(
+    'HVAC Installation',
+    (() => {
+      const date = new Date(currentYear, currentMonth, currentDay + 10);
+      date.setHours(1);
+      return date;
+    })(), // 10 days from now
+    '',
+    {
+      id: '7',
+      label: 'HVAC Installation',
+      is_inspection: false,
+      calendar_title: {
+        id: 7,
+        name: 'HVAC',
+        trade_id: 7,
+        theme: {
+          background: '#06b6d4',
+          color: '#ffffff'
+        }
+      },
+      phase: 4,
+      is_concurrent: false,
+      scopes: {},
+      trade_task_day: 1,
+      renovation_task_day: 32,
+      start_date: new Date(currentYear, currentMonth, currentDay + 10).toISOString().split('T')[0]
+    } as ITaskResponse
+  ),
+  new CalendarEvent(
+    'Final Inspection',
+    (() => {
+      const date = new Date(currentYear, currentMonth, currentDay + 14);
+      date.setHours(1);
+      return date;
+    })(), // 2 weeks from now
+    '',
+    {
+      id: '8',
+      label: 'Final Inspection',
+      is_inspection: true,
+      calendar_title: {
+        id: 8,
+        name: 'Inspection',
+        trade_id: 8,
+        theme: {
+          background: '#84cc16',
+          color: '#ffffff'
+        }
+      },
+      phase: 5,
+      is_concurrent: false,
+      scopes: {},
+      trade_task_day: 1,
+      renovation_task_day: 39,
+      start_date: new Date(currentYear, currentMonth, currentDay + 14).toISOString().split('T')[0]
     } as ITaskResponse
   )
 ]);
+
+// Debug logging for events
+console.log(
+  'Calendar Debug - Created events:',
+  events.value.map((event) => ({
+    label: event.label,
+    date: event.date.toDateString(),
+    timestamp: event.date.getTime()
+  }))
+);
 
 const contractors = ref<Record<number, UserInterface>>({
   1: {
@@ -269,6 +372,34 @@ const contractors = ref<Record<number, UserInterface>>({
     ssn: null,
     rating: 4.7,
     credit_score: 740,
+    is_verified: true,
+    created_at: '2024-01-01T00:00:00.000Z',
+    updated_at: '2024-01-01T00:00:00.000Z'
+  },
+  7: {
+    id: 7,
+    first_name: 'Carlos',
+    last_name: 'Rodriguez',
+    email: 'carlos.rodriguez@example.com',
+    phone: '555-0107',
+    date_of_birth: '1987-09-14',
+    ssn: null,
+    rating: 4.8,
+    credit_score: 765,
+    is_verified: true,
+    created_at: '2024-01-01T00:00:00.000Z',
+    updated_at: '2024-01-01T00:00:00.000Z'
+  },
+  8: {
+    id: 8,
+    first_name: 'Emily',
+    last_name: 'Chen',
+    email: 'emily.chen@example.com',
+    phone: '555-0108',
+    date_of_birth: '1991-04-03',
+    ssn: null,
+    rating: 4.9,
+    credit_score: 800,
     is_verified: true,
     created_at: '2024-01-01T00:00:00.000Z',
     updated_at: '2024-01-01T00:00:00.000Z'
