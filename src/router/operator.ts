@@ -16,8 +16,8 @@ import PermitStatus from '@/views/dashboard/operator/pages/permits/PermitStatus.
 import Renovation from '@/views/dashboard/Renovation.vue';
 import Budget from '@/views/dashboard/operator/pages/construction/Budget/Budget.vue';
 import ScopeOfWork from '@/views/dashboard/operator/pages/construction/ScopeOfWork/ScopeOfWork.vue';
-import Material from '@/views/dashboard/operator/pages/construction/material/Material.vue';
-import MaterialCategory from '@/views/dashboard/operator/pages/construction/material/MaterialCategory.vue';
+import Material from '@/views/dashboard/operator/pages/construction/Material/Material.vue';
+import MaterialCategory from '@/views/dashboard/operator/pages/construction/Material/MaterialCategory.vue';
 import Invoice from '@/views/dashboard/operator/pages/construction/Invoice/Invoice.vue';
 import InvoiceList from '@/views/dashboard/operator/pages/construction/Invoice/InvoiceList.vue';
 import InvoiceDetails from '@/views/dashboard/operator/pages/construction/Invoice/InvoiceDetails.vue';
@@ -27,6 +27,7 @@ import ChangeOrderList from '@/views/dashboard/operator/pages/construction/Chang
 import ChangeOrderDetails from '@/views/dashboard/operator/pages/construction/ChangeOrder/ChangeOrderDetails.vue';
 import ScopeOfworkPhase from '@/views/dashboard/operator/pages/construction/ScopeOfWork/ScopeOfworkPhase.vue';
 import ScopeOfWorkTrade from '@/views/dashboard/operator/pages/construction/ScopeOfWork/ScopeOfWorkTrade.vue';
+import CalendarView from '@/views/dashboard/operator/pages/construction/Calendar/CalendarView.vue';
 
 export default {
   path: '/',
@@ -167,16 +168,16 @@ export default {
             title: 'Change Orders',
             backButton: true
           }
+        },
+        {
+          path: 'calendar',
+          name: 'construction-calendar',
+          component: CalendarView,
+          meta: {
+            title: 'Calendar',
+            backButton: true
+          }
         }
-        // {
-        //   path: 'change-order',
-        //   name: 'construction-change-order',
-        //   component: ChangeOrder,
-        //   meta: {
-        //     title: 'Change Order',
-        //     backButton: true
-        //   }
-        // }
       ],
       meta: { layout: DashboardLayoutNew }
     },
