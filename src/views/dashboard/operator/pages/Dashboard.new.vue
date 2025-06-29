@@ -3,10 +3,6 @@
     <h1 class="text-lg font-normal text-black">Welcome back, {{ store.user?.first_name || '' }} 👋</h1>
 
     <div v-if="hasPropertyOffer" class="flex-1">
-      <Button size="md" @click="hasPropertyOffer = !hasPropertyOffer" class="fixed top-4 right-24 !px-2 !py-1 !text-xs">
-        Toggle
-      </Button>
-
       <div class="mb-3">
         <h2 class="font-semibold text-gray-800 text-lg">Property Offer</h2>
       </div>
@@ -101,7 +97,7 @@
 
           <!-- Action Buttons -->
           <div class="flex space-x-1">
-            <Button primary size="md" class="flex-1 !py-2 text-xxs !md:text-xs" @click="handleAction('scopes')">
+            <Button primary size="md" class="flex-1 !py-2 text-xxs !md:text-xs" @click="handleAction('sow')">
               Scopes of Work
             </Button>
             <Button transparent size="md" class="flex-1 !py-2 text-xxs !md:text-xs" @click="handleAction('comps')">
@@ -117,10 +113,6 @@
 
     <!-- Empty State Content -->
     <div v-else class="!mt-20 flex flex-col items-center justify-center">
-      <Button size="md" @click="hasPropertyOffer = !hasPropertyOffer" class="fixed top-4 right-24 !px-2 !py-1 !text-xs">
-        Toggle
-      </Button>
-
       <!-- Large placeholder area with IMPROOV logo watermark -->
       <div class="w-full max-w-xs mx-auto flex flex-col items-center justify-center mb-7">
         <!-- Watermark logo - much larger and more prominent -->
@@ -170,9 +162,11 @@ import Button from '@/components/Form/Button.vue';
 import Modal from '@/components/Modal.vue';
 import Gallery from '@/views/dashboard/components/property/Gallery.vue';
 import { useAuthStore } from '@/stores/auth';
+import { useRouter } from 'vue-router';
 
+const router = useRouter();
 const store = useAuthStore();
-const hasPropertyOffer = ref(false);
+const hasPropertyOffer = ref(true);
 const showGallery = ref(false);
 
 const propertyData = ref({
@@ -194,6 +188,9 @@ const propertyData = ref({
 
 function handleAction(action: string) {
   console.log(`Action: ${action}`);
+  if (action === 'sow') {
+    router.push('/construction/1/scope-of-work');
+  }
 }
 
 function openGallery() {

@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col min-h-screen bg-gray-50 pb-16 lg:pb-0 lg:ml-64">
-    <header class="bg-white px-3 py-2 shadow-md border-b space-y-2 mb-5 lg:mb-10">
+    <header class="bg-white px-3 py-2 shadow-md border-b space-y-2 mb-5 lg:mb-10 sticky top-0 left-0 right-0 z-10">
       <div class="w-full flex items-center justify-between gap-2">
         <router-link to="/" class="flex items-center">
           <Logo :size="24" />

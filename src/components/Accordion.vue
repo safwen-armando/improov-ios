@@ -26,7 +26,7 @@
           'bg-gray-200/50': isOpen
         }
       ]"
-      @click="toggleAccordion"
+      @click="collapsible ? toggleAccordion() : null"
       :style="headerStyle"
     >
       <!-- Title Slot -->
@@ -149,6 +149,7 @@ interface Props {
   borderColor?: string;
   textColor?: string;
   chevronColor?: string;
+  collapsible?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -172,7 +173,8 @@ const props = withDefaults(defineProps<Props>(), {
   contentBackgroundColor: '',
   borderColor: '',
   textColor: '',
-  chevronColor: ''
+  chevronColor: '',
+  collapsible: true
 });
 
 interface Emits {

@@ -2,70 +2,58 @@
   <div class="px-3 sm:px-5 lg:px-10 space-y-6 pb-10">
     <!-- Master Scope of Work -->
     <section class="w-full space-y-3 max-w-4xl">
-      <div class="w-full bg-primary-500/20 rounded-lg p-3 flex justify-between items-center text-primary-800 shadow-sm">
+      <router-link
+        to="#"
+        class="w-full bg-primary-200/50 rounded-lg p-3 flex justify-between items-center text-primary-500 shadow-sm mb-5"
+      >
         <h2 class="text-base font-medium">Master Scope of Work</h2>
         <FontAwesomeIcon icon="fa-solid fa-chevron-right" class="size-4" />
-      </div>
+      </router-link>
 
       <!-- Phase 1 -->
-      <Accordion>
+      <Accordion default-open :show-chevron="false" :collapsible="false">
         <template #title>
-          <div class="flex justify-between items-center w-full">
+          <router-link to="#" class="w-full flex justify-between items-center">
             <span class="text-base font-medium">Phase 1</span>
-          </div>
+            <FontAwesomeIcon icon="fa-solid fa-chevron-right" class="size-4" />
+          </router-link>
         </template>
         <template #content>
-          <div class="grid grid-cols-2 gap-6 pt-2">
+          <div class="grid grid-cols-2 gap-4">
             <div class="space-y-3">
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Demolition</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Demolition</span>
               </div>
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Electric Rough-In</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Electric Rough-In</span>
               </div>
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Plumb Rough-In</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Plumb Rough-In</span>
               </div>
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">HVAC Rough-In</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">HVAC Rough-In</span>
               </div>
             </div>
             <div class="space-y-3">
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Framing</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Framing</span>
               </div>
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Siding</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Siding</span>
               </div>
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Fascia/Soffit</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Fascia/Soffit</span>
               </div>
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Roof</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Roof</span>
               </div>
             </div>
           </div>
@@ -73,64 +61,49 @@
       </Accordion>
 
       <!-- Phase 2 -->
-      <Accordion>
+      <Accordion default-open :show-chevron="false" :collapsible="false">
         <template #title>
-          <div class="flex justify-between items-center w-full">
+          <router-link to="#" class="w-full flex justify-between items-center">
             <span class="text-base font-medium">Phase 2</span>
-          </div>
+            <FontAwesomeIcon icon="fa-solid fa-chevron-right" class="size-4" />
+          </router-link>
         </template>
         <template #content>
-          <div class="grid grid-cols-2 gap-6 pt-2">
+          <div class="grid grid-cols-2 gap-4">
             <div class="space-y-3">
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Insulation</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Insulation</span>
               </div>
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Drywall</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Drywall</span>
               </div>
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Interior Paint</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Interior Paint</span>
               </div>
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Laminate Flooring</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Laminate Flooring</span>
               </div>
             </div>
             <div class="space-y-3">
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Exterior Paint</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Exterior Paint</span>
               </div>
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Cabinets</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Cabinets</span>
               </div>
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Vanities</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Vanities</span>
               </div>
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Bathroom Flooring</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Bathroom Flooring</span>
               </div>
             </div>
           </div>
@@ -138,64 +111,49 @@
       </Accordion>
 
       <!-- Phase 3 -->
-      <Accordion>
+      <Accordion default-open :show-chevron="false" :collapsible="false">
         <template #title>
-          <div class="flex justify-between items-center w-full">
+          <router-link to="#" class="w-full flex justify-between items-center">
             <span class="text-base font-medium">Phase 3</span>
-          </div>
+            <FontAwesomeIcon icon="fa-solid fa-chevron-right" class="size-4" />
+          </router-link>
         </template>
         <template #content>
-          <div class="grid grid-cols-2 gap-6 pt-2">
+          <div class="grid grid-cols-2 gap-4">
             <div class="space-y-3">
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Countertops</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Countertops</span>
               </div>
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Trim Doors</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Trim Doors</span>
               </div>
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Electrical Final</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Electrical Final</span>
               </div>
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Plumbing Final</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Plumbing Final</span>
               </div>
             </div>
             <div class="space-y-3">
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Appliances</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Appliances</span>
               </div>
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Landscaping</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Landscaping</span>
               </div>
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">Touch-Ups</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">Touch-Ups</span>
               </div>
               <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                  <div class="w-2 h-2 bg-gray-300 rounded-full opacity-0"></div>
-                </div>
-                <span class="text-sm">HVAC Final</span>
+                <FontAwesomeIcon icon="fa-light fa-circle" class="size-2 text-gray-400" />
+                <span class="text-xs">HVAC Final</span>
               </div>
             </div>
           </div>
