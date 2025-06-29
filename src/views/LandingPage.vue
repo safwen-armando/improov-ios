@@ -37,7 +37,7 @@
         </div>
         <div class="hidden sm:flex gap-4">
           <Button class="px-5 text-xs" transparent @click="$router.push({ name: 'login' })"> Sign In </Button>
-          <Button class="px-5 text-xs" @click="$router.push({ name: 'register' })"> Sign Up </Button>
+          <Button gradient class="px-5 text-xs" @click="$router.push({ name: 'register' })"> Sign Up </Button>
         </div>
       </header>
 
@@ -50,7 +50,7 @@
               contractors alike.
             </p>
             <div class="flex flex-col sm:flex-row justify-start gap-4">
-              <Button size="md" class="font-medium px-4" @click="$router.push({ name: 'register' })"
+              <Button gradient size="md" class="font-medium px-4" @click="$router.push({ name: 'register' })"
                 >Get Started</Button
               >
               <Button size="md" class="font-medium px-4" transparent @click="$router.push({ name: 'login' })"
@@ -58,8 +58,9 @@
               >
             </div>
           </div>
-          <div class="flex justify-center order-1 md:order-2">
-            <img src="@/assets/images/homepage_image.svg" loading="eager" class="max-w-full" />
+          <div class="flex justify-center order-1 md:order-2 md:min-h-[60vh]">
+            <img src="@/assets/images/home.svg" loading="eager" class="max-w-full" />
+            <!-- <img src="@/assets/images/homepage_image.svg" loading="eager" class="max-w-full" /> -->
           </div>
         </div>
       </main>

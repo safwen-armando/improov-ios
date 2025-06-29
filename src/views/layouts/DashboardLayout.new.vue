@@ -17,7 +17,7 @@
       </div>
 
       <div v-if="route.meta.title" class="flex items-baseline gap-2 w-full">
-        <button v-if="route.meta.backButton" class="p-2 text-xs space-x-1.5" @click="router.back()">
+        <button v-if="route.meta.backButton" class="p-2 text-xs space-x-1" @click="router.back()">
           <FontAwesomeIcon icon="fa-solid fa-chevron-left" class="size-3 pt-0.5" />
           <span class="text-sm">Back</span>
         </button>

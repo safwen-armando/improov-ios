@@ -55,7 +55,7 @@
         </div>
 
         <div class="mt-3 sm:mt-6">
-          <Button :disabled="isProcessing || !isFilled" type="submit" size="lg" class="w-full" @click="submit">
+          <Button gradient :disabled="isProcessing || !isFilled" type="submit" size="lg" class="w-full" @click="submit">
             Create Account
           </Button>
         </div>
@@ -129,6 +129,7 @@
 
               <div>
                 <Button
+                  gradient
                   :disabled="isProcessing || !isFilled"
                   type="submit"
                   size="lg"

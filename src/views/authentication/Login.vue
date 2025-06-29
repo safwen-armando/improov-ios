@@ -105,6 +105,7 @@
 
               <div>
                 <Button
+                  gradient
                   :disabled="isProcessing || !isFilled"
                   type="submit"
                   size="lg"
