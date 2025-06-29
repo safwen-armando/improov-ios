@@ -24,6 +24,8 @@ import InvoiceList from '@/views/dashboard/operator/pages/construction/Invoice/I
 import InvoiceDetails from '@/views/dashboard/operator/pages/construction/Invoice/InvoiceDetails.vue';
 import CreateChangeOrder from '@/views/dashboard/operator/pages/construction/ChangeOrder/CreateChangeOrder.vue';
 import ChangeOrder from '@/views/dashboard/operator/pages/construction/ChangeOrder/ChangeOrder.vue';
+import ChangeOrderList from '@/views/dashboard/operator/pages/construction/ChangeOrder/ChangeOrderList.vue';
+import ChangeOrderDetails from '@/views/dashboard/operator/pages/construction/ChangeOrder/ChangeOrderDetails.vue';
 
 export default {
   path: '/',
@@ -112,7 +114,7 @@ export default {
           name: 'construction-trade-invoices',
           component: InvoiceList,
           meta: {
-            title: `Invoices`,
+            title: 'Invoices',
             backButton: true
           }
         },
@@ -121,7 +123,7 @@ export default {
           name: 'construction-change-order',
           component: ChangeOrder,
           meta: {
-            title: 'Change Order',
+            title: 'Change Orders',
             backButton: true
           }
         },
@@ -131,6 +133,25 @@ export default {
           component: CreateChangeOrder,
           meta: {
             title: 'Create Change Order',
+            backButton: true
+          }
+        },
+        {
+          path: 'change-order/:changeOrderId',
+          name: 'construction-change-order-details',
+          // todo
+          component: ChangeOrderDetails,
+          meta: {
+            title: 'Change Order Details',
+            backButton: true
+          }
+        },
+        {
+          path: 'trade/:trade/change-orders',
+          name: 'construction-change-orders',
+          component: ChangeOrderList,
+          meta: {
+            title: 'Change Orders',
             backButton: true
           }
         }

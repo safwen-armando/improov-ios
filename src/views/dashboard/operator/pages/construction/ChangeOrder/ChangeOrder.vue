@@ -2,9 +2,9 @@
   <div class="px-3 sm:px-5 lg:px-10 space-y-6 pb-10">
     <router-link
       :to="`/construction/${constructionId}/change-order/create`"
-      class="flex justify-between items-center space-x-3 w-full p-4 rounded-lg bg-primary-200/50 max-w-4xl"
+      class="flex justify-between items-center space-x-3 w-full p-3 rounded-lg bg-primary-200/50 max-w-4xl"
     >
-      <h1 class="text-lg font-semibold text-primary-500">Create New Change Order</h1>
+      <h1 class="text-base font-medium text-primary-500">Create New Change Order</h1>
 
       <FontAwesomeIcon
         icon="fa-solid fa-chevron-right"
@@ -18,7 +18,7 @@
       <!-- Trade Categories List -->
       <div class="space-y-3 max-w-4xl">
         <router-link
-          :to="`/construction/${constructionId}/trade/${trade.slug}/invoices`"
+          :to="`/construction/${constructionId}/trade/${trade.slug}/change-orders`"
           v-for="trade in trades"
           :key="trade.id"
           class="bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-md hover:border-primary-300 transition-all duration-200 cursor-pointer p-4 flex items-center justify-between group"
