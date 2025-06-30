@@ -131,7 +131,7 @@
                 contract.signature_placements?.filter((p) => p.type === 'initials' && p.name === 'user')
               "
               :signature-val="profile.signatureWithNoTimeStamp || undefined"
-              :initials-val="profile.initialWithNoTimeStamp || undefined"
+              :initials-val="profile.initialsWithNoTimeStamp || undefined"
               @on:open-signature-modal="openSignatureModal"
               @on:open-initials-modal="openInitialsModal"
               @on:initials-updated="handleInitialsUpdate"
@@ -287,13 +287,13 @@ async function signInitials(data: { initial: string; initialWithNoTimeStamp?: st
   // Call the callback if it exists
   if (initialsCallback.value) {
     initialsCallback.value(data.initialWithNoTimeStamp || data.initial);
-    signatureCallback.value = null;
+    initialsCallback.value = null;
   }
 }
 
 function handleInitialsUpdate(newInitials: string) {
-  if (profile) {
-    profile.initial = newInitials;
+  if (profile && profile.initialsWithNoTimeStamp !== newInitials) {
+    store.setInitialWithNoTimeStamp(newInitials);
   }
 }
 </script>

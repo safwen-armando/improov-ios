@@ -167,18 +167,14 @@ function onNext(): void {
   }
 
   if (pageIndex.value === 10) {
-    if (profile.signatureWithNoTimeStamp) {
-      profile.signature = profile.signatureWithNoTimeStamp;
-      delete profile.signatureWithNoTimeStamp;
-    }
-
-    if (profile.initialWithNoTimeStamp) {
-      profile.initial = profile.initialWithNoTimeStamp;
-      delete profile.initialWithNoTimeStamp;
-    }
+    const apiPayload = {
+      ...profile,
+      initials_with_no_timestamp: profile.initialsWithNoTimeStamp,
+      signature_with_no_timestamp: profile.signatureWithNoTimeStamp
+    };
 
     axios
-      .post('/auth/register', profile)
+      .post('/auth/register', apiPayload)
       .then(() => (pageIndex.value += 1))
       .catch(() => (processing.value = false));
   } else {

@@ -61,8 +61,8 @@ export interface UserResponseInterface {
   bank_address: (IAddress & { same_as_home?: boolean }) | null;
   signature: string | null;
   signatureWithNoTimeStamp?: string | null;
-  initial: string | null;
-  initialWithNoTimeStamp?: string | null;
+  initials: string | null;
+  initialsWithNoTimeStamp?: string | null;
   contract_paths: string[];
   investment_range: string | null;
   banks?: unknown[];

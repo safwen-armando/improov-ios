@@ -50,7 +50,7 @@ const props = withDefaults(
     showTimestamp?: boolean;
   }>(),
   {
-    backgroundColor: 'rgb(255, 255, 255)',
+    backgroundColor: 'transparent',
     textColor: '#002366',
     saveText: 'Save Initials',
     format: 'image/png',
@@ -110,9 +110,9 @@ function save() {
   }
 }
 
-function emitInitials(img: string, secondImage?: string) {
-  emit('update:modelValue', img);
-  emit('on:done', img, secondImage);
+function emitInitials(initialWithTimestamp: string, initialWithoutTimestamp?: string) {
+  emit('update:modelValue', initialWithTimestamp);
+  emit('on:done', initialWithTimestamp, initialWithoutTimestamp);
   if (props.closeOnSave) {
     emit('on:cancel');
   }

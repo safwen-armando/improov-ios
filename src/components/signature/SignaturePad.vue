@@ -43,7 +43,7 @@ import type { TAlert } from '@/models/generic';
 
 const emit = defineEmits<{
   (e: 'on:close'): void;
-  (e: 'on:confirm', data: { signature: string; initial: string }): void;
+  (e: 'on:confirm', data: { signature: string; initial: string; signatureWithNoTimeStamp?: string; initialWithNoTimeStamp?: string }): void;
 }>();
 
 const props = withDefaults(

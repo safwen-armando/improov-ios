@@ -91,10 +91,10 @@ export const useAuthStore = defineStore('auth', () => {
       profile.value.signature = signature;
     },
     setInitial: (initial: string | null) => {
-      profile.value.initial = initial;
+      profile.value.initials = initial;
     },
-    setInitialWithNoTimeStamp: (initialWithNoTimeStamp: string | null) => {
-      profile.value.initialWithNoTimeStamp = initialWithNoTimeStamp;
+    setInitialWithNoTimeStamp: (initialWithNoTimeStamp: string) => {
+      profile.value.initialsWithNoTimeStamp = initialWithNoTimeStamp;
     },
     setSignatureWithNoTimeStamp: (signatureWithNoTimeStamp: string) => {
       profile.value.signatureWithNoTimeStamp = signatureWithNoTimeStamp;

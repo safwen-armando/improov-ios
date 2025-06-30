@@ -224,7 +224,7 @@ function defaultPosition(pos: SignaturePosition | InitialsPosition) {
 }
 
 function getAdjustedDimensions(pos: SignaturePosition | InitialsPosition) {
-  const widthPadding = Math.max(10, pos.width * 0.1);
+  const widthPadding = Math.max(20, pos.width * 0.1);
   const heightPadding = Math.max(15, pos.height * 0.2);
 
   return {
@@ -627,19 +627,17 @@ defineExpose({ addNewSource });
                   <!-- Initials container -->
                   <div
                     v-if="isInitialsPositionSigned(idx)"
-                    class="w-full h-full flex flex-col items-start justify-center !min-w-fit"
+                    class="flex flex-col h-full"
                   >
-                    <div class="flex-1 flex items-center justify-center max-w-[50px] overflow-hidden mx-auto">
+                    <div class="flex items-center justify-center overflow-hidden">
                       <img
                         :src="getInitialsForPosition(idx)"
-                        class="h-full w-auto object-contain filter"
-                        style="max-width: 100%"
+                        class="object-cover h-full"
                       />
                     </div>
-                    <span class="block w-full border-b border-sky-400 py-px" />
                     <p
                       v-if="showTimestamp && signedInitialsPositions[idx]?.timestamp"
-                      class="text-[9px] text-sky-700 text-center leading-tight p-1 whitespace-nowrap"
+                      class="text-[9px] text-sky-700 leading-tight p-1 whitespace-nowrap border-t border-sky-400"
                     >
                       <span v-if="name">{{ name }}</span>
                       <span> ({{ signedInitialsPositions[idx].timestamp }})</span>

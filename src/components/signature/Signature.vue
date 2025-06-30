@@ -45,7 +45,7 @@ const props = withDefaults(
     showTimestamp?: boolean;
   }>(),
   {
-    backgroundColor: 'rgb(255, 255, 255)',
+    backgroundColor: 'transparent',
     penColor: '#000000',
     saveText: 'Adopt and Sign',
     format: 'image/png',
