@@ -134,6 +134,16 @@ async function viewComparables() {
       comparables: [
         {
           id: 2,
+          // @ts-ignore
+          lead: {
+            lead_comps: [
+              {
+                is_saved: 1,
+                is_additional: 0,
+                property_id: 4
+              }
+            ]
+          },
           address_id: 2,
           owner_name: 'Michael Johnson',
           last_purchase_date: '2023-08-22',
@@ -300,6 +310,16 @@ async function viewComparables() {
         },
         {
           id: 3,
+          // @ts-ignore
+          lead: {
+            lead_comps: [
+              {
+                is_saved: 1,
+                is_additional: 0,
+                property_id: 4
+              }
+            ]
+          },
           address_id: 3,
           owner_name: 'David & Lisa Chen',
           last_purchase_date: '2023-11-10',
@@ -456,6 +476,16 @@ async function viewComparables() {
         },
         {
           id: 4,
+          // @ts-ignore
+          lead: {
+            lead_comps: [
+              {
+                is_saved: 1,
+                is_additional: 0,
+                property_id: 4
+              }
+            ]
+          },
           address_id: 4,
           owner_name: 'Robert & Maria Garcia',
           last_purchase_date: '2024-01-18',
