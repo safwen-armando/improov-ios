@@ -30,6 +30,7 @@
             {{ index > 0 && `Non Comparable ${index}` }}
           </span>
           <span
+            v-if="property.listing?.listing_status"
             class="ml-1 sm:ml-2 px-1.5 sm:px-2 py-0.5 text-xxs rounded"
             :class="property.listing?.listing_status?.abbreviation === 'SLD' ? 'bg-gray-100' : 'bg-primary-200/50'"
           >
