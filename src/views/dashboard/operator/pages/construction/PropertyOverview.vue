@@ -158,7 +158,7 @@ const tools = ref([
     id: 5,
     label: 'Inspections',
     icon: 'fa-solid fa-search',
-    route: 'inspections'
+    route: 'inspection'
   },
   {
     id: 6,

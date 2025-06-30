@@ -11,7 +11,7 @@ import InspectionPhaseDays from '@/views/dashboard/operator/pages/inspection/Ins
 import InspectionPhaseTasks from '@/views/dashboard/operator/pages/inspection/InspectionPhaseTasks.vue';
 import ScopeOfWorkDailyTask from '@/views/dashboard/components/property/scope-of-work/ScopeOfWorkDailyTask.vue';
 import ScopeOfWorkImages from '@/views/dashboard/components/property/scope-of-work/ScopeOfWorkImages.vue';
-import Permits from '@/views/dashboard/operator/pages/permits/Permits.vue';
+// import Permits from '@/views/dashboard/operator/pages/permits/Permits.vue';
 import PermitStatus from '@/views/dashboard/operator/pages/permits/PermitStatus.vue';
 import Renovation from '@/views/dashboard/Renovation.vue';
 import Budget from '@/views/dashboard/operator/pages/construction/Budget/Budget.vue';
@@ -29,6 +29,8 @@ import ScopeOfworkPhase from '@/views/dashboard/operator/pages/construction/Scop
 import ScopeOfWorkTrade from '@/views/dashboard/operator/pages/construction/ScopeOfWork/ScopeOfWorkTrade.vue';
 import CalendarView from '@/views/dashboard/operator/pages/construction/Calendar/CalendarView.vue';
 import Comps from '@/views/dashboard/operator/pages/construction/Comps/Comps.vue';
+import Inspection from '@/views/dashboard/operator/pages/construction/Inspection/Inspection.vue';
+import Permits from '@/views/dashboard/operator/pages/construction/Permits/Permits.vue';
 
 export default {
   path: '/',
@@ -183,6 +185,18 @@ export default {
           name: 'construction-comps',
           component: Comps,
           meta: { title: 'Comparables', backButton: true }
+        },
+        {
+          path: 'inspection',
+          name: 'construction-inspection',
+          component: Inspection,
+          meta: { title: 'Inspections', backButton: true }
+        },
+        {
+          path: 'permits',
+          name: 'construction-permits',
+          component: Permits,
+          meta: { title: 'Permits', backButton: true }
         }
       ],
       meta: { layout: DashboardLayoutNew }
