@@ -31,6 +31,7 @@ import CalendarView from '@/views/dashboard/operator/pages/construction/Calendar
 import Comps from '@/views/dashboard/operator/pages/construction/Comps/Comps.vue';
 import Inspection from '@/views/dashboard/operator/pages/construction/Inspection/Inspection.vue';
 import Permits from '@/views/dashboard/operator/pages/construction/Permits/Permits.vue';
+import Contacts from '@/views/dashboard/operator/pages/construction/Contacts/Contacts.vue';
 
 export default {
   path: '/',
@@ -197,6 +198,12 @@ export default {
           name: 'construction-permits',
           component: Permits,
           meta: { title: 'Permits', backButton: true }
+        },
+        {
+          path: 'contacts',
+          name: 'construction-contacts',
+          component: Contacts,
+          meta: { title: 'Contacts', backButton: true }
         }
       ],
       meta: { layout: DashboardLayoutNew }
