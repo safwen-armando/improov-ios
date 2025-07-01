@@ -2,6 +2,7 @@
   <div class="mb-auto space-y-6">
     <h1 class="text-base-300 font-medium">
       {{ title ?? 'Select & Upload Your Documents – We Support PDFs and Images' }}
+      {{ busy }}
     </h1>
 
     <template v-for="file in accepts" :key="file.name">
@@ -19,7 +20,7 @@
     </template>
   </div>
   <div class="py-5">
-    <Button size="lg" class="w-full" @click="$emit('on:next')" :disabled="disabled">Next</Button>
+    <Button :loading="busy" size="lg" class="w-full" @click="$emit('on:next')" :disabled="disabled">Next</Button>
   </div>
 </template>
 
@@ -37,6 +38,7 @@ const props = defineProps<{
   multiple?: boolean;
   files?: Record<string, TempFile | TempFile[]>;
   accepts: { name: string; extensions?: string; label?: string; optional?: boolean; multiple?: boolean }[];
+  busy?: boolean;
 }>();
 
 const { profile } = useAuthStore();

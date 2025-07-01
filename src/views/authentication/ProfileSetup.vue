@@ -15,9 +15,9 @@
         <ProgressBar :pad="1" max="100" :value="activeMeta.progress" />
 
         <div class="flex justify mb-6 pt-4 sm:pt-9 items-center gap-3 sm:gap-4">
-          <span @click="backClick" class="cursor-pointer">
+          <Button transparent :disabled="busy" role="button" @click="backClick" class="!p-0 !m-0 !border-none">
             <FontAwesomeIcon icon="fa-solid fa-chevron-left" class="text-primary-800 sm:size-6" />
-          </span>
+          </Button>
           <div class="sm:text-xl text-black font-bold sm:-mt-2">
             {{ typeof activeMeta.title === 'function' ? activeMeta.title() : activeMeta.title }}
           </div>
@@ -41,7 +41,7 @@
           <PersonalInfo v-else-if="pageIndex === 2" @on:next="onNext" />
           <Experience v-else-if="pageIndex === 3" @on:next="onNext" />
           <InvestmentRange v-else-if="pageIndex === 7" @on:next="onNext" />
-          <OperatorDocuments v-else-if="pageIndex === 10" @on:next="onNext" />
+          <OperatorDocuments v-else-if="pageIndex === 10" @on:next="onNext" :busy="busy" />
         </template>
         <template v-else-if="profile.role === 'contractor'">
           <Trade v-if="pageIndex === 1" @on:next="onNext" />
@@ -91,6 +91,7 @@ import BankSetup from '@/views/profiles/BankSetup.vue';
 import BankAddress from '@/views/profiles/BankAddress.vue';
 import MailingAddress from '@/views/profiles/MailingAddress.vue';
 import SignatureFlow from '@/components/signature/SignatureFlow.vue';
+import Button from '@/components/Form/Button.vue';
 const pageMeta: {
   index: number;
   role: string | null;
@@ -121,6 +122,7 @@ const pageMeta: {
 ];
 
 const processing = ref<boolean>(false);
+const busy = ref<boolean>(false);
 const store = useAuthStore();
 const profile = store.profile as UserResponseInterface;
 
@@ -172,11 +174,15 @@ function onNext(): void {
       initials_with_no_timestamp: profile.initialsWithNoTimeStamp,
       signature_with_no_timestamp: profile.signatureWithNoTimeStamp
     };
-
+    busy.value = true;
     axios
       .post('/auth/register', apiPayload)
-      .then(() => (pageIndex.value += 1))
-      .catch(() => (processing.value = false));
+      .then(() => {
+        pageIndex.value += 1;
+        busy.value = false;
+      })
+      .catch(() => (busy.value = false))
+      .finally(() => (busy.value = false));
   } else {
     pageIndex.value += 1;
   }

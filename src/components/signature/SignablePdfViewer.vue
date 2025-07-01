@@ -362,7 +362,7 @@ const allPositionsCompleted = computed(() => {
 
 const buttonText = computed(() => {
   if (allPositionsCompleted.value) {
-    return 'All Done';
+    return '';
   }
   return `Jump to Next Signature (${remainingPositionsCount.value})`;
 });
@@ -485,10 +485,12 @@ defineExpose({ addNewSource });
         </Button>
         <Button
           class="w-full bg-primary-300 py-1.5 cursor-pointer !rounded-none p-0 disabled:cursor-not-allowed"
+          :class="allPositionsCompleted ? '!bg-green-600 hover:!bg-green-700 disabled:!opacity-80' : ''"
           :loading="busy"
           :disabled="isLoading"
           @click="confirm"
         >
+          <FontAwesomeIcon v-if="allPositionsCompleted" :icon="['fal', 'check-circle']" class="text-white mr-1" />
           {{ confirmText ?? e('continue') }}
         </Button>
         <Button
@@ -505,7 +507,7 @@ defineExpose({ addNewSource });
       <div class="h-screen mx-auto overflow-auto relative max-w-6xl" ref="vue-pdf-container">
         <div class="max-w-6xl mx-auto sticky top-4 right-6 z-50 px-4 py-2 flex justify-end">
           <Button
-            v-if="isSignable && (signaturePositions.length > 0 || initialsPositions.length > 0)"
+            v-if="isSignable && (signaturePositions.length > 0 || initialsPositions.length > 0) && !!buttonText"
             @click="goToNextSignatureOrInitial"
             :disabled="isLoading || allPositionsCompleted"
             :class="
@@ -625,15 +627,9 @@ defineExpose({ addNewSource });
                   }"
                 >
                   <!-- Initials container -->
-                  <div
-                    v-if="isInitialsPositionSigned(idx)"
-                    class="flex flex-col h-full"
-                  >
+                  <div v-if="isInitialsPositionSigned(idx)" class="flex flex-col h-full">
                     <div class="flex items-center justify-center overflow-hidden">
-                      <img
-                        :src="getInitialsForPosition(idx)"
-                        class="object-cover h-full"
-                      />
+                      <img :src="getInitialsForPosition(idx)" class="object-cover h-full" />
                     </div>
                     <p
                       v-if="showTimestamp && signedInitialsPositions[idx]?.timestamp"
