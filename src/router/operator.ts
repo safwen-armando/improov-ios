@@ -4,18 +4,18 @@ import UnderConstruction from '@/views/dashboard/operator/pages/construction/Und
 import PropertyOverview from '@/views/dashboard/operator/pages/construction/PropertyOverview.vue';
 import DashboardLayout from '@/views/layouts/DashboardLayout.vue';
 import DashboardLayoutNew from '@/views/layouts/DashboardLayout.new.vue';
-// import ScopeOfWork from '@/views/dashboard/components/property/scope-of-work/ScopeOfWork.vue';
+import ScopeOfWork from '@/views/dashboard/components/property/scope-of-work/ScopeOfWork.vue';
 import Renovations from '@/views/dashboard/Renovations.vue';
 import InspectionPhase from '@/views/dashboard/operator/pages/inspection/InspectionPhase.vue';
 import InspectionPhaseDays from '@/views/dashboard/operator/pages/inspection/InspectionPhaseDays.vue';
 import InspectionPhaseTasks from '@/views/dashboard/operator/pages/inspection/InspectionPhaseTasks.vue';
 import ScopeOfWorkDailyTask from '@/views/dashboard/components/property/scope-of-work/ScopeOfWorkDailyTask.vue';
 import ScopeOfWorkImages from '@/views/dashboard/components/property/scope-of-work/ScopeOfWorkImages.vue';
-// import Permits from '@/views/dashboard/operator/pages/permits/Permits.vue';
+import Permits from '@/views/dashboard/operator/pages/permits/Permits.vue';
 import PermitStatus from '@/views/dashboard/operator/pages/permits/PermitStatus.vue';
 import Renovation from '@/views/dashboard/Renovation.vue';
 import Budget from '@/views/dashboard/operator/pages/construction/Budget/Budget.vue';
-import ScopeOfWork from '@/views/dashboard/operator/pages/construction/ScopeOfWork/ScopeOfWork.vue';
+import ScopeOfWorkNew from '@/views/dashboard/operator/pages/construction/ScopeOfWork/ScopeOfWork.vue';
 import Material from '@/views/dashboard/operator/pages/construction/Material/Material.vue';
 import MaterialCategory from '@/views/dashboard/operator/pages/construction/Material/MaterialCategory.vue';
 import Invoice from '@/views/dashboard/operator/pages/construction/Invoice/Invoice.vue';
@@ -30,7 +30,7 @@ import ScopeOfWorkTrade from '@/views/dashboard/operator/pages/construction/Scop
 import CalendarView from '@/views/dashboard/operator/pages/construction/Calendar/CalendarView.vue';
 import Comps from '@/views/dashboard/operator/pages/construction/Comps/Comps.vue';
 import Inspection from '@/views/dashboard/operator/pages/construction/Inspection/Inspection.vue';
-import Permits from '@/views/dashboard/operator/pages/construction/Permits/Permits.vue';
+import PermitsNew from '@/views/dashboard/operator/pages/construction/Permits/Permits.vue';
 import Contacts from '@/views/dashboard/operator/pages/construction/Contacts/Contacts.vue';
 import Dashboard from '@/views/dashboard/operator/pages/Dashboard.vue';
 
@@ -80,7 +80,7 @@ export default {
         {
           path: 'scope-of-work',
           name: 'construction-scope-of-work',
-          component: ScopeOfWork,
+          component: ScopeOfWorkNew,
           meta: { title: 'Scope of Work', backButton: true }
         },
         {
@@ -203,7 +203,7 @@ export default {
         {
           path: 'permits',
           name: 'construction-permits',
-          component: Permits,
+          component: PermitsNew,
           meta: { title: 'Permits', backButton: true }
         },
         {
