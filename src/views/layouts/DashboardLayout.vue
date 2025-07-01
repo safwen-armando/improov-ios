@@ -122,7 +122,7 @@ function getDisplayableMenus(): { length: number; items: Record<string, NavMenu>
                 type="button"
                 class="flex items-center px-4 py-3 rounded-lg transition-colors duration-200 hover:bg-gray-50 text-sm"
                 :class="{
-                  'bg-primary-50 text-primary-600 font-medium': key === active,
+                  'bg-primary-200/5 text-primary-500 font-medium': key === active,
                   'text-gray-700': key !== active,
                   'notice-me': notifications[key]
                 }"

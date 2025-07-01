@@ -7,9 +7,14 @@
 
       'font-semibold': !plain,
 
-      'bg-primary-200': !isOutline && isPrimary,
+      'bg-gradient-to-br from-primary-600  to-secondary-600': !isOutline && gradient,
+
+      'bg-primary-500 text-white': !isOutline && isPrimary,
       'border border-primary-800': isOutline && isPrimary,
       'text-primary-800': isPrimary || transparent,
+
+      'bg-secondary-500 text-white': !isOutline && secondary,
+      'border border-secondary-600': isOutline && secondary,
 
       'bg-red-600 text-white': !isOutline && red,
       'border border-red-650 text-red-650': isOutline && red,
@@ -39,6 +44,8 @@ import { computed } from 'vue';
 const props = withDefaults(
   defineProps<{
     primary?: boolean;
+    secondary?: boolean;
+    gradient?: boolean;
     red?: boolean;
     type?: 'button' | 'submit' | 'reset';
     transparent?: boolean;

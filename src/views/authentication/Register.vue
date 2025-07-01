@@ -55,7 +55,7 @@
         </div>
 
         <div class="mt-3 sm:mt-6">
-          <Button :disabled="isProcessing || !isFilled" type="submit" size="lg" class="w-full" @click="submit">
+          <Button gradient :disabled="isProcessing || !isFilled" type="submit" size="lg" class="w-full" @click="submit">
             Create Account
           </Button>
         </div>
@@ -118,17 +118,18 @@
 
               <div class="text-xs text-gray-600">
                 By signing up, I agree to the
-                <router-link to="login" class="font-medium text-primary-700 hover:text-primary-800">
+                <router-link to="login" class="font-medium text-primary-500 hover:text-primary-800">
                   Privacy Policy
                 </router-link>
                 and
-                <router-link to="login" class="font-medium text-primary-700 hover:text-primary-800">
+                <router-link to="login" class="font-medium text-primary-500 hover:text-primary-800">
                   Terms of Service
                 </router-link>
               </div>
 
               <div>
                 <Button
+                  gradient
                   :disabled="isProcessing || !isFilled"
                   type="submit"
                   size="lg"
@@ -153,7 +154,7 @@
               <div class="mt-4">
                 <router-link
                   to="login"
-                  class="block w-full text-center bg-primary-200/20 font-medium text-primary-800 py-2 rounded-md text-sm"
+                  class="block w-full text-center bg-primary-200/50 font-medium text-primary-800 py-2 rounded-md text-sm"
                 >
                   Sign in instead
                 </router-link>
