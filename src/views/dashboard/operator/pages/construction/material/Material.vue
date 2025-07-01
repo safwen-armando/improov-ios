@@ -7,7 +7,7 @@
           v-for="material in materials"
           :key="material.name"
           :to="`material/${material.slug}`"
-          class="bg-white shadow-sm border border-gray-200 hover:shadow-md hover:border-primary-300 transition-all duration-200 cursor-pointer group block rounded-md"
+          class="bg-white shadow-md border border-gray-200 hover:shadow-lg transition-all duration-200 cursor-pointer group block rounded-md"
         >
           <!-- Material Image -->
           <div class="w-full aspect-square overflow-hidden mb-3 bg-gray-50 flex items-center justify-center">
@@ -15,7 +15,7 @@
               v-if="material.image"
               :src="material.image"
               :alt="material.name"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200 p-10 bg-white"
             />
             <div v-else class="w-12 h-12 bg-gray-200 flex items-center justify-center">
               <FontAwesomeIcon icon="fa-solid fa-box" class="text-gray-400 text-xl" />
@@ -50,56 +50,56 @@ const materials = ref<Material[]>([
     id: '1',
     name: 'Framing',
     slug: 'framing',
-    image: 'https://picsum.photos/200/300',
+    image: '/images/material/framing.png',
     count: 12
   },
   {
     id: '2',
     name: 'Plumbing',
     slug: 'plumbing',
-    image: 'https://picsum.photos/200/300',
+    image: '/images/material/plumbing.png',
     count: 8
   },
   {
     id: '3',
     name: 'Electrical',
     slug: 'electrical',
-    image: 'https://picsum.photos/200/300',
+    image: '/images/material/electrical.png',
     count: 15
   },
   {
     id: '4',
     name: 'HVAC',
     slug: 'hvac',
-    image: 'https://picsum.photos/200/300/',
+    image: '/images/material/hvac.png',
     count: 5
   },
   {
     id: '5',
     name: 'Tile/Flooring',
     slug: 'tile-flooring',
-    image: 'https://picsum.photos/200/300/',
+    image: '/images/material/flooring.png',
     count: 20
   },
   {
     id: '6',
     name: 'Drywall',
     slug: 'drywall',
-    image: 'https://picsum.photos/200/300/',
+    image: '/images/material/drywall.png',
     count: 18
   },
   {
     id: '7',
     name: 'Roofing',
     slug: 'roofing',
-    image: 'https://picsum.photos/200/300/',
+    image: '/images/material/roofing.png',
     count: 10
   },
   {
     id: '8',
     name: 'Siding',
     slug: 'siding',
-    image: 'https://picsum.photos/200/300/',
+    image: '/images/material/siding.png',
     count: 7
   }
 ]);

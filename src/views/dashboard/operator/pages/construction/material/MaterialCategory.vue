@@ -22,11 +22,12 @@
     <!-- Materials List -->
     <section class="w-full max-w-4xl">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div
+        <router-link
           role="button"
           v-for="item in currentTabItems"
           :key="item.id"
-          class="bg-white rounded-lg p-3 md:p-4 shadow-sm border border-gray-200 hover:shadow-md transition-shadow"
+          :to="item.url"
+          class="bg-white rounded-lg p-3 md:p-4 shadow-sm border border-gray-200 hover:shadow-md transition-shadow cursor-pointer"
         >
           <div class="flex items-center gap-4">
             <!-- Product Image -->
@@ -60,7 +61,7 @@
               </div>
             </div>
           </div>
-        </div>
+        </router-link>
 
         <!-- Empty State -->
         <div v-if="currentTabItems.length === 0" class="text-center py-12">
@@ -138,6 +139,7 @@ interface MaterialItem {
   totalPrice: string;
   category: string;
   subcategory: 'rough-in' | 'finish';
+  url: string;
 }
 
 interface Tab {
@@ -157,18 +159,17 @@ const tabs: Tab[] = [
   { id: 'finish', name: 'Finish' }
 ];
 
-// Sample data - in real app this would come from API
 const materials = ref<MaterialItem[]>([
-  // Rough-in items
   {
     id: '1',
     name: 'Southwire 250 Ft. 12 AWG 2-Conductor UFW/G Electrical Wire',
     unitsNeeded: 2,
     unitPrice: 182.18,
     totalPrice: '364.36',
-    category: 'electrical',
+    category: 'demo',
     subcategory: 'rough-in',
-    image: 'https://picsum.photos/200/300'
+    image: '/images/material/1.png',
+    url: '#'
   },
   {
     id: '2',
@@ -176,9 +177,10 @@ const materials = ref<MaterialItem[]>([
     unitsNeeded: 6,
     unitPrice: 10.04,
     totalPrice: '60.24',
-    category: 'electrical',
+    category: 'demo',
     subcategory: 'rough-in',
-    image: 'https://picsum.photos/200/300'
+    image: '/images/material/2.png',
+    url: '#'
   },
   {
     id: '3',
@@ -186,242 +188,70 @@ const materials = ref<MaterialItem[]>([
     unitsNeeded: 1,
     unitPrice: 4.98,
     totalPrice: '4.98',
-    category: 'electrical',
+    category: 'demo',
     subcategory: 'rough-in',
-    image: 'https://picsum.photos/200/300'
+    image: '/images/material/3.png',
+    url: '#'
   },
   {
     id: '4',
-    name: 'Connecticut Electric 20A Double-Pole Standard Trip Packaged Replacement Circuit Breaker For Square D',
-    unitsNeeded: 2,
-    unitPrice: 45.99,
-    totalPrice: '91.98',
-    category: 'electrical',
-    subcategory: 'rough-in',
-    image: 'https://picsum.photos/200/300'
-  },
-  {
-    id: '5',
-    name: '14-2 NM-B Electrical Wire, 250 ft. Romex Cable',
-    unitsNeeded: 3,
-    unitPrice: 89.95,
-    totalPrice: '269.85',
-    category: 'electrical',
-    subcategory: 'rough-in',
-    image: 'https://picsum.photos/200/300'
-  },
-  {
-    id: '6',
-    name: 'Standard Single Gang Electrical Box with Mounting Brackets',
-    unitsNeeded: 8,
-    unitPrice: 2.47,
-    totalPrice: '19.76',
-    category: 'electrical',
-    subcategory: 'rough-in'
-  },
-  {
-    id: '7',
     name: 'GFCI Outlet Receptacle 20 Amp 125V with LED Indicator',
     unitsNeeded: 4,
     unitPrice: 18.99,
     totalPrice: '75.96',
-    category: 'electrical',
+    category: 'demo',
     subcategory: 'rough-in',
-    image: 'https://picsum.photos/200/300'
+    image: '/images/material/4.png',
+    url: '#'
   },
   {
-    id: '8',
-    name: '1/2 in. x 10 ft. Flexible Metal Conduit',
-    unitsNeeded: 5,
-    unitPrice: 12.35,
-    totalPrice: '61.75',
-    category: 'electrical',
-    subcategory: 'rough-in',
-    image: 'https://picsum.photos/200/300'
-  },
-  // Finish items
-  {
-    id: '9',
-    name: 'Decorative Wall Switch Plate Cover - White',
-    unitsNeeded: 12,
-    unitPrice: 3.99,
-    totalPrice: '47.88',
-    category: 'electrical',
-    subcategory: 'finish',
-    image: 'https://picsum.photos/200/300'
-  },
-  {
-    id: '10',
+    id: '5',
     name: 'LED Ceiling Light Fixture - Modern 15W Flush Mount',
     unitsNeeded: 6,
     unitPrice: 45.99,
     totalPrice: '275.94',
-    category: 'electrical',
+    category: 'demo',
     subcategory: 'finish',
-    image: 'https://picsum.photos/200/300'
+    image: '/images/material/5.png',
+    url: '#'
   },
   {
-    id: '11',
+    id: '6',
     name: 'Duplex Outlet Receptacle 15 Amp 125V - Ivory',
     unitsNeeded: 8,
     unitPrice: 4.99,
     totalPrice: '39.92',
-    category: 'electrical',
+    category: 'demo',
     subcategory: 'finish',
-    image: 'https://picsum.photos/200/300'
+    image: '/images/material/6.png',
+    url: '#'
   },
   {
-    id: '12',
+    id: '7',
     name: 'Single Pole Light Switch 15 Amp 120V - White',
     unitsNeeded: 10,
     unitPrice: 2.99,
     totalPrice: '29.90',
-    category: 'electrical',
+    category: 'demo',
     subcategory: 'finish',
-    image: 'https://picsum.photos/200/300'
+    image: '/images/material/7.png',
+    url: '#'
   },
   {
-    id: '13',
-    name: 'Track Lighting Kit with 4 Adjustable Heads',
-    unitsNeeded: 2,
-    unitPrice: 89.99,
-    totalPrice: '179.98',
-    category: 'electrical',
-    subcategory: 'finish',
-    image: 'https://picsum.photos/200/300'
-  },
-  {
-    id: '14',
-    name: 'Pendant Light Fixture - Industrial Style with Edison Bulb',
-    unitsNeeded: 3,
-    unitPrice: 67.5,
-    totalPrice: '202.50',
-    category: 'electrical',
-    subcategory: 'finish',
-    image: 'https://picsum.photos/200/300'
-  },
-  {
-    id: '15',
-    name: 'Bathroom Exhaust Fan with LED Light - 80 CFM',
-    unitsNeeded: 2,
-    unitPrice: 79.99,
-    totalPrice: '159.98',
-    category: 'electrical',
-    subcategory: 'finish',
-    image: 'https://picsum.photos/200/300'
-  },
-  {
-    id: '16',
-    name: 'Dimmer Switch with LED Compatible - Ivory',
-    unitsNeeded: 4,
-    unitPrice: 14.99,
-    totalPrice: '59.96',
-    category: 'electrical',
-    subcategory: 'finish',
-    image: 'https://picsum.photos/200/300'
-  },
-  // Plumbing items
-  {
-    id: '17',
-    name: '1/2 in. Copper Pipe 10 ft. Length Type L',
+    id: '8',
+    name: 'Decorative Wall Switch Plate Cover - White',
     unitsNeeded: 12,
-    unitPrice: 8.95,
-    totalPrice: '107.40',
-    category: 'plumbing',
-    subcategory: 'rough-in',
-    image: 'https://picsum.photos/200/300'
-  },
-  {
-    id: '18',
-    name: '1/2 in. Copper Elbow 90-Degree Fitting',
-    unitsNeeded: 24,
-    unitPrice: 2.35,
-    totalPrice: '56.40',
-    category: 'plumbing',
-    subcategory: 'rough-in',
-    image: 'https://picsum.photos/200/300'
-  },
-  {
-    id: '19',
-    name: 'PVC P-Trap 1-1/2 in. Drain Assembly',
-    unitsNeeded: 3,
-    unitPrice: 12.99,
-    totalPrice: '38.97',
-    category: 'plumbing',
-    subcategory: 'rough-in',
-    image: 'https://picsum.photos/200/300'
-  },
-  {
-    id: '20',
-    name: 'Kitchen Sink Faucet with Pull-Down Sprayer - Brushed Nickel',
-    unitsNeeded: 1,
-    unitPrice: 149.99,
-    totalPrice: '149.99',
-    category: 'plumbing',
+    unitPrice: 3.99,
+    totalPrice: '47.88',
+    category: 'demo',
     subcategory: 'finish',
-    image: 'https://picsum.photos/200/300'
-  },
-  {
-    id: '21',
-    name: 'Bathroom Vanity Faucet Single Handle - Chrome',
-    unitsNeeded: 2,
-    unitPrice: 89.99,
-    totalPrice: '179.98',
-    category: 'plumbing',
-    subcategory: 'finish',
-    image: 'https://picsum.photos/200/300'
-  },
-  // Flooring items
-  {
-    id: '22',
-    name: 'Luxury Vinyl Plank Flooring 7.5 in. x 48 in. (23.77 sq ft/case)',
-    unitsNeeded: 8,
-    unitPrice: 47.98,
-    totalPrice: '383.84',
-    category: 'flooring',
-    subcategory: 'finish',
-    image: 'https://picsum.photos/200/300'
-  },
-  {
-    id: '23',
-    name: 'Underlayment for Laminate and Hardwood 100 sq ft Roll',
-    unitsNeeded: 3,
-    unitPrice: 29.99,
-    totalPrice: '89.97',
-    category: 'flooring',
-    subcategory: 'rough-in',
-    image: 'https://picsum.photos/200/300'
-  },
-  // Additional electrical items for testing
-  {
-    id: '24',
-    name: '15 Amp GFCI Outlet with LED Indicator Light',
-    unitsNeeded: 6,
-    unitPrice: 22.99,
-    totalPrice: '137.94',
-    category: 'electrical',
-    subcategory: 'finish',
-    image: 'https://picsum.photos/200/300'
-  },
-  {
-    id: '25',
-    name: '12 AWG THHN Solid Copper Wire 500 ft.',
-    unitsNeeded: 2,
-    unitPrice: 89.99,
-    totalPrice: '179.98',
-    category: 'electrical',
-    subcategory: 'rough-in',
-    image: 'https://picsum.photos/200/300'
+    image: '/images/material/8.png',
+    url: '#'
   }
 ]);
 
 const currentTabItems = computed(() => {
-  const filtered = materials.value.filter(
-    (item) => item.category === categoryName.value && item.subcategory === activeTab.value
-  );
-  console.log('Filtering for category:', categoryName.value, 'subcategory:', activeTab.value);
-  console.log('Filtered items:', filtered);
-  return filtered;
+  return materials.value.filter((item) => item.subcategory === activeTab.value);
 });
 
 const saveQuantity = () => {
@@ -441,7 +271,7 @@ const normalizeCategoryName = (category: string) => {
     'plumbing-supplies': 'plumbing',
     'flooring': 'flooring',
     'flooring-supplies': 'flooring',
-    'hvac': 'electrical', // fallback to electrical for now
+    'hvac': 'electrical',
     'hvac-supplies': 'electrical',
     'framing': 'electrical',
     'framing-supplies': 'electrical'
@@ -452,12 +282,6 @@ const normalizeCategoryName = (category: string) => {
 onMounted(() => {
   const category = route.params.category as string;
   categoryName.value = normalizeCategoryName(category);
-  console.log('Category from route:', category);
-  console.log('Normalized categoryName:', categoryName.value);
-  console.log(
-    'Available materials:',
-    materials.value.map((m) => ({ id: m.id, category: m.category, subcategory: m.subcategory }))
-  );
 });
 </script>
 
