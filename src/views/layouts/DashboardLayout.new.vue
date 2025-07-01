@@ -91,7 +91,7 @@ const navigationItems = [
     icon: 'fa-light fa-house',
     activeIcon: 'fa-solid fa-house',
     route: '/',
-    routeName: 'dashboard'
+    routeName: 'dashboard-new'
   },
   {
     key: 'construction',

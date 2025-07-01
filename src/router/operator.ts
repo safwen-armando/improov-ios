@@ -32,6 +32,7 @@ import Comps from '@/views/dashboard/operator/pages/construction/Comps/Comps.vue
 import Inspection from '@/views/dashboard/operator/pages/construction/Inspection/Inspection.vue';
 import Permits from '@/views/dashboard/operator/pages/construction/Permits/Permits.vue';
 import Contacts from '@/views/dashboard/operator/pages/construction/Contacts/Contacts.vue';
+import Dashboard from '@/views/dashboard/operator/pages/Dashboard.vue';
 
 export default {
   path: '/',
@@ -44,9 +45,15 @@ export default {
   children: [
     {
       path: '',
-      name: 'dashboard',
+      name: 'dashboard-new',
       component: DashboardNew,
       meta: { layout: DashboardLayoutNew }
+    },
+    {
+      path: 'dashboard',
+      name: 'dashboard',
+      component: Dashboard,
+      meta: { layout: DashboardLayout }
     },
     {
       path: 'construction',
