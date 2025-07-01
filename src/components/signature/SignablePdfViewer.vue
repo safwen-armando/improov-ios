@@ -490,6 +490,7 @@ defineExpose({ addNewSource });
           :disabled="isLoading"
           @click="confirm"
         >
+          <FontAwesomeIcon v-if="allPositionsCompleted" :icon="['fal', 'check-circle']" class="text-white mr-1" />
           {{ confirmText ?? e('continue') }}
         </Button>
         <Button

@@ -8,6 +8,7 @@
     :accepts="accepts"
     :files="store.profile.uploads as Record<string, TempFile[]>"
     @on:next="$emit('on:next')"
+    :busy="busy"
   />
 </template>
 
@@ -22,6 +23,10 @@ import Loading from '@/components/Loading.vue';
 defineEmits<{ (e: 'on:next'): void }>();
 const store = useAuthStore();
 const accepts = ref<{ name: string }[]>([]);
+
+defineProps<{
+  busy?: boolean;
+}>();
 
 axios
   .get(`contract-templates?upload_stage=post-register&role=${store.profile.role}&domain_id=${store.profile.domain_id}`)
