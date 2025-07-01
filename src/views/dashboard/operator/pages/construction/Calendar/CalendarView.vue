@@ -57,29 +57,21 @@ const props = withDefaults(
       ({
         renovation_id: 1,
         property_id: 1
-        // Add other required properties with dummy values
       }) as IRenovation
   }
 );
 
-// Reactive data - Using dates around today for visibility
 const today = new Date();
 const currentYear = today.getFullYear();
 const currentMonth = today.getMonth();
 const currentDay = today.getDate();
-
-// Create events around today's date for better visibility
-console.log('Calendar Debug - Today:', today.toDateString());
-console.log('Calendar Debug - Current Day:', currentDay);
-console.log('Calendar Debug - Current Month:', currentMonth);
-console.log('Calendar Debug - Current Year:', currentYear);
 
 const events = ref<CalendarEvent<ITaskResponse>[]>([
   new CalendarEvent(
     'Demolition',
     (() => {
       const date = new Date(currentYear, currentMonth, Math.max(1, currentDay - 3));
-      date.setHours(1); // align all to the top of calendar
+      date.setHours(1);
       return date;
     })(), // 3 days ago
     '',
@@ -197,7 +189,7 @@ const events = ref<CalendarEvent<ITaskResponse>[]>([
       const date = new Date(currentYear, currentMonth, currentDay + 3);
       date.setHours(1);
       return date;
-    })(), // 3 days from now
+    })(), // 3 days from today
     '',
     {
       id: '5',
@@ -309,16 +301,6 @@ const events = ref<CalendarEvent<ITaskResponse>[]>([
   )
 ]);
 
-// Debug logging for events
-console.log(
-  'Calendar Debug - Created events:',
-  events.value.map((event) => ({
-    label: event.label,
-    date: event.date.toDateString(),
-    timestamp: event.date.getTime()
-  }))
-);
-
 const contractors = ref<Record<number, UserInterface>>({
   1: {
     id: 1,
@@ -404,10 +386,8 @@ const contractors = ref<Record<number, UserInterface>>({
     created_at: '2024-01-01T00:00:00.000Z',
     updated_at: '2024-01-01T00:00:00.000Z'
   }
-  // Contractor 5 and 6 are intentionally missing to show the opacity effect
 });
 
-// Reactive renovation data
 const renovation = ref<IRenovation>(
   props.renovation || {
     renovation_id: 1,
@@ -425,7 +405,6 @@ const renovation = ref<IRenovation>(
   }
 );
 
-// Methods
 function onEventClick(
   event: CalendarEvent<ITaskResponse>,
   view: UnwrapNestedRefs<IView>,
@@ -433,22 +412,12 @@ function onEventClick(
   month: number,
   day: number
 ) {
-  console.log('Event clicked:', {
-    event: event.label,
-    view: view.type,
-    date: new Date(year, month - 1, day),
-    calendarTitle: event.data.calendar_title.name,
-    contractor: contractors.value[event.data.calendar_title.id]?.first_name || 'Unassigned'
-  });
-
   // Handle different view types
   if (view.type === 'd') {
-    // Day view - show detailed event information
     alert(
       `${event.label} - ${event.data.calendar_title.name}\nPhase: ${event.data.phase}\nDay: ${event.data.trade_task_day}`
     );
   } else {
-    // Month/Week view - navigate to day view or show summary
     alert(`${event.label} on ${new Date(year, month - 1, day).toLocaleDateString()}`);
   }
 }

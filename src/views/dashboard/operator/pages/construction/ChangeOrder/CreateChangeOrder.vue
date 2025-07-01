@@ -90,7 +90,6 @@ const constructionId = computed(() => {
   return router.currentRoute.value.params.id;
 });
 
-// Form data
 const selectedTrade = ref('drywall');
 const amount = ref('0.00');
 const description = ref('Replace 6 studs in master bathroom shower');
@@ -98,7 +97,6 @@ const startDate = ref('2024-01-01');
 const endDate = ref('2024-01-04');
 const beforePictures = ref<TempFile[]>([]);
 
-// Available trades
 const trades = ref([
   { value: 'electrical', label: 'Electrical' },
   { value: 'demolition', label: 'Demolition' },
@@ -110,7 +108,6 @@ const trades = ref([
   { value: 'painting', label: 'Painting' }
 ]);
 
-// Form validation
 const isFormValid = computed(() => {
   return (
     selectedTrade.value &&
@@ -122,7 +119,6 @@ const isFormValid = computed(() => {
   );
 });
 
-// Methods
 const handlePicturesChanged = (files: TempFile[]) => {
   beforePictures.value = files;
 };

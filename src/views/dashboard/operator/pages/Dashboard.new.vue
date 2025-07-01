@@ -187,7 +187,6 @@ const propertyData = ref({
 });
 
 function handleAction(action: string) {
-  console.log(`Action: ${action}`);
   if (action === 'sow') {
     router.push('/construction/1/scope-of-work');
   } else if (action === 'comps') {

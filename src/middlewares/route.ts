@@ -12,7 +12,6 @@ export default async function register(to: Route, from: Route, next: NextRoute):
   if (to.meta.requiresAuth && !store.isAuthenticated) {
     next({ name: 'getting-started' });
   } else if (nonAuthRoutes.includes(to.name as string) && store.isAuthenticated) {
-    console.log(store.user?.email, isTester(store.user?.email));
     if (isTester(store.user?.email)) {
       next({ name: 'dashboard-new' });
     } else {

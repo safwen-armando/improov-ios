@@ -207,7 +207,6 @@ const initMap = () => {
 
   let compIndex = 1;
   props.compsData.comparables?.forEach((property) => {
-    console.log({ property });
     const marker = new google.maps.Marker({
       position: {
         lat: parseFloat(property.address?.latitude || '0'),
