@@ -202,6 +202,8 @@ const initMap = () => {
     marker.addListener('click', () => {
       emit('select', props.compsData.subjectProperty as IPropertyLead);
       scrollIntoView(props.compsData.subjectProperty as IPropertyLead);
+      map.value?.setZoom(12);
+      map.value?.setZoom(12);
     });
   }
 
