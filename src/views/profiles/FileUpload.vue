@@ -2,7 +2,6 @@
   <div class="mb-auto space-y-6">
     <h1 class="text-base-300 font-medium">
       {{ title ?? 'Select & Upload Your Documents – We Support PDFs and Images' }}
-      {{ busy }}
     </h1>
 
     <template v-for="file in accepts" :key="file.name">
@@ -10,7 +9,6 @@
       <FileUploader
         :files="files === undefined ? null : files[file.name]"
         :multiple="file.multiple"
-        :accept="file.extensions"
         :icon="['far', 'cloud-arrow-up']"
         :placeholder="`Click here to upload your ${file.name}`"
         @changed="(uploadedFiles) => $emit('changed', uploadedFiles, file.name)"
