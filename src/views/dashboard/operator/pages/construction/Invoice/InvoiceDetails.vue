@@ -296,6 +296,382 @@ const invoiceData: Record<string, Invoice> = {
             hasIssue: false
           }
         ]
+      },
+      {
+        id: '5',
+        title: '#5 Living Room',
+        unitPrice: '1,250.00',
+        feedbackText: '',
+        photos: [],
+        tasks: [
+          {
+            id: '6',
+            description:
+              'Lorem ipsum dolor sit amet consectetur. Egestas volutpat amet et augue malesuada egestas dictum.',
+            completed: false,
+            hasIssue: false
+          },
+          {
+            id: '7',
+            description: 'Lorem ipsum dolor sit amet consectetur. Mauris dignissim cursus vel mauris eget.',
+            completed: false,
+            hasIssue: false
+          }
+        ]
+      },
+      {
+        id: '6',
+        title: '#6 Dining Room',
+        unitPrice: '875.00',
+        feedbackText: '',
+        photos: [],
+        tasks: [
+          {
+            id: '8',
+            description:
+              'Lorem ipsum dolor sit amet consectetur. Egestas volutpat amet et augue malesuada egestas dictum.',
+            completed: false,
+            hasIssue: false
+          }
+        ]
+      },
+      {
+        id: '7',
+        title: '#7 Bathroom 2',
+        unitPrice: '950.00',
+        feedbackText: '',
+        photos: [],
+        tasks: [
+          {
+            id: '9',
+            description:
+              'Lorem ipsum dolor sit amet consectetur. Egestas volutpat amet et augue malesuada egestas dictum.',
+            completed: false,
+            hasIssue: false
+          },
+          {
+            id: '10',
+            description: 'Lorem ipsum dolor sit amet consectetur. Pellentesque at nunc non magna cursus.',
+            completed: false,
+            hasIssue: false
+          },
+          {
+            id: '11',
+            description: 'Lorem ipsum dolor sit amet consectetur. Vel turpis cursus magna tempus.',
+            completed: false,
+            hasIssue: false
+          }
+        ]
+      },
+      {
+        id: '8',
+        title: '#8 Bedroom 2',
+        unitPrice: '1,100.00',
+        feedbackText: '',
+        photos: [],
+        tasks: [
+          {
+            id: '12',
+            description:
+              'Lorem ipsum dolor sit amet consectetur. Egestas volutpat amet et augue malesuada egestas dictum.',
+            completed: false,
+            hasIssue: false
+          }
+        ]
+      },
+      {
+        id: '9',
+        title: '#9 Laundry Room',
+        unitPrice: '650.00',
+        feedbackText: '',
+        photos: [],
+        tasks: [
+          {
+            id: '13',
+            description:
+              'Lorem ipsum dolor sit amet consectetur. Egestas volutpat amet et augue malesuada egestas dictum.',
+            completed: false,
+            hasIssue: false
+          },
+          {
+            id: '14',
+            description: 'Lorem ipsum dolor sit amet consectetur. Nunc cursus tellus sed consectetur.',
+            completed: false,
+            hasIssue: false
+          }
+        ]
+      }
+    ]
+  },
+  '2': {
+    id: '2',
+    billedTo: {
+      company: 'ABC Construction',
+      initial: 'AB',
+      address: '5678 Main Street',
+      location: 'Dallas, TX 75201'
+    },
+    payInformation: {
+      bank: 'First National Bank',
+      name: 'Jane Smith',
+      number: '9876543210'
+    },
+    items: [
+      {
+        id: '1',
+        title: '#01 Front Yard Landscaping',
+        unitPrice: '2,500.00',
+        feedbackText: '',
+        photos: [],
+        tasks: [
+          {
+            id: '1',
+            description: 'Install new irrigation system throughout front yard area.',
+            completed: false,
+            hasIssue: false
+          },
+          {
+            id: '2',
+            description: 'Plant new trees and shrubs according to landscape design.',
+            completed: false,
+            hasIssue: false
+          }
+        ]
+      }
+    ]
+  },
+  '3': {
+    id: '3',
+    billedTo: {
+      company: 'Delta Roofing LLC',
+      initial: 'DR',
+      address: '999 Industrial Blvd',
+      location: 'Austin, TX 78701'
+    },
+    payInformation: {
+      bank: 'Capital One Bank',
+      name: 'Mike Johnson',
+      number: '5555123456'
+    },
+    items: [
+      {
+        id: '1',
+        title: '#01 Roof Replacement',
+        unitPrice: '8,750.00',
+        feedbackText: '',
+        photos: [],
+        tasks: [
+          {
+            id: '1',
+            description: 'Remove old shingles and inspect roof deck condition.',
+            completed: false,
+            hasIssue: false
+          },
+          {
+            id: '2',
+            description: 'Install new underlayment and weatherproofing.',
+            completed: false,
+            hasIssue: false
+          },
+          {
+            id: '3',
+            description: 'Install new architectural shingles with proper ventilation.',
+            completed: false,
+            hasIssue: false
+          }
+        ]
+      },
+      {
+        id: '2',
+        title: '#02 Gutter Installation',
+        unitPrice: '1,200.00',
+        feedbackText: '',
+        photos: [],
+        tasks: [
+          {
+            id: '4',
+            description: 'Install seamless gutters around entire perimeter.',
+            completed: false,
+            hasIssue: false
+          }
+        ]
+      }
+    ]
+  },
+  '4': {
+    id: '4',
+    billedTo: {
+      company: 'Elite Plumbing Services',
+      initial: 'EP',
+      address: '2468 Oak Avenue',
+      location: 'Houston, TX 77002'
+    },
+    payInformation: {
+      bank: 'Wells Fargo Bank',
+      name: 'Robert Davis',
+      number: '7777888999'
+    },
+    items: [
+      {
+        id: '1',
+        title: '#01 Bathroom Plumbing',
+        unitPrice: '3,200.00',
+        feedbackText: '',
+        photos: [],
+        tasks: [
+          {
+            id: '1',
+            description: 'Replace all water supply lines to bathroom fixtures.',
+            completed: false,
+            hasIssue: false
+          },
+          {
+            id: '2',
+            description: 'Install new toilet with proper sealing and connections.',
+            completed: false,
+            hasIssue: false
+          },
+          {
+            id: '3',
+            description: 'Connect new vanity sink and faucet assembly.',
+            completed: false,
+            hasIssue: false
+          }
+        ]
+      },
+      {
+        id: '2',
+        title: '#02 Kitchen Plumbing',
+        unitPrice: '1,800.00',
+        feedbackText: '',
+        photos: [],
+        tasks: [
+          {
+            id: '4',
+            description: 'Install new kitchen sink with garbage disposal connection.',
+            completed: false,
+            hasIssue: false
+          },
+          {
+            id: '5',
+            description: 'Connect dishwasher water lines and drainage.',
+            completed: false,
+            hasIssue: false
+          }
+        ]
+      }
+    ]
+  },
+  '5': {
+    id: '5',
+    billedTo: {
+      company: 'Precision Electrical Corp',
+      initial: 'PE',
+      address: '1357 Electric Way',
+      location: 'Fort Worth, TX 76101'
+    },
+    payInformation: {
+      bank: 'Chase Bank',
+      name: 'Sarah Wilson',
+      number: '3333456789'
+    },
+    items: [
+      {
+        id: '1',
+        title: '#01 Electrical Panel Upgrade',
+        unitPrice: '4,500.00',
+        feedbackText: '',
+        photos: [],
+        tasks: [
+          {
+            id: '1',
+            description: 'Replace old electrical panel with 200 amp service.',
+            completed: false,
+            hasIssue: false
+          },
+          {
+            id: '2',
+            description: 'Update all circuit breakers to current safety standards.',
+            completed: false,
+            hasIssue: false
+          },
+          {
+            id: '3',
+            description: 'Test all circuits and ensure proper grounding.',
+            completed: false,
+            hasIssue: false
+          }
+        ]
+      }
+    ]
+  },
+  '6': {
+    id: '6',
+    billedTo: {
+      company: 'Premium Flooring Solutions',
+      initial: 'PF',
+      address: '8642 Carpet Lane',
+      location: 'Plano, TX 75023'
+    },
+    payInformation: {
+      bank: 'Bank of America',
+      name: 'David Brown',
+      number: '1111222333'
+    },
+    items: [
+      {
+        id: '1',
+        title: '#01 Hardwood Floor Installation',
+        unitPrice: '6,800.00',
+        feedbackText: '',
+        photos: [],
+        tasks: [
+          {
+            id: '1',
+            description: 'Remove existing carpet and prepare subfloor surface.',
+            completed: false,
+            hasIssue: false
+          },
+          {
+            id: '2',
+            description: 'Install moisture barrier and underlayment.',
+            completed: false,
+            hasIssue: false
+          },
+          {
+            id: '3',
+            description: 'Install oak hardwood planks with proper spacing.',
+            completed: false,
+            hasIssue: false
+          },
+          {
+            id: '4',
+            description: 'Sand, stain, and apply protective finish coating.',
+            completed: false,
+            hasIssue: false
+          }
+        ]
+      },
+      {
+        id: '2',
+        title: '#02 Tile Installation',
+        unitPrice: '2,400.00',
+        feedbackText: '',
+        photos: [],
+        tasks: [
+          {
+            id: '5',
+            description: 'Install ceramic tile in bathroom and kitchen areas.',
+            completed: false,
+            hasIssue: false
+          },
+          {
+            id: '6',
+            description: 'Apply grout and seal all tile joints properly.',
+            completed: false,
+            hasIssue: false
+          }
+        ]
       }
     ]
   }
