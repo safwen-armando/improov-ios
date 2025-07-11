@@ -84,7 +84,8 @@ import {
   faEyeSlash,
   faBox,
   faReceipt,
-  faFileEdit
+  faFileEdit,
+  faFileContract
 } from '@fortawesome/pro-solid-svg-icons';
 
 import {
@@ -188,5 +189,6 @@ export default [
   faPencilAlt,
   faBox,
   faReceipt,
-  faFileEdit
+  faFileEdit,
+  faFileContract
 ];

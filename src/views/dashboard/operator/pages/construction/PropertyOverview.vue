@@ -174,6 +174,12 @@ const tools = ref([
   },
   {
     id: 8,
+    label: 'Contracts',
+    icon: 'fa-solid fa-file-contract',
+    route: 'contracts'
+  },
+  {
+    id: 8,
     label: 'Contacts',
     icon: 'fa-solid fa-address-book',
     route: 'contacts'

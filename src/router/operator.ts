@@ -33,6 +33,7 @@ import Inspection from '@/views/dashboard/operator/pages/construction/Inspection
 import PermitsNew from '@/views/dashboard/operator/pages/construction/Permits/Permits.vue';
 import Contacts from '@/views/dashboard/operator/pages/construction/Contacts/Contacts.vue';
 import Dashboard from '@/views/dashboard/operator/pages/Dashboard.vue';
+import ContractList from '@/views/dashboard/operator/pages/construction/Contracts/ContractList.vue';
 
 export default {
   path: '/',
@@ -211,6 +212,12 @@ export default {
           name: 'construction-contacts',
           component: Contacts,
           meta: { title: 'Contacts', backButton: true }
+        },
+        {
+          path: 'contracts',
+          name: 'construction-contracts',
+          component: ContractList,
+          meta: { title: 'Contracts', backButton: true }
         }
       ],
       meta: { layout: DashboardLayoutNew }
