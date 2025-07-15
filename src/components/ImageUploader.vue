@@ -44,14 +44,14 @@
           <slot name="placeholder" />
         </template>
 
-        <div class="flex" :class="{ 'py-2': hasImages, 'pt-2 pb-3': !hasImages && isEditable }">
-          <div :class="{ 'grid grid-cols-2 gap-x-3 sm:px-10': !hasImages }" class="grow">
+        <div class="space-y-4" :class="{ 'py-2': hasImages, 'pt-2 pb-3': !hasImages && isEditable }">
+          <div class="grid grid-cols-2 gap-x-3 sm:px-10 grow w-full">
             <Button is-outline class="sm:px-10 sm:py-3" @click="getPicture(false)">Upload File</Button>
-            <Button :is-outline="hasImages" class="sm:px-10 sm:py-3 ms-3" @click="getPicture(true)">
+            <Button :is-outline="hasImages" class="sm:px-10 sm:py-3 ms-3 whitespace-nowrap" @click="getPicture(true)">
               Take a Picture
             </Button>
           </div>
-          <Button v-if="hasImages" class="px-3 sm:px-10" @click="save">Upload</Button>
+          <Button v-if="hasImages" class="py-3 px-3 sm:px-10 w-full" @click="save">Submit</Button>
         </div>
       </div>
     </div>

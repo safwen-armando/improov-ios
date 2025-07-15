@@ -8,9 +8,7 @@
     :modal-class="modalClass"
   >
     <div class="mt-2 sm:mt-3" ref="container">
-      <p class="font-sans font-medium text-sm leading-5 text-gray-500 mb-2">
-        Confirm your name, initials, and signature.
-      </p>
+      <p class="font-sans font-medium text-sm leading-5 text-gray-500 mb-2">Confirm your initials and signature.</p>
       <div class="mb-2">
         <label for="initial" class="block text-xs sm:text-sm mb-1 sm:mb-2">Initial</label>
         <!-- @vue-ignore -->
