@@ -1,13 +1,20 @@
 <template>
   <div class="mb-auto">
-    <NumericStepper v-model="formData.years" class="pb-3 sm:pb-4 border-b" title="Years in real estate" />
-    <NumericStepper v-model="formData.total_flips_done" class="pb-3 py-4 border-b" title="Total flips done to date" />
+    <NumericStepper :min="0" v-model="formData.years" class="pb-3 sm:pb-4 border-b" title="Years in real estate" />
     <NumericStepper
+      :min="0"
+      v-model="formData.total_flips_done"
+      class="pb-3 py-4 border-b"
+      title="Total flips done to date"
+    />
+    <NumericStepper
+      :min="0"
       v-model="formData.rental_currently_owned"
       class="pb-3 py-4 border-b"
       title="Currently owned rental properties"
     />
     <NumericStepper
+      :min="0"
       v-model="formData.rental_owned_for_past_ten_year"
       class="pb-3 py-4 border-b"
       title="Total owned rental properties in the past 10 years"

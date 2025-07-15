@@ -33,11 +33,11 @@ watch(input, (v: number) => emit('update:modelValue', v));
 
 function update(value: number) {
   input.value += value;
-  if (props.max) {
-    input.value = Math.max(input.value, props.max);
+  if (props.max !== undefined) {
+    input.value = Math.min(input.value, props.max);
   }
-  if (props.min) {
-    input.value = Math.min(input.value, props.min);
+  if (props.min !== undefined) {
+    input.value = Math.max(input.value, props.min);
   }
 }
 
