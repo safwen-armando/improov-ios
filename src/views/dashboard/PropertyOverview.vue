@@ -57,7 +57,7 @@
           </div>
         </div>
 
-        <div class="mt-10">
+        <div class="mt-10 space-y-5">
           <Button
             @click="toolsModalOpen = !toolsModalOpen"
             is-outline
@@ -65,6 +65,14 @@
           >
             <span class="text-primary-500 font-medium text-xs mr-2">Tools</span>
             <FontAwesomeIcon icon="fa-solid fa-bars" class="w-3.5 h-3.5 text-primary-500" />
+          </Button>
+
+          <Button
+            v-if="role === 'contractor'"
+            class="w-full py-2 border border-primary-500 rounded-lg flex items-center justify-center"
+            @click="router.push(`/construction/${propertyId}/invoice`)"
+          >
+            Create invoice
           </Button>
         </div>
       </div>
@@ -83,7 +91,7 @@
       <!-- Tools list -->
       <div class="space-y-1 py-5">
         <router-link
-          v-for="tool in tools"
+          v-for="tool in computedTools"
           :key="tool.id"
           :to="`/construction/${propertyId}/${tool.route}`"
           class="flex items-center justify-between rounded-lg hover:bg-gray-50 cursor-pointer transition-colors group p-3 shadow-sm shadow-gray-50"
@@ -105,17 +113,28 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import { useAuthStore } from '@/stores/auth';
+import { useRouter } from 'vue-router';
 import Button from '@/components/Form/Button.vue';
 import Modal from '@/components/Modal.vue';
 
+const authStore = useAuthStore();
+
+const role = computed(() => authStore.roleName);
+
 const route = useRoute();
+const router = useRouter();
 
 const propertyId = ref(route.params.id);
 
 const toolsModalOpen = ref(false);
+
+const computedTools = computed(() => {
+  return tools.value.filter((tool) => !tool.role || tool.role === role.value);
+});
 
 const tools = ref([
   {
@@ -128,7 +147,8 @@ const tools = ref([
     id: 2,
     label: 'Budget',
     icon: 'fa-solid fa-calculator',
-    route: 'budget'
+    route: 'budget',
+    role: 'operator'
   },
   {
     id: 3,
@@ -140,7 +160,8 @@ const tools = ref([
     id: 4,
     label: 'Materials',
     icon: 'fa-solid fa-hammer',
-    route: 'material'
+    route: 'material',
+    role: 'operator'
   },
   {
     id: 5,
@@ -152,7 +173,8 @@ const tools = ref([
     id: 6,
     label: 'Change Orders',
     icon: 'fa-solid fa-file-edit',
-    route: 'change-order'
+    route: 'change-order',
+    role: 'operator'
   },
   {
     id: 5,
@@ -170,7 +192,8 @@ const tools = ref([
     id: 7,
     label: 'Comparables',
     icon: 'fa-solid fa-chart-line',
-    route: 'comps'
+    route: 'comps',
+    role: 'operator'
   },
   {
     id: 8,

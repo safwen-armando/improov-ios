@@ -261,7 +261,7 @@ const handleAction = (action: string) => {
   if (action === 'sow') {
     if (props.role === 'contractor') {
       if (props.propertyData.in_progress) {
-        router.push('/construction/1/scope-of-work');
+        router.push('/construction/1/sow');
       } else {
         showScopesModal.value = true;
       }

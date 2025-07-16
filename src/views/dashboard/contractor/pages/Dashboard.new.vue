@@ -10,7 +10,15 @@
       <PropertyOfferOverview :propertyData="propertyData" role="contractor" />
     </div>
 
-    <div v-else class="!mt-20 flex flex-col items-center justify-center">
+    <div v-if="hasInspection" class="py-5">
+      <Inspection />
+    </div>
+
+    <div v-if="hasPermit" class="py-5">
+      <Permit />
+    </div>
+
+    <div v-if="!hasPropertyOffer && !hasInspection" class="!mt-20 flex flex-col items-center justify-center">
       <div class="w-full max-w-xs mx-auto flex flex-col items-center justify-center mb-7">
         <div class="opacity-10 mb-5">
           <svg class="w-24 h-32" viewBox="0 0 50 66" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -47,9 +55,13 @@
 import { ref } from 'vue';
 import { useAuthStore } from '@/stores/auth';
 import PropertyOfferOverview from '../../components/property/PropertyOfferOverview.new.vue';
+import Inspection from './construction/inspection/Inspection.vue';
+import Permit from './construction/permit/Permit.vue';
 
 const store = useAuthStore();
 const hasPropertyOffer = ref(true);
+const hasInspection = ref(true);
+const hasPermit = ref(true);
 
 const propertyData = ref({
   image:

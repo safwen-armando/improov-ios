@@ -3,10 +3,8 @@
     :to="`/construction/${property.id}`"
     class="block bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-200"
   >
-    <!-- Property Image -->
     <div class="relative">
       <img :src="property.image" :alt="property.address" class="w-full h-48 object-cover" />
-      <!-- Photo Count Overlay -->
       <div
         class="absolute bottom-2 right-2 bg-black bg-opacity-70 text-white px-2 py-1 rounded flex items-center space-x-1"
       >
@@ -15,16 +13,18 @@
       </div>
     </div>
 
-    <!-- Property Details -->
     <div class="p-4">
-      <!-- Address -->
-      <div class="flex items-start space-x-2 mb-3">
-        <FontAwesomeIcon icon="fa-solid fa-location-dot" class="w-3.5 h-3.5 text-primary-500 mt-0.5" />
-        <span class="text-sm text-gray-700">{{ property.address }}</span>
+      <div class="flex items-center justify-between space-x-2 mb-3">
+        <AddressView class="text-sm sm:text-xs" :address="property.address" />
+        <span
+          v-if="role === 'contractor'"
+          class="text-sm text-green-500 bg-green-50 border border-green-500 px-2 py-1 text-xxs rounded-lg whitespace-nowrap"
+        >
+          In progress
+        </span>
       </div>
 
-      <!-- Budget Information -->
-      <div class="space-y-2 mb-4">
+      <div v-if="role === 'operator'" class="space-y-2 mb-4">
         <div class="flex justify-between items-center">
           <span class="text-sm text-gray-600">Expected Budget</span>
           <span class="text-sm font-semibold text-black">${{ formatCurrency(property.expectedBudget) }}</span>
@@ -35,8 +35,18 @@
         </div>
       </div>
 
-      <!-- Scope of Work -->
-      <div class="flex justify-between items-center">
+      <div v-else-if="role === 'contractor'" class="space-y-2 mb-4 text-gray-600">
+        <div class="flex justify-between items-center">
+          <span class="text-sm">Job Start Date</span>
+          <span class="text-sm font-semibold">{{ property.startDate }}</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-sm">Job End Date</span>
+          <span class="text-sm font-semibold">{{ property.endDate }}</span>
+        </div>
+      </div>
+
+      <div v-if="role === 'operator'" class="flex justify-between items-center">
         <span class="text-sm text-gray-600">Scope of Work</span>
         <Button :class="phaseButtonClass(property.phase)" size="md" class="!px-3 !py-1 !text-xs !rounded-full">
           {{ property.phase }}
@@ -47,8 +57,15 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import Button from '@/components/Form/Button.vue';
+import AddressView from '../AddressView.vue';
+import { useAuthStore } from '@/stores/auth';
+
+const authStore = useAuthStore();
+
+const role = computed(() => authStore.roleName);
 
 interface Property {
   id: number;
@@ -58,6 +75,8 @@ interface Property {
   expectedBudget: number;
   currentBudget: number;
   phase: string;
+  startDate: string;
+  endDate: string;
 }
 
 defineProps<{

@@ -1,5 +1,14 @@
 <template>
   <div class="px-3 sm:px-5 lg:px-10">
+    <div v-if="role === 'contractor'" class="w-full flex -mt-[64px] md:-mt-[84px] justify-end sticky top-[52px] z-10">
+      <router-link
+        to="/calendar"
+        class="w-fit flex items-center space-x-2 font-semibold text-primary-600 mb-4 p-2 text-sm rounded-lg bg-primary-100/50"
+      >
+        <FontAwesomeIcon icon="fa-light fa-calendar-days" class="w-4 h-4" />
+        <span>Calendar</span>
+      </router-link>
+    </div>
     <div v-if="properties.length > 0" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
       <PropertyItem v-for="property in properties" :key="property.id" :property="property" />
     </div>
@@ -15,9 +24,14 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import PropertyItem from './PropertyItem.vue';
+import PropertyItem from '@/components/property/PropertyItem.vue';
+import { useAuthStore } from '@/stores/auth';
+
+const authStore = useAuthStore();
+
+const role = computed(() => authStore.roleName);
 
 const properties = ref([
   {
@@ -28,7 +42,9 @@ const properties = ref([
     address: '364 Todds Lane, San Antonio, TX',
     expectedBudget: 85000.0,
     currentBudget: 12500.0,
-    phase: 'Phase 2'
+    phase: 'Phase 2',
+    startDate: '2025/01/01',
+    endDate: '2025/01/01'
   },
   {
     id: 2,
@@ -38,7 +54,9 @@ const properties = ref([
     address: '364 Todds Lane, San Antonio, TX',
     expectedBudget: 85000.0,
     currentBudget: 12500.0,
-    phase: 'Phase 1'
+    phase: 'Phase 1',
+    startDate: '2025/01/01',
+    endDate: '2025/01/01'
   },
   {
     id: 3,
@@ -48,7 +66,9 @@ const properties = ref([
     address: '364 Todds Lane, San Antonio, TX',
     expectedBudget: 85000.0,
     currentBudget: 12500.0,
-    phase: 'Phase 3'
+    phase: 'Phase 3',
+    startDate: '2025/01/01',
+    endDate: '2025/01/01'
   }
 ]);
 </script>

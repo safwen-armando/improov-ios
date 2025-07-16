@@ -7,7 +7,16 @@ import Task from '@/views/dashboard/contractor/pages/Task.vue';
 import Invoices from '@/views/dashboard/contractor/pages/invoice/Invoices.vue';
 import DashboardNew from '@/views/dashboard/contractor/pages/Dashboard.new.vue';
 import DashboardLayoutNew from '@/views/layouts/DashboardLayout.new.vue';
-import Sow from '@/views/dashboard/contractor/pages/sow/sow.vue';
+import Sow from '@/views/dashboard/contractor/pages/sow/Sow.vue';
+import UnderConstruction from '@/views/dashboard/contractor/pages/construction/UnderConstruction.vue';
+import PropertyOverview from '@/views/dashboard/PropertyOverview.vue';
+import ContractList from '@/views/dashboard/common/contracts/ContractList.vue';
+import Contacts from '@/views/dashboard/common/contacts/Contacts.vue';
+import ScopeOfWorkTrade from '@/views/dashboard/contractor/pages/sow/ScopeOfWorkTrade.vue';
+import Invoice from '@/views/dashboard/contractor/pages/construction/invoice/Invoice.vue';
+import CalendarView from '@/views/dashboard/common/calendar/CalendarView.vue';
+import Inspection from '@/views/dashboard/contractor/pages/construction/inspection/Inspection.vue';
+import Permit from '@/views/dashboard/contractor/pages/construction/permit/Permit.vue';
 
 export default {
   path: '/',
@@ -19,16 +28,22 @@ export default {
   },
   children: [
     { path: '', name: 'dashboard-new', component: DashboardNew, meta: { layout: DashboardLayoutNew } },
-    {path: 'construction', name: 'construction', component: null, meta: { layout: DashboardLayoutNew, title: 'Under Construction' }},
+    {
+      path: 'calendar', name: 'calendar', component: CalendarView, meta: { layout: DashboardLayoutNew, title: 'Calendar', backButton: true }
+    },
+    {path: 'construction', name: 'construction', component: UnderConstruction, meta: { layout: DashboardLayoutNew, title: 'Under Construction', backButton: true }},
     {
       path: 'construction/:id', name: 'construction-property', component: null,
       children: [
-        { path: '', name: 'construction-property-overview', component: null, meta: { title: 'Property Overview', backButton: true } },
-        { path: 'scope-of-work', name: 'construction-scope-of-work', component: Sow, meta: { title: 'Scope of Work', backButton: true } },
-        {path: 'calendar', name: 'construction-calendar', component: null, meta: { title: 'Calendar', backButton: true } },
-        {path: 'invoices', name: 'construction-invoices', component: null, meta: { title: 'Invoices', backButton: true } },
-        {path: 'inspections', name: 'construction-inspections', component: null, meta: { title: 'Inspections', backButton: true } },
-        { path: 'permits', name: 'construction-permits', component: null, meta: { title: 'Permits', backButton: true } },
+        { path: '', name: 'construction-property-overview', component: PropertyOverview, meta: { title: 'Property Overview', backButton: true } },
+        { path: 'sow', name: 'construction-sow', component: Sow, meta: { title: 'Scope of Work', backButton: true } },
+        { path: 'scope-of-work', name: 'construction-scope-of-work', component: ScopeOfWorkTrade, meta: { title: 'Scope of Work', backButton: true } },
+        {path: 'calendar', name: 'construction-calendar', component: CalendarView, meta: { title: 'Calendar', backButton: true } },
+        {path: 'invoice', name: 'construction-invoices', component: Invoice, meta: { title: 'Invoices', backButton: true } },
+        {path: 'inspection', name: 'construction-inspections', component: Inspection, meta: { title: 'Inspections', backButton: true } },
+        { path: 'permits', name: 'construction-permits', component: Permit, meta: { title: 'Permits', backButton: true } },
+        { path: 'contracts', name: 'construction-contracts', component: ContractList, meta: { title: 'Contracts', backButton: true } },
+        { path: 'contacts', name: 'construction-contacts', component: Contacts, meta: { title: 'Contacts', backButton: true } },
       ],
       meta: { layout: DashboardLayoutNew }
       

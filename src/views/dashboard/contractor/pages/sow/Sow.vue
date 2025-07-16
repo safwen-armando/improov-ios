@@ -1,6 +1,5 @@
 <template>
   <div class="px-2 sm:px-5 max-w-7xl w-full">
-    <!-- Header Section -->
     <div class="mb-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-2">
         <FormSelectInput v-model="selectedDate" :options="dateOptions" class="w-full max-w-xs" size="md" />
@@ -8,9 +7,7 @@
       </div>
     </div>
 
-    <!-- Main Content Card -->
     <div class="bg-white rounded-xl shadow-md border border-gray-100 p-4 sm:p-6 flex flex-col gap-2">
-      <!-- Phase Navigation Header -->
       <div class="flex items-center justify-between mb-2">
         <Button
           class="!p-1.5 text-lg transition-colors duration-200 hover:bg-gray-50"
@@ -57,7 +54,6 @@
 
       <hr class="my-2" />
 
-      <!-- Phase Content -->
       <div class="overflow-y-auto max-h-[80vh] pr-1 custom-scrollbar">
         <div v-for="room in currentPhase.rooms" :key="room.id" class="mb-8">
           <div class="font-bold text-base mb-2">{{ room.name }}</div>
@@ -73,8 +69,7 @@
         </div>
       </div>
 
-      <!-- Footer Information -->
-      <div class="flex justify-between items-center border-t pt-3 mt-2 text-sm">
+      <div class="flex justify-between items-center border-t pt-3 my-2 text-sm">
         <div>
           <div class="text-gray-500">Invoice Total</div>
           <div class="font-semibold text-black">${{ formatCurrency(currentPhase.invoiceTotal) }}</div>
@@ -84,9 +79,11 @@
           <div class="font-semibold text-black">${{ formatCurrency(currentPhase.remainingBalance) }}</div>
         </div>
       </div>
+
+      <!-- this is only visible if an invoice has been submitted -->
+      <p class="text-lg text-gray-400 text-center py-1">Invoice has been submitted</p>
     </div>
 
-    <!-- Details Modal -->
     <Modal
       modal-class="max-w-4xl mx-auto"
       :show="showDetails"
@@ -125,9 +122,8 @@
       </div>
     </Modal>
 
-    <!-- Image Uploader Modal -->
     <Modal :show="showUploader" @on:close="showUploader = false" modal-class="max-w-lg mx-auto">
-      <ImageUploader @on:close="showUploader = false" />
+      <ImageUploader @on:close="showUploader = false" submit-text="Submit Invoice" @on:save="onSave" />
     </Modal>
   </div>
 </template>
@@ -141,8 +137,8 @@ import AddressView from '@/components/AddressView.vue';
 import Modal from '@/components/Modal.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import ImageUploader from '@/components/ImageUploader.vue';
+import type { IImageObject } from '@/models/file';
 
-// Types
 interface Task {
   id: string;
   description: string;
@@ -163,14 +159,12 @@ interface Phase {
   remainingBalance: number;
 }
 
-// Reactive Data
 const selectedDate = ref('2024-03-21');
 const currentPhaseIndex = ref(0);
 const checkedItems = ref<string[]>(['mb1', 'ba1']);
 const showDetails = ref(false);
 const showUploader = ref(false);
 
-// Static Data
 const dateOptions = [
   { value: '2024-03-21', label: 'Today, 21 March 2024' },
   { value: '2024-03-22', label: 'Tomorrow, 22 March 2024' }
@@ -296,10 +290,8 @@ const phases: Phase[] = [
   }
 ];
 
-// Computed Properties
 const currentPhase = computed(() => phases[currentPhaseIndex.value]);
 
-// Methods
 function prevPhase(): void {
   if (currentPhaseIndex.value > 0) {
     currentPhaseIndex.value--;
@@ -317,6 +309,11 @@ function formatCurrency(amount: number): string {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2
   });
+}
+
+function onSave(images: IImageObject[] | File[]): void {
+  console.log('onSave', images);
+  showDetails.value = false;
 }
 </script>
 
@@ -340,7 +337,6 @@ function formatCurrency(amount: number): string {
   background: #d1d5db;
 }
 
-/* Responsive adjustments */
 @media (max-width: 640px) {
   .custom-scrollbar::-webkit-scrollbar {
     width: 4px;
