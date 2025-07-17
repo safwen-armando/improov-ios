@@ -1,17 +1,18 @@
 <template>
-  <div class="px-3 sm:px-5 lg:px-10">
-    <div class="mb-6">
-      <div class="flex items-center justify-start gap-2 flex-wrap mb-2">
+  <div class="px-3 sm:px-5 lg:px-10 border py-5 md:py-10 rounded-lg bg-white space-y-5 max-w-xl">
+    <div>
+      <div class="space-y-1">
         <h1 class="text-lg font-bold text-black">Upload Inspection Status</h1>
-        <div class="text-gray-500">1234 Address</div>
+        <div class="text-gray-500">1234 Address, Street B, San Antonio, TX 79332</div>
       </div>
-      <div class="text-sm text-gray-500">Street B, San Antonio, TX 79332</div>
     </div>
 
-    <div class="max-w-2xl">
+    <hr />
+
+    <div>
       <div
         @click="showImageUploader = true"
-        class="border-2 border-dashed border-primary-500 bg-purple-50 rounded-xl p-12 text-center cursor-pointer hover:bg-purple-100 transition-colors"
+        class="border-2 border-dashed border-primary-500 bg-purple-50 rounded-xl w-full h-40 flex items-center justify-center text-center cursor-pointer hover:bg-purple-100 transition-colors"
       >
         <div class="text-primary-600 font-medium text-lg">Upload inspection here</div>
       </div>

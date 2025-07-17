@@ -1,5 +1,5 @@
 <template>
-  <div class="px-3 sm:px-5 lg:px-10 space-y-3 md:space-y-5">
+  <div class="px-3 sm:px-5 lg:px-10 space-y-3 md:space-y-5 pb-10">
     <h1 class="text-lg font-normal text-black">Welcome back, {{ store.user?.first_name || '' }} 👋</h1>
 
     <div v-if="hasPropertyOffer" class="flex-1">
@@ -10,12 +10,28 @@
       <PropertyOfferOverview :propertyData="propertyData" role="contractor" />
     </div>
 
-    <div v-if="hasInspection" class="py-5">
-      <Inspection />
+    <div v-if="hasFeedback">
+      <router-link
+        to="/construction/1/feedback"
+        class="p-4 border border-primary-500 rounded-lg bg-primary-50/70 flex items-center justify-between max-w-xl"
+      >
+        <div class="space-y-1">
+          <h2 class="font-semibold text-primary-800 text-lg">You have feedback</h2>
+          <p class="text-primary-500 font-medium text-sm">1234 Address, Street B, San Antonio, TX 79332</p>
+        </div>
+
+        <FontAwesomeIcon icon="fa-solid fa-chevron-right" class="size-5 text-primary-500" />
+      </router-link>
     </div>
 
-    <div v-if="hasPermit" class="py-5">
-      <Permit />
+    <div v-if="hasPermit || hasInspection" class="flex justify-start items-start gap-5 md:gap-10 flex-wrap">
+      <div v-if="hasPermit">
+        <Permit />
+      </div>
+
+      <div v-if="hasInspection">
+        <Inspection />
+      </div>
     </div>
 
     <div v-if="!hasPropertyOffer && !hasInspection" class="!mt-20 flex flex-col items-center justify-center">
@@ -57,11 +73,13 @@ import { useAuthStore } from '@/stores/auth';
 import PropertyOfferOverview from '../../components/property/PropertyOfferOverview.new.vue';
 import Inspection from './construction/inspection/Inspection.vue';
 import Permit from './construction/permit/Permit.vue';
+import Feedback from './construction/feedback/Feedback.vue';
 
 const store = useAuthStore();
 const hasPropertyOffer = ref(true);
-const hasInspection = ref(true);
-const hasPermit = ref(true);
+const hasInspection = ref(false);
+const hasPermit = ref(false);
+const hasFeedback = ref(true);
 
 const propertyData = ref({
   image:
@@ -78,6 +96,8 @@ const propertyData = ref({
   operatorProfit: 85000,
   optionPeriod: '03/11/25 - 03/15/25',
   closingDate: '05/20/2024',
-  in_progress: true
+  start_date: '05/20/2024',
+  end_date: '05/20/2024',
+  in_progress: false
 });
 </script>

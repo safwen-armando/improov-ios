@@ -87,11 +87,11 @@
           </div>
           <div class="flex justify-between items-center">
             <span class="text-xs text-gray-600">Job Start Date</span>
-            <span class="text-xs font-medium text-black">${{ propertyData.purchasePrice.toLocaleString() }}.00</span>
+            <span class="text-xs font-medium text-black">{{ propertyData.start_date }}</span>
           </div>
           <div class="flex justify-between items-center">
             <span class="text-xs text-gray-600">Job End Date</span>
-            <span class="text-xs font-medium text-black">${{ propertyData.repairBudget.toLocaleString() }}.00</span>
+            <span class="text-xs font-medium text-black">{{ propertyData.end_date }}</span>
           </div>
         </div>
       </template>
@@ -238,6 +238,8 @@ type PropertyData = {
   optionPeriod: string;
   closingDate: string;
   in_progress: boolean;
+  start_date: string;
+  end_date: string;
 };
 
 const router = useRouter();

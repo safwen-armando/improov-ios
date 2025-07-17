@@ -86,7 +86,12 @@ import {
   faReceipt,
   faFileEdit,
   faFileContract,
-  faCalendarDays as faCalendarDaysSolid
+  faCalendarDays as faCalendarDaysSolid,
+  faHistory,
+  faImages,
+  faExclamationTriangle,
+  faComment,
+  faTimes
 } from '@fortawesome/pro-solid-svg-icons';
 
 import {
@@ -192,5 +197,10 @@ export default [
   faReceipt,
   faFileEdit,
   faFileContract,
-  faCalendarDaysSolid
+  faCalendarDaysSolid,
+  faHistory,
+  faImages,
+  faExclamationTriangle,
+  faComment,
+  faTimes
 ];
