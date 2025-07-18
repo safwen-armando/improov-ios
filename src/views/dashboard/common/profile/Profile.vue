@@ -12,7 +12,7 @@
       </div>
     </div>
 
-    <div class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+    <div class="max-w-4xl mx-auto px-4 pt-6 pb-20 sm:pb-6 space-y-6">
       <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
         <div class="px-6 py-4 border-b border-gray-100">
           <h2 class="text-lg font-medium text-gray-900 flex items-center">
@@ -361,20 +361,19 @@
       </div>
     </div>
 
-    <div class="sm:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 z-50">
-      <Button :disabled="!hasChanges" :loading="saving" @click="saveProfile" size="lg" primary class="w-full shadow-lg">
-        Save Changes
-      </Button>
+    <div v-if="hasChanges" class="sm:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 z-50">
+      <Button :loading="saving" @click="saveProfile" size="lg" primary class="w-full shadow-lg"> Save Changes </Button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { reactive, ref, computed, onMounted, watch } from 'vue';
+import { reactive, ref, computed, onMounted, watch, inject } from 'vue';
 import { useAuthStore } from '@/stores/auth';
 import type { UserInterface, BusinessInterface, ExperienceInterface, AccountType } from '@/models/user';
 import type { IAddress, IState } from '@/models/address';
 import type { TradeInterface } from '@/models/trade';
+import type { TAlert } from '@/models/generic';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import axios from 'axios';
 
@@ -385,6 +384,7 @@ import NumericStepper from '@/components/Form/NumericStepper.vue';
 import InputRadio from '@/components/Form/InputRadio.vue';
 
 const store = useAuthStore();
+const alert = inject('alert') as TAlert;
 
 const saving = ref(false);
 const showSuccess = ref(false);
@@ -542,6 +542,7 @@ function handleSameAsHomeChange() {
 async function saveProfile() {
   saving.value = true;
   showSuccess.value = false;
+  alert();
 
   try {
     if (formData.user.first_name || formData.user.last_name || formData.user.phone) {
@@ -575,6 +576,8 @@ async function saveProfile() {
 
     hasChanges.value = false;
     showSuccess.value = true;
+
+    alert('Profile updated successfully! 🎉', 'success');
 
     setTimeout(() => {
       showSuccess.value = false;
@@ -685,12 +688,3 @@ onMounted(async () => {
   }
 });
 </script>
-
-<style scoped>
-/* Mobile spacing */
-@media (max-width: 640px) {
-  .pb-20 {
-    padding-bottom: 5rem;
-  }
-}
-</style>
