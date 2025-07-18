@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-background">
-    <div class="sticky top-0 z-40 bg-white px-4 py-4">
+    <div class="sticky -mt-5 md:-mt-10 top-0 z-40 bg-white px-4 py-4">
       <div class="flex items-center justify-between">
         <div>
           <h1 class="text-xl sm:text-2xl font-semibold text-gray-900">Profile Settings</h1>
