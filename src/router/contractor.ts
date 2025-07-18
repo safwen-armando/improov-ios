@@ -19,6 +19,7 @@ import Inspection from '@/views/dashboard/contractor/pages/construction/inspecti
 import Permit from '@/views/dashboard/contractor/pages/construction/permit/Permit.vue';
 import Feedback from '@/views/dashboard/contractor/pages/construction/feedback/Feedback.vue';
 import CreateInvoice from '@/views/dashboard/contractor/pages/construction/invoice/CreateInvoice.vue';
+import Profile from '@/views/dashboard/common/profile/Profile.vue';
 
 export default {
   path: '/',
@@ -30,6 +31,7 @@ export default {
   },
   children: [
     { path: '', name: 'dashboard-new', component: DashboardNew, meta: { layout: DashboardLayoutNew } },
+    {path: 'profile', name: 'profile', component: Profile, meta: { layout: DashboardLayoutNew, title: 'Your Profile', backButton: true }},
     {
       path: 'calendar', name: 'calendar', component: CalendarView, meta: { layout: DashboardLayoutNew, title: 'Calendar', backButton: true }
     },

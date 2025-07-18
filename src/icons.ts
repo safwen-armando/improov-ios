@@ -48,7 +48,17 @@ import {
   faCheck,
   faImage as faImageLight,
   faPlus,
-  faPencilAlt
+  faPencilAlt,
+  faTools,
+  faCertificate,
+  faUserTie,
+  faBriefcase,
+  faPercent,
+  faChartLine as faChartLineLight,
+  faHome,
+  faCity,
+  faMap,
+  faMailbox
 } from '@fortawesome/pro-light-svg-icons';
 
 import {
@@ -202,5 +212,15 @@ export default [
   faImages,
   faExclamationTriangle,
   faComment,
-  faTimes
+  faTimes,
+  faTools,
+  faCertificate,
+  faUserTie,
+  faBriefcase,
+  faPercent,
+  faChartLineLight,
+  faHome,
+  faCity,
+  faMap,
+  faMailbox
 ];
