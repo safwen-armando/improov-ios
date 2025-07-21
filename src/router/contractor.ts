@@ -15,7 +15,7 @@ import Contacts from '@/views/dashboard/common/contacts/Contacts.vue';
 import ScopeOfWorkTrade from '@/views/dashboard/contractor/pages/sow/ScopeOfWorkTrade.vue';
 import Invoice from '@/views/dashboard/contractor/pages/construction/invoice/Invoice.vue';
 import CalendarView from '@/views/dashboard/common/calendar/CalendarView.vue';
-import Inspection from '@/views/dashboard/contractor/pages/construction/inspection/Inspection.vue';
+import Inspection from '@/views/dashboard/contractor/pages/construction/Inspection/Inspection.vue';
 import Permit from '@/views/dashboard/contractor/pages/construction/permit/Permit.vue';
 import Feedback from '@/views/dashboard/contractor/pages/construction/feedback/Feedback.vue';
 import CreateInvoice from '@/views/dashboard/contractor/pages/construction/invoice/CreateInvoice.vue';
