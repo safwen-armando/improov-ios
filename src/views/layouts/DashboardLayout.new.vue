@@ -32,7 +32,7 @@
     </main>
 
     <nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200">
-      <div class="grid" :class="store.roleName === 'contractor' ? 'grid-cols-5' : 'grid-cols-5'">
+      <div class="grid" :class="store.roleName === 'contractor' ? 'grid-cols-5' : 'grid-cols-6'">
         <router-link
           v-for="item in computedNavigationItems"
           :key="item.key"
@@ -156,8 +156,7 @@ const navigationItems = [
     icon: 'fa-light fa-user',
     activeIcon: 'fa-solid fa-user',
     route: '/profile',
-    routeName: 'profile',
-    role: 'contractor'
+    routeName: 'profile'
   }
 ];
 

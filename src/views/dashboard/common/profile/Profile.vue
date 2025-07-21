@@ -1,100 +1,124 @@
 <template>
   <div class="min-h-screen bg-background">
-    <div class="sticky -mt-5 md:-mt-10 top-0 z-40 bg-white px-4 py-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h1 class="text-xl sm:text-2xl font-semibold text-gray-900">Profile Settings</h1>
-          <p class="text-sm text-gray-600 mt-1">Manage your account information</p>
+    <!-- Sticky Header with Title and Save Button -->
+    <div class="sticky -mt-5 md:-mt-10 top-0 z-40 bg-white">
+      <div class="px-4 py-4 border-b border-gray-100">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-semibold text-gray-900">Profile Settings</h1>
+            <p class="text-sm text-gray-600 mt-1">Manage your account information</p>
+          </div>
+          <Button :disabled="!hasChanges" :loading="saving" @click="saveProfile" size="md" primary class="shadow-sm">
+            Save Changes
+          </Button>
         </div>
-        <Button :disabled="!hasChanges" :loading="saving" @click="saveProfile" size="md" primary class="shadow-sm">
-          Save Changes
-        </Button>
+      </div>
+
+      <!-- Sticky Tab Navigation -->
+      <div class="border-b border-gray-200 bg-white">
+        <div class="px-4">
+          <nav class="flex space-x-0 overflow-x-auto scrollbar-hide" aria-label="Profile Tabs" role="tablist">
+            <button
+              v-for="(label, key) in tabContent"
+              :key="key"
+              type="button"
+              class="flex-shrink-0 px-4 py-3 text-sm font-medium border-b-4 transition-colors duration-200 whitespace-nowrap focus:outline-none"
+              :class="{
+                'text-primary-600 border-primary-600': activeTab === key,
+                'text-gray-500 border-transparent hover:text-gray-700 hover:border-gray-300': activeTab !== key
+              }"
+              @click="activeTab = key"
+              role="tab"
+            >
+              {{ label }}
+            </button>
+          </nav>
+        </div>
       </div>
     </div>
 
-    <div class="max-w-4xl mx-auto px-4 pt-6 pb-20 sm:pb-6 space-y-6">
+    <div class="max-w-4xl mx-auto px-4 pt-6 pb-20 sm:pb-6">
       <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-        <div class="px-6 py-4 border-b border-gray-100">
-          <h2 class="text-lg font-medium text-gray-900 flex items-center">
-            <FontAwesomeIcon icon="fa-light fa-user" class="mr-3 text-primary-500" />
-            Personal Information
-          </h2>
-          <p class="text-sm text-gray-600 mt-1">Your basic profile details</p>
-        </div>
-        <div class="p-6 space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Input v-model="formData.user.first_name" placeholder="First Name" required @on:change="markChanged">
-              <template #prepend>
-                <FontAwesomeIcon icon="fa-light fa-user" class="text-gray-400" />
-              </template>
-            </Input>
-            <Input v-model="formData.user.last_name" placeholder="Last Name" required @on:change="markChanged">
-              <template #prepend>
-                <FontAwesomeIcon icon="fa-light fa-user" class="text-gray-400" />
-              </template>
-            </Input>
+        <!-- Personal Information Tab -->
+        <div v-show="activeTab === 'personal'" class="space-y-6">
+          <!-- Personal Information Section -->
+          <div>
+            <div class="px-6 py-4 border-b border-gray-100">
+              <h2 class="text-lg font-medium text-gray-900 flex items-center">
+                <FontAwesomeIcon icon="fa-light fa-user" class="mr-3 text-primary-500" />
+                Personal Information
+              </h2>
+              <p class="text-sm text-gray-600 mt-1">Your basic profile details</p>
+            </div>
+            <div class="p-6 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Input v-model="formData.user.first_name" placeholder="First Name" required @on:change="markChanged">
+                  <template #prepend>
+                    <FontAwesomeIcon icon="fa-light fa-user" class="text-gray-400" />
+                  </template>
+                </Input>
+                <Input v-model="formData.user.last_name" placeholder="Last Name" required @on:change="markChanged">
+                  <template #prepend>
+                    <FontAwesomeIcon icon="fa-light fa-user" class="text-gray-400" />
+                  </template>
+                </Input>
+              </div>
+              <Input
+                v-model="formData.user.email"
+                placeholder="Email Address"
+                type="email"
+                required
+                readonly
+                class="bg-gray-50"
+              >
+                <template #prepend>
+                  <FontAwesomeIcon icon="fa-light fa-envelope" class="text-gray-400" />
+                </template>
+              </Input>
+              <Input v-model="formData.user.phone" placeholder="Phone Number" @on:change="markChanged">
+                <template #prepend>
+                  <FontAwesomeIcon icon="fa-light fa-phone" class="text-gray-400" />
+                </template>
+              </Input>
+            </div>
           </div>
-          <Input
-            v-model="formData.user.email"
-            placeholder="Email Address"
-            type="email"
-            required
-            readonly
-            class="bg-gray-50"
-          >
-            <template #prepend>
-              <FontAwesomeIcon icon="fa-light fa-envelope" class="text-gray-400" />
-            </template>
-          </Input>
-          <Input v-model="formData.user.phone" placeholder="Phone Number" @on:change="markChanged">
-            <template #prepend>
-              <FontAwesomeIcon icon="fa-light fa-phone" class="text-gray-400" />
-            </template>
-          </Input>
-        </div>
-      </div>
 
-      <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-        <div class="px-6 py-4 border-b border-gray-100">
-          <h2 class="text-lg font-medium text-gray-900 flex items-center">
-            <FontAwesomeIcon icon="fa-light fa-hammer" class="mr-3 text-primary-500" />
-            Trade Specialization
-          </h2>
-          <p class="text-sm text-gray-600 mt-1">Your professional trade and licensing</p>
+          <!-- Trade Specialization Section -->
+          <div>
+            <div class="px-6 py-4 border-b border-gray-100">
+              <h2 class="text-lg font-medium text-gray-900 flex items-center">
+                <FontAwesomeIcon icon="fa-light fa-hammer" class="mr-3 text-primary-500" />
+                Trade Specialization
+              </h2>
+              <p class="text-sm text-gray-600 mt-1">Your professional trade and licensing</p>
+            </div>
+            <div class="p-6 space-y-4">
+              <SelectInput
+                v-model="selectedTradeId"
+                :options="tradeOptions"
+                placeholder="Select Your Trade"
+                @update:modelValue="markChanged"
+              >
+                <template #prepend>
+                  <FontAwesomeIcon icon="fa-light fa-tools" class="text-gray-400" />
+                </template>
+              </SelectInput>
+              <Input
+                v-model="formData.business.license_number"
+                :placeholder="`License Number ${requiresLicense ? '' : '(Optional)'}`"
+                :required="requiresLicense"
+                @on:change="markChanged"
+              >
+                <template #prepend>
+                  <FontAwesomeIcon icon="fa-light fa-certificate" class="text-gray-400" />
+                </template>
+              </Input>
+            </div>
+          </div>
         </div>
-        <div class="p-6 space-y-4">
-          <SelectInput
-            v-model="selectedTradeId"
-            :options="tradeOptions"
-            placeholder="Select Your Trade"
-            @update:modelValue="markChanged"
-          >
-            <template #prepend>
-              <FontAwesomeIcon icon="fa-light fa-tools" class="text-gray-400" />
-            </template>
-          </SelectInput>
-          <Input
-            v-model="formData.business.license_number"
-            :placeholder="`License Number ${requiresLicense ? '' : '(Optional)'}`"
-            :required="requiresLicense"
-            @on:change="markChanged"
-          >
-            <template #prepend>
-              <FontAwesomeIcon icon="fa-light fa-certificate" class="text-gray-400" />
-            </template>
-          </Input>
-        </div>
-      </div>
 
-      <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-        <div class="px-6 py-4 border-b border-gray-100">
-          <h2 class="text-lg font-medium text-gray-900 flex items-center">
-            <FontAwesomeIcon icon="fa-light fa-building" class="mr-3 text-primary-500" />
-            Business Information
-          </h2>
-          <p class="text-sm text-gray-600 mt-1">Company details and registration</p>
-        </div>
-        <div class="p-6 space-y-4">
+        <!-- Business Information Tab -->
+        <div v-show="activeTab === 'business'" class="p-6 space-y-4">
           <div class="mb-4">
             <label class="block text-sm font-medium text-gray-700 mb-3">Business Structure</label>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -174,31 +198,15 @@
             </SelectInput>
           </div>
         </div>
-      </div>
 
-      <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-        <div class="px-6 py-4 border-b border-gray-100">
-          <h2 class="text-lg font-medium text-gray-900 flex items-center">
-            <FontAwesomeIcon icon="fa-light fa-chart-line" class="mr-3 text-primary-500" />
-            Experience & Background
-          </h2>
-          <p class="text-sm text-gray-600 mt-1">Your professional experience</p>
-        </div>
-        <div class="p-6 space-y-6">
+        <!-- Experience Tab -->
+        <div v-show="activeTab === 'experience'" class="p-6 space-y-6">
           <NumericStepper v-model="experienceYears" :min="0" title="Years in Construction/Trade" />
           <NumericStepper v-model="experienceFlips" :min="0" title="Total Projects Completed" />
         </div>
-      </div>
 
-      <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-        <div class="px-6 py-4 border-b border-gray-100">
-          <h2 class="text-lg font-medium text-gray-900 flex items-center">
-            <FontAwesomeIcon icon="fa-light fa-location-dot" class="mr-3 text-primary-500" />
-            Address Information
-          </h2>
-          <p class="text-sm text-gray-600 mt-1">Your home and business addresses</p>
-        </div>
-        <div class="p-6 space-y-6">
+        <!-- Address Tab -->
+        <div v-show="activeTab === 'address'" class="p-6 space-y-6">
           <div>
             <h3 class="text-md font-medium text-gray-900 mb-4">Home Address</h3>
             <div class="space-y-4">
@@ -279,17 +287,9 @@
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-        <div class="px-6 py-4 border-b border-gray-100">
-          <h2 class="text-lg font-medium text-gray-900 flex items-center">
-            <FontAwesomeIcon icon="fa-light fa-building-columns" class="mr-3 text-primary-500" />
-            Banking Information
-          </h2>
-          <p class="text-sm text-gray-600 mt-1">Payment and banking details</p>
-        </div>
-        <div class="p-6 space-y-4">
+        <!-- Banking Tab -->
+        <div v-show="activeTab === 'banking'" class="p-6 space-y-4">
           <Input v-model="formData.bank.account_name" placeholder="Account Holder Name" @on:change="markChanged">
             <template #prepend>
               <FontAwesomeIcon icon="fa-light fa-user" class="text-gray-400" />
@@ -355,7 +355,7 @@
         </div>
       </div>
 
-      <div v-if="showSuccess" class="bg-green-50 border border-green-200 rounded-xl p-4 flex items-center">
+      <div v-if="showSuccess" class="bg-green-50 border border-green-200 rounded-xl p-4 flex items-center mt-6">
         <FontAwesomeIcon icon="fa-light fa-check-circle" class="text-green-500 mr-3" />
         <span class="text-green-800 font-medium">Profile updated successfully!</span>
       </div>
@@ -392,10 +392,19 @@ const hasChanges = ref(false);
 const businessStructure = ref<'personal' | 'business'>('personal');
 const sameAsHome = ref(true);
 const selectedTradeId = ref<number | null>(null);
+const activeTab = ref<string>('personal');
 
 const stateOptions = ref<{ value: number; label: string }[]>([]);
 const trades = ref<TradeInterface[]>([]);
 const tradeOptions = computed(() => trades.value.map((trade) => ({ value: trade.id, label: trade.name })));
+
+const tabContent = {
+  personal: 'Personal',
+  business: 'Business',
+  experience: 'Experience',
+  address: 'Address',
+  banking: 'Banking'
+};
 
 const businessTypeOptions = [
   { value: 'sole_proprietor', label: 'Sole Proprietor' },
