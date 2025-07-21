@@ -1,7 +1,7 @@
 <template>
   <div class="px-3 sm:px-5 lg:px-10 space-y-6 pb-10">
     <router-link
-      :to="`/construction/${constructionId}/feedback`"
+      :to="`/renovations/${constructionId}/feedback`"
       class="flex justify-between items-center space-x-3 w-full p-4 rounded-lg bg-primary-200/50 max-w-4xl"
     >
       <h1 class="text-base font-medium text-primary-500">Invoices to Review</h1>

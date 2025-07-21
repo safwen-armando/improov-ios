@@ -98,12 +98,12 @@ const navigationItems = [
     routeName: 'dashboard-new'
   },
   {
-    key: 'construction',
-    label: 'Construction',
+    key: 'renovations',
+    label: 'Renovations',
     icon: 'fa-light fa-user-helmet-safety',
     activeIcon: 'fa-solid fa-user-helmet-safety',
-    route: '/construction',
-    routeName: 'construction'
+    route: '/renovations',
+    routeName: 'renovations'
   },
   {
     key: 'invoices',

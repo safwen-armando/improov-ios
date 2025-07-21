@@ -31,28 +31,92 @@ export default {
   },
   children: [
     { path: '', name: 'dashboard-new', component: DashboardNew, meta: { layout: DashboardLayoutNew } },
-    {path: 'profile', name: 'profile', component: Profile, meta: { layout: DashboardLayoutNew, title: 'Your Profile', backButton: true }},
     {
-      path: 'calendar', name: 'calendar', component: CalendarView, meta: { layout: DashboardLayoutNew, title: 'Calendar', backButton: true }
+      path: 'profile',
+      name: 'profile',
+      component: Profile,
+      meta: { layout: DashboardLayoutNew, title: 'Your Profile', backButton: true }
     },
-    {path: 'construction', name: 'construction', component: UnderConstruction, meta: { layout: DashboardLayoutNew, title: 'Under Construction', backButton: true }},
     {
-      path: 'construction/:id', name: 'construction-property', component: null,
+      path: 'calendar',
+      name: 'calendar',
+      component: CalendarView,
+      meta: { layout: DashboardLayoutNew, title: 'Calendar', backButton: true }
+    },
+    {
+      path: 'renovations',
+      name: 'renovations',
+      component: UnderConstruction,
+      meta: { layout: DashboardLayoutNew, title: 'Under Construction', backButton: true }
+    },
+    {
+      path: 'renovations/:id',
+      name: 'renovations-property',
+      component: null,
       children: [
-        { path: '', name: 'construction-property-overview', component: PropertyOverview, meta: { title: 'Property Overview', backButton: true } },
+        {
+          path: '',
+          name: 'construction-property-overview',
+          component: PropertyOverview,
+          meta: { title: 'Property Overview', backButton: true }
+        },
         { path: 'sow', name: 'construction-sow', component: Sow, meta: { title: 'Scope of Work', backButton: true } },
-        { path: 'scope-of-work', name: 'construction-scope-of-work', component: ScopeOfWorkTrade, meta: { title: 'Scope of Work', backButton: true } },
-        {path: 'calendar', name: 'construction-calendar', component: CalendarView, meta: { title: 'Calendar', backButton: true } },
-        {path: 'invoice', name: 'construction-invoices', component: Invoice, meta: { title: 'Invoices', backButton: true } },
-        {path: 'invoice/new', name: 'construction-new-invoice', component: CreateInvoice, meta: { title: 'Create Invoice', backButton: true } },
-        {path: 'inspection', name: 'construction-inspections', component: Inspection, meta: { title: 'Inspections', backButton: true } },
-        { path: 'permits', name: 'construction-permits', component: Permit, meta: { title: 'Permits', backButton: true } },
-        { path: 'contracts', name: 'construction-contracts', component: ContractList, meta: { title: 'Contracts', backButton: true } },
-        { path: 'contacts', name: 'construction-contacts', component: Contacts, meta: { title: 'Contacts', backButton: true } },
-        { path: 'feedback', name: 'construction-feedback', component: Feedback, meta: { title: 'Feedback', backButton: true } },
+        {
+          path: 'scope-of-work',
+          name: 'construction-scope-of-work',
+          component: ScopeOfWorkTrade,
+          meta: { title: 'Scope of Work', backButton: true }
+        },
+        {
+          path: 'calendar',
+          name: 'construction-calendar',
+          component: CalendarView,
+          meta: { title: 'Calendar', backButton: true }
+        },
+        {
+          path: 'invoice',
+          name: 'construction-invoices',
+          component: Invoice,
+          meta: { title: 'Invoices', backButton: true }
+        },
+        {
+          path: 'invoice/new',
+          name: 'construction-new-invoice',
+          component: CreateInvoice,
+          meta: { title: 'Create Invoice', backButton: true }
+        },
+        {
+          path: 'inspection',
+          name: 'construction-inspections',
+          component: Inspection,
+          meta: { title: 'Inspections', backButton: true }
+        },
+        {
+          path: 'permits',
+          name: 'construction-permits',
+          component: Permit,
+          meta: { title: 'Permits', backButton: true }
+        },
+        {
+          path: 'contracts',
+          name: 'construction-contracts',
+          component: ContractList,
+          meta: { title: 'Contracts', backButton: true }
+        },
+        {
+          path: 'contacts',
+          name: 'construction-contacts',
+          component: Contacts,
+          meta: { title: 'Contacts', backButton: true }
+        },
+        {
+          path: 'feedback',
+          name: 'construction-feedback',
+          component: Feedback,
+          meta: { title: 'Feedback', backButton: true }
+        }
       ],
       meta: { layout: DashboardLayoutNew }
-      
     },
     {
       path: 'tasks/:renovation_id/:calendar_title_id',
@@ -60,12 +124,17 @@ export default {
       component: Task,
       meta: { layout: DashboardLayout }
     },
-    { path: 'invoices', name: 'invoices', component: Invoice, meta: { title: 'Invoices', backButton: true, layout: DashboardLayoutNew } },
+    {
+      path: 'invoices',
+      name: 'invoices',
+      component: Invoice,
+      meta: { title: 'Invoices', backButton: true, layout: DashboardLayoutNew }
+    },
     // { path: 'invoices', name: 'invoices', component: Invoices },
 
     {
       path: 'renovations/:stage_id',
-      name: 'renovations',
+      name: 'renovations-stage',
       component: Renovations,
       meta: { layout: DashboardLayout }
     },

@@ -12,7 +12,7 @@
 
     <div v-if="hasFeedback">
       <router-link
-        to="/construction/1/feedback"
+        to="/renovations/1/feedback"
         class="p-4 border border-primary-500 rounded-lg bg-primary-50/70 flex items-center justify-between max-w-xl"
       >
         <div class="space-y-1">
@@ -71,9 +71,8 @@
 import { ref } from 'vue';
 import { useAuthStore } from '@/stores/auth';
 import PropertyOfferOverview from '../../components/property/PropertyOfferOverview.new.vue';
-import Inspection from './construction/inspection/Inspection.vue';
+import Inspection from './construction/Inspection/Inspection.vue';
 import Permit from './construction/permit/Permit.vue';
-import Feedback from './construction/feedback/Feedback.vue';
 
 const store = useAuthStore();
 const hasPropertyOffer = ref(true);

@@ -4,7 +4,7 @@
       <router-link
         v-for="invoice in invoices"
         :key="invoice.id"
-        to="/construction/1/feedback"
+        to="/renovations/1/feedback"
         class="relative overflow-hidden rounded-lg cursor-pointer transition-transform duration-200 aspect-[3/4] group"
       >
         <img src="/invoice.png" alt="Invoice" class="absolute inset-0 w-full h-full object-cover" />

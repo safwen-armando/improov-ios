@@ -251,7 +251,7 @@ export default {
     },
     {
       path: 'renovations/:stage_id',
-      name: 'renovations',
+      name: 'renovations-stage',
       component: Renovations,
       meta: { layout: DashboardLayout }
     },
