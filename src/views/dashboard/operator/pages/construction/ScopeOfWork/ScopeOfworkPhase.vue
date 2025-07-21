@@ -1,9 +1,9 @@
 <template>
   <div class="px-3 sm:px-5 lg:px-10 space-y-6 pb-10">
     <div
-      class="sticky top-24 z-10 flex justify-between items-center space-x-3 p-3 bg-secondary-200/50 -mt-5 lg:-mt-10 -mx-3 sm:-mx-5 lg:-mx-10 backdrop-blur-sm"
+      class="sticky top-24 z-10 flex justify-between items-center space-x-3 p-3 bg-gray-200/50 -mt-5 lg:-mt-10 -mx-3 sm:-mx-5 lg:-mx-10 backdrop-blur-sm"
     >
-      <h1 class="text-sm font-medium text-secondary-700">Scope of work phase 1</h1>
+      <h1 class="text-base font-medium">Phase 1</h1>
     </div>
 
     <div class="space-y-4">
