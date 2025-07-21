@@ -58,60 +58,60 @@ export default {
       meta: { layout: DashboardLayout }
     },
     {
-      path: 'construction',
-      name: 'construction',
+      path: 'renovations',
+      name: 'renovations',
       component: UnderConstruction,
       meta: { layout: DashboardLayoutNew, title: 'Under Construction' }
     },
     {
-      path: 'construction/:id',
-      name: 'construction-property',
+      path: 'renovations/:id',
+      name: 'renovations-property',
       children: [
         {
           path: '',
-          name: 'construction-property-overview',
+          name: 'renovations-property-overview',
           component: PropertyOverview,
           meta: { title: 'Overview', backButton: true }
         },
         {
           path: 'budget',
-          name: 'construction-budget-breakdown',
+          name: 'renovations-budget-breakdown',
           component: Budget,
           meta: { title: 'Budget Breakdown', backButton: true }
         },
         {
           path: 'scope-of-work',
-          name: 'construction-scope-of-work',
+          name: 'renovations-scope-of-work',
           component: ScopeOfWorkNew,
           meta: { title: 'Scope of Work', backButton: true }
         },
         {
           path: 'scope-of-work/phase/:phase',
-          name: 'construction-scope-of-work-phase',
+          name: 'renovations-scope-of-work-phase',
           component: ScopeOfworkPhase,
           meta: { title: 'Scope of Work', backButton: true }
         },
         {
           path: 'scope-of-work/phase/:phase/trade/:trade',
-          name: 'construction-scope-of-work-trade',
+          name: 'renovations-scope-of-work-trade',
           component: ScopeOfWorkTrade,
           meta: { title: 'Scope of Work', backButton: true }
         },
         {
           path: 'material',
-          name: 'construction-material',
+          name: 'renovations-material',
           component: Material,
           meta: { title: 'Material', backButton: true }
         },
         {
           path: 'material/:category',
-          name: 'construction-material-category',
+          name: 'renovations-material-category',
           component: MaterialCategory,
           meta: { title: 'Material Category', backButton: true }
         },
         {
           path: 'invoice',
-          name: 'construction-invoice',
+          name: 'renovations-invoice',
           component: Invoice,
           meta: {
             title: 'Invoices',
@@ -120,7 +120,7 @@ export default {
         },
         {
           path: 'invoice-review',
-          name: 'construction-invoice-review',
+          name: 'renovations-invoice-review',
           component: InvoiceList,
           meta: {
             title: 'Invoices to review',
@@ -129,7 +129,7 @@ export default {
         },
         {
           path: 'invoice/:invoiceId',
-          name: 'construction-invoice-details',
+          name: 'renovations-invoice-details',
           component: InvoiceDetails,
           meta: {
             title: 'Invoice Details',
@@ -138,7 +138,7 @@ export default {
         },
         {
           path: 'trade/:trade/invoices',
-          name: 'construction-trade-invoices',
+          name: 'renovations-trade-invoices',
           component: InvoiceList,
           meta: {
             title: 'Invoices',
@@ -147,7 +147,7 @@ export default {
         },
         {
           path: 'change-order',
-          name: 'construction-change-order',
+          name: 'renovations-change-order',
           component: ChangeOrder,
           meta: {
             title: 'Change Orders',
@@ -156,7 +156,7 @@ export default {
         },
         {
           path: 'change-order/create',
-          name: 'construction-change-order-create',
+          name: 'renovations-change-order-create',
           component: CreateChangeOrder,
           meta: {
             title: 'Create Change Order',
@@ -165,7 +165,7 @@ export default {
         },
         {
           path: 'change-order/:changeOrderId',
-          name: 'construction-change-order-details',
+          name: 'renovations-change-order-details',
           component: ChangeOrderDetails,
           meta: {
             title: 'Change Order Details',
@@ -174,7 +174,7 @@ export default {
         },
         {
           path: 'trade/:trade/change-orders',
-          name: 'construction-change-orders',
+          name: 'renovations-change-orders',
           component: ChangeOrderList,
           meta: {
             title: 'Change Orders',
@@ -183,7 +183,7 @@ export default {
         },
         {
           path: 'calendar',
-          name: 'construction-calendar',
+          name: 'renovations-calendar',
           component: CalendarView,
           meta: {
             title: 'Calendar',
@@ -192,31 +192,31 @@ export default {
         },
         {
           path: 'comps',
-          name: 'construction-comps',
+          name: 'renovations-comps',
           component: Comps,
           meta: { title: 'Comparables', backButton: true }
         },
         {
           path: 'inspection',
-          name: 'construction-inspection',
+          name: 'renovations-inspection',
           component: Inspection,
           meta: { title: 'Inspections', backButton: true }
         },
         {
           path: 'permits',
-          name: 'construction-permits',
+          name: 'renovations-permits',
           component: PermitsNew,
           meta: { title: 'Permits', backButton: true }
         },
         {
           path: 'contacts',
-          name: 'construction-contacts',
+          name: 'renovations-contacts',
           component: Contacts,
           meta: { title: 'Contacts', backButton: true }
         },
         {
           path: 'contracts',
-          name: 'construction-contracts',
+          name: 'renovations-contracts',
           component: ContractList,
           meta: { title: 'Contracts', backButton: true }
         }
