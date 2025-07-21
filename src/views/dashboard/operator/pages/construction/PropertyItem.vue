@@ -1,6 +1,6 @@
 <template>
   <router-link
-    :to="`/construction/${property.id}`"
+    :to="`/renovations/${property.id}`"
     class="block bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-200"
   >
     <!-- Property Image -->

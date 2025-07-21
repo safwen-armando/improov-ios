@@ -1,13 +1,9 @@
 <template>
   <div
-    class="transition-all duration-200 lg:hover:bg-primary-200/20 border border-transparent"
-    :class="{
-      'bg-primary-200/30 !border-primary-200/60': selected,
-      '!border-yellow-200 shadow-md shadow-yellow-200/40 bg-gradient-to-br from-yellow-200/30 to-yellow-200/10 ':
-        property.lead?.lead_comps?.some((comp) => comp.is_saved) || false
-    }"
+    class="transition-all duration-200 rounded-lg overflow-hidden"
+    :class="`${selected ? 'shadow-lg' : 'shadow-sm'}`"
   >
-    <button @click="$emit('select')" class="w-full text-left p-2 sm:p-3 flex items-start">
+    <div role="button" @click="$emit('select')" class="w-full text-left p-2 sm:p-3 flex items-start">
       <div class="mr-2 sm:mr-3 flex-shrink-0">
         <div
           @click.stop="openGallery"
@@ -58,17 +54,17 @@
           </span>
           <span
             v-if="!property.lead?.lead_comps?.some((comp) => comp.is_saved) && !props.isSubjectProperty"
-            class="text-xxs text-red-500 inline-block"
+            class="text-xxs text-red-600 inline-block font-semibold"
             >Sold Non-Comparable</span
           >
         </div>
       </div>
       <div class="ml-1 sm:ml-2 flex-shrink-0">
-        <AppButton class="text-xxs px-3 py-1 sm:py-2" primary @click.stop="showAgentRemarks = true">
+        <AppButton class="text-xs px-3 py-1 sm:py-2" primary @click.stop="showAgentRemarks = true">
           <span class="hidden sm:inline">Agent</span> Remarks
         </AppButton>
       </div>
-    </button>
+    </div>
   </div>
 
   <Modal :show="showGallery" @on:close="showGallery = false" title="Property Gallery">

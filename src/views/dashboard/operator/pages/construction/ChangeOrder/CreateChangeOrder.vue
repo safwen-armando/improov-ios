@@ -124,7 +124,7 @@ const handlePicturesChanged = (files: TempFile[]) => {
 };
 
 const handleCancel = () => {
-  router.push(`/construction/${constructionId.value}/change-order`);
+  router.push(`/renovations/${constructionId.value}/change-order`);
 };
 
 const verifyInformation = () => {
@@ -142,6 +142,6 @@ const verifyInformation = () => {
   });
 
   // Navigate back to change order list
-  router.push(`/construction/${constructionId.value}/change-order`);
+  router.push(`/renovations/${constructionId.value}/change-order`);
 };
 </script>

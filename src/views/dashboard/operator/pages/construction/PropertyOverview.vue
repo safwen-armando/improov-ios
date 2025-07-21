@@ -85,7 +85,7 @@
         <router-link
           v-for="tool in tools"
           :key="tool.id"
-          :to="`/construction/${propertyId}/${tool.route}`"
+          :to="`/renovations/${propertyId}/${tool.route}`"
           class="flex items-center justify-between rounded-lg hover:bg-gray-50 cursor-pointer transition-colors group p-3 shadow-sm shadow-gray-50"
         >
           <div class="flex items-center space-x-3">

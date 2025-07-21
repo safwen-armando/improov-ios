@@ -90,6 +90,6 @@ const invoices = ref<Invoice[]>([
 
 function goToInvoiceDetails(invoiceId: string) {
   const constructionId = route.params.id;
-  router.push(`/construction/${constructionId}/invoice/${invoiceId}`);
+  router.push(`/renovations/${constructionId}/invoice/${invoiceId}`);
 }
 </script>
