@@ -36,7 +36,10 @@
               <div>
                 <h3 class="font-semibold text-sm sm:text-base px-4 mb-1">Subject property</h3>
                 <div v-if="subjectProperty">
-                  <div :id="`property-${subjectProperty.id}`">
+                  <div
+                    :id="`property-${subjectProperty.id}`"
+                    class="bg-gray-100 bg-opacity-50 rounded-lg mx-2 border border-gray-100"
+                  >
                     <PropertyCard
                       :index="0"
                       :property="subjectProperty"
@@ -54,8 +57,18 @@
               <template v-if="compsData.comparables?.length">
                 <div>
                   <h3 class="font-semibold text-sm sm:text-base px-4 mb-1">Comparables</h3>
-                  <ul class="divide-y divide-gray-100 space-y-3">
-                    <li v-for="(property, i) in sortedComps" :key="property.id" :id="`property-${property.id}`">
+                  <ul class="divide-y divide-gray-100 space-y-5">
+                    <li
+                      v-for="(property, i) in sortedComps"
+                      :key="property.id"
+                      :id="`property-${property.id}`"
+                      :class="[
+                        'mx-2 transition-colors duration-200 border border-gray-100',
+                        selectedProperty?.id === property.id
+                          ? 'bg-[#047857] bg-opacity-15'
+                          : 'bg-[#10b981] bg-opacity-5'
+                      ]"
+                    >
                       <PropertyCard
                         :index="i + 1"
                         :property="property as IPropertyLead"
@@ -73,8 +86,16 @@
 
               <div v-if="compsData.non_comparables?.length">
                 <h3 class="font-semibold text-sm sm:text-base px-4 mb-1">Sold Non-Comparables</h3>
-                <ul class="divide-y divide-gray-100 space-y-3">
-                  <li v-for="(property, i) in sortedNonComparables" :key="property.id" :id="`property-${property.id}`">
+                <ul class="divide-y divide-gray-100 space-y-5">
+                  <li
+                    v-for="(property, i) in sortedNonComparables"
+                    :key="property.id"
+                    :id="`property-${property.id}`"
+                    :class="[
+                      'mx-2 transition-colors duration-200 border border-gray-100',
+                      selectedProperty?.id === property.id ? 'bg-[#990013] bg-opacity-15' : 'bg-[#e30613] bg-opacity-5'
+                    ]"
+                  >
                     <PropertyCard
                       :index="i + sortedComps.length + 1"
                       :property="property as IPropertyLead"
