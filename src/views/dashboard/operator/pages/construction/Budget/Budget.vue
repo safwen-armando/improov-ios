@@ -25,7 +25,7 @@
     <!-- trades -->
     <section class="w-full space-y-2 max-w-4xl">
       <div class="w-full flex justify-between items-center gap-5 flex-wrap">
-        <h2 class="text-gray-500 text-sm">Trades</h2>
+        <h2 class="text-gray-500 text-sm">Phases</h2>
         <button @click="showDetails = !showDetails" class="text-xs flex items-center gap-2">
           <span class="text-primary-800">
             {{ showDetails ? 'Less Details' : 'More Details' }}
@@ -35,81 +35,113 @@
       </div>
 
       <div class="space-y-2 md:space-y-3">
-        <Accordion v-for="trade in trades" :key="trade.name">
+        <Accordion v-for="phase in phases" :key="phase.name">
           <template #title>
             <div class="space-y-2">
-              <span class="text-sm">{{ trade.name }}</span>
+              <span class="text-sm font-medium">{{ phase.name }}</span>
               <div v-show="showDetails" class="w-full flex justify-start items-center gap-8">
                 <div class="space-y-1">
-                  <p class="text-xxs text-gray-500">Expected</p>
-                  <p class="text-sm">$ {{ trade.expectedLabor }}</p>
+                  <p class="text-xxs text-gray-500">Expected Total</p>
+                  <p class="text-sm">$ {{ getPhaseTotal(phase.trades, 'expected') }}</p>
                 </div>
                 <div class="space-y-1">
-                  <p class="text-xxs text-gray-500">Actual</p>
-                  <p class="text-sm">$ {{ trade.actualLabor }}</p>
+                  <p class="text-xxs text-gray-500">Actual Total</p>
+                  <p class="text-sm">$ {{ getPhaseTotal(phase.trades, 'actual') }}</p>
                 </div>
               </div>
             </div>
           </template>
 
           <template #content>
-            <div class="space-y-4 text-xs">
-              <!-- Expected Labor -->
-              <div class="flex justify-between items-center">
-                <span class="text-gray-600">Expected Labor</span>
-                <div class="flex items-center gap-2">
-                  <span>$ {{ trade.expectedLabor }}</span>
-                  <button class="text-gray-400 hover:text-gray-600">
-                    <FontAwesomeIcon icon="fa-solid fa-info-circle" class="size-3" />
-                  </button>
-                </div>
+            <div class="space-y-2 md:space-y-3 pl-4">
+              <h3 class="text-xs text-gray-500 font-medium">Trades</h3>
+              <div class="space-y-2 md:space-y-3">
+                <Accordion v-for="trade in phase.trades" :key="trade.name">
+                  <template #title>
+                    <div class="space-y-2">
+                      <span class="text-sm">{{ trade.name }}</span>
+                      <div v-show="showDetails" class="w-full flex justify-start items-center gap-8">
+                        <div class="space-y-1">
+                          <p class="text-xxs text-gray-500">Expected</p>
+                          <p class="text-sm">$ {{ trade.expectedLabor }}</p>
+                        </div>
+                        <div class="space-y-1">
+                          <p class="text-xxs text-gray-500">Actual</p>
+                          <p class="text-sm">$ {{ trade.actualLabor }}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </template>
+
+                  <template #content>
+                    <div class="space-y-4 text-xs">
+                      <!-- Expected Labor -->
+                      <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Expected Labor</span>
+                        <div class="flex items-center gap-2">
+                          <span>$ {{ trade.expectedLabor }}</span>
+                          <button class="text-gray-400 hover:text-gray-600">
+                            <FontAwesomeIcon icon="fa-solid fa-info-circle" class="size-3" />
+                          </button>
+                        </div>
+                      </div>
+
+                      <!-- Actual Labor -->
+                      <div class="flex justify-between items-center">
+                        <button @click="showInvoiceListModal('Labor', trade.name)" class="text-primary-500 underline">
+                          Actual Labor
+                        </button>
+                        <div class="flex items-center gap-2">
+                          <span>$ {{ trade.actualLabor }}</span>
+                          <button class="text-gray-400 hover:text-gray-600">
+                            <FontAwesomeIcon icon="fa-solid fa-info-circle" class="size-3" />
+                          </button>
+                        </div>
+                      </div>
+
+                      <!-- Expected Material -->
+                      <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Expected Material</span>
+                        <div class="flex items-center gap-2">
+                          <span>$ {{ trade.expectedMaterial }}</span>
+                          <button class="text-gray-400 hover:text-gray-600">
+                            <FontAwesomeIcon icon="fa-solid fa-info-circle" class="size-3" />
+                          </button>
+                        </div>
+                      </div>
+
+                      <!-- Actual Material -->
+                      <div class="flex justify-between items-center">
+                        <button
+                          @click="showInvoiceListModal('Material', trade.name)"
+                          class="text-primary-500 underline"
+                        >
+                          Actual Material
+                        </button>
+                        <div class="flex items-center gap-2">
+                          <span>$ {{ trade.actualMaterial }}</span>
+                          <button class="text-gray-400 hover:text-gray-600">
+                            <FontAwesomeIcon icon="fa-solid fa-info-circle" class="size-3" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </template>
+                </Accordion>
               </div>
 
-              <!-- Actual Labor -->
-              <div class="flex justify-between items-center">
-                <button @click="showInvoiceListModal('Labor', trade.name)" class="text-primary-500 underline">
-                  Actual Labor
-                </button>
-                <div class="flex items-center gap-2">
-                  <span>$ {{ trade.actualLabor }}</span>
-                  <button class="text-gray-400 hover:text-gray-600">
-                    <FontAwesomeIcon icon="fa-solid fa-info-circle" class="size-3" />
-                  </button>
-                </div>
-              </div>
-
-              <!-- Expected Material -->
-              <div class="flex justify-between items-center">
-                <span class="text-gray-600">Expected Material</span>
-                <div class="flex items-center gap-2">
-                  <span>$ {{ trade.expectedMaterial }}</span>
-                  <button class="text-gray-400 hover:text-gray-600">
-                    <FontAwesomeIcon icon="fa-solid fa-info-circle" class="size-3" />
-                  </button>
-                </div>
-              </div>
-
-              <!-- Actual Material -->
-              <div class="flex justify-between items-center">
-                <button @click="showInvoiceListModal('Material', trade.name)" class="text-primary-500 underline">
-                  Actual Material
-                </button>
-                <div class="flex items-center gap-2">
-                  <span>$ {{ trade.actualMaterial }}</span>
-                  <button class="text-gray-400 hover:text-gray-600">
-                    <FontAwesomeIcon icon="fa-solid fa-info-circle" class="size-3" />
-                  </button>
-                </div>
-              </div>
+              <Button
+                @click="showAddTradeModal = true"
+                size="md"
+                class="text-xs bg-transparent !text-primary-500 font-normal"
+              >
+                <FontAwesomeIcon icon="fa-light fa-plus" class="size-3" />
+                Add Trade
+              </Button>
             </div>
           </template>
         </Accordion>
       </div>
-
-      <Button @click="showAddTradeModal = true" size="md" class="text-xs bg-transparent !text-primary-500 font-normal">
-        <FontAwesomeIcon icon="fa-light fa-plus" class="size-3" />
-        Add Trade
-      </Button>
     </section>
 
     <!-- other expenses -->
@@ -380,6 +412,14 @@ type InvoiceResponse = {
   date: string;
 };
 
+type Trade = {
+  name: string;
+  expectedLabor: number;
+  actualLabor: number;
+  expectedMaterial: number;
+  actualMaterial: number;
+};
+
 const showDetails = ref(false);
 const showAddTradeModal = ref(false);
 const showAddInvoiceModal = ref(false);
@@ -420,27 +460,37 @@ const emptyInvoice = {
 
 const tradeWorks = ['Electrical Rough-In'];
 
-const trades = [
+const phases = [
   {
-    name: 'Electrical Rough-In',
-    expectedLabor: 1600,
-    actualLabor: 0,
-    expectedMaterial: 2800,
-    actualMaterial: 0
+    name: 'Phase 1',
+    trades: [
+      {
+        name: 'Electrical Rough-In',
+        expectedLabor: 1600,
+        actualLabor: 0,
+        expectedMaterial: 2800,
+        actualMaterial: 0
+      },
+      {
+        name: 'Plumbing Rough-In',
+        expectedLabor: 1600,
+        actualLabor: 0,
+        expectedMaterial: 2800,
+        actualMaterial: 0
+      }
+    ]
   },
   {
-    name: 'Plumbing Rough-In',
-    expectedLabor: 1600,
-    actualLabor: 0,
-    expectedMaterial: 2800,
-    actualMaterial: 0
-  },
-  {
-    name: 'Tile Install',
-    expectedLabor: 1600,
-    actualLabor: 0,
-    expectedMaterial: 2800,
-    actualMaterial: 0
+    name: 'Phase 2',
+    trades: [
+      {
+        name: 'Tile Install',
+        expectedLabor: 1600,
+        actualLabor: 0,
+        expectedMaterial: 2800,
+        actualMaterial: 0
+      }
+    ]
   }
 ];
 
@@ -506,6 +556,10 @@ const invoices = [
 
 const getTotal = (items: { amount: number }[]) => {
   return items.reduce((acc, item) => acc + item.amount, 0);
+};
+
+const getPhaseTotal = (trades: Trade[], type: 'expected' | 'actual') => {
+  return trades.reduce((acc, trade) => acc + (type === 'expected' ? trade.expectedLabor : trade.actualLabor), 0);
 };
 
 const deleteInvoice = (invoice: Partial<InvoiceResponse>) => {
