@@ -48,7 +48,17 @@ import {
   faCheck,
   faImage as faImageLight,
   faPlus,
-  faPencilAlt
+  faPencilAlt,
+  faTools,
+  faCertificate,
+  faUserTie,
+  faBriefcase,
+  faPercent,
+  faChartLine as faChartLineLight,
+  faHome,
+  faCity,
+  faMap,
+  faMailbox
 } from '@fortawesome/pro-light-svg-icons';
 
 import {
@@ -85,7 +95,13 @@ import {
   faBox,
   faReceipt,
   faFileEdit,
-  faFileContract
+  faFileContract,
+  faCalendarDays as faCalendarDaysSolid,
+  faHistory,
+  faImages,
+  faExclamationTriangle,
+  faComment,
+  faTimes
 } from '@fortawesome/pro-solid-svg-icons';
 
 import {
@@ -190,5 +206,21 @@ export default [
   faBox,
   faReceipt,
   faFileEdit,
-  faFileContract
+  faFileContract,
+  faCalendarDaysSolid,
+  faHistory,
+  faImages,
+  faExclamationTriangle,
+  faComment,
+  faTimes,
+  faTools,
+  faCertificate,
+  faUserTie,
+  faBriefcase,
+  faPercent,
+  faChartLineLight,
+  faHome,
+  faCity,
+  faMap,
+  faMailbox
 ];

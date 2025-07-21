@@ -27,13 +27,14 @@ import ChangeOrderList from '@/views/dashboard/operator/pages/construction/Chang
 import ChangeOrderDetails from '@/views/dashboard/operator/pages/construction/ChangeOrder/ChangeOrderDetails.vue';
 import ScopeOfworkPhase from '@/views/dashboard/operator/pages/construction/ScopeOfWork/ScopeOfworkPhase.vue';
 import ScopeOfWorkTrade from '@/views/dashboard/operator/pages/construction/ScopeOfWork/ScopeOfWorkTrade.vue';
-import CalendarView from '@/views/dashboard/operator/pages/construction/Calendar/CalendarView.vue';
 import Comps from '@/views/dashboard/operator/pages/construction/Comps/Comps.vue';
 import Inspection from '@/views/dashboard/operator/pages/construction/Inspection/Inspection.vue';
 import PermitsNew from '@/views/dashboard/operator/pages/construction/Permits/Permits.vue';
-import Contacts from '@/views/dashboard/operator/pages/construction/Contacts/Contacts.vue';
 import Dashboard from '@/views/dashboard/operator/pages/Dashboard.vue';
-import ContractList from '@/views/dashboard/operator/pages/construction/Contracts/ContractList.vue';
+import ContractList from '@/views/dashboard/common/contracts/ContractList.vue';
+import Contacts from '@/views/dashboard/common/contacts/Contacts.vue';
+import CalendarView from '@/views/dashboard/common/calendar/CalendarView.vue';
+import Profile from '@/views/dashboard/common/profile/Profile.vue';
 
 export default {
   path: '/',
@@ -221,6 +222,12 @@ export default {
         }
       ],
       meta: { layout: DashboardLayoutNew }
+    },
+    {
+      path: 'profile',
+      name: 'profile',
+      component: Profile,
+      meta: { layout: DashboardLayoutNew, title: 'Profile', backButton: true }
     },
     {
       path: 'scope-of-work/:property_id',

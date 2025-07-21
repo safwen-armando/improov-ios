@@ -32,9 +32,9 @@
     </main>
 
     <nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200">
-      <div class="grid grid-cols-5">
+      <div class="grid" :class="store.roleName === 'contractor' ? 'grid-cols-5' : 'grid-cols-6'">
         <router-link
-          v-for="item in navigationItems"
+          v-for="item in computedNavigationItems"
           :key="item.key"
           :to="item.route"
           :class="[
@@ -52,7 +52,7 @@
       <nav class="px-4 py-6">
         <div class="space-y-1">
           <router-link
-            v-for="item in navigationItems"
+            v-for="item in computedNavigationItems"
             :key="item.key"
             :to="item.route"
             :class="[
@@ -84,6 +84,10 @@ import { useRoute, useRouter } from 'vue-router';
 const route = useRoute();
 const router = useRouter();
 
+const computedNavigationItems = computed(() => {
+  return navigationItems.filter((item) => !item.role || item.role === store.roleName);
+});
+
 const navigationItems = [
   {
     key: 'home',
@@ -102,12 +106,22 @@ const navigationItems = [
     routeName: 'renovations'
   },
   {
+    key: 'invoices',
+    label: 'Invoices',
+    icon: 'fa-light fa-file-invoice-dollar',
+    activeIcon: 'fa-solid fa-file-invoice-dollar',
+    route: '/invoices',
+    routeName: 'invoices',
+    role: 'contractor'
+  },
+  {
     key: 'listing',
     label: 'Listing',
     icon: 'fa-light fa-building',
     activeIcon: 'fa-solid fa-building',
     route: '/listing',
-    routeName: 'listing'
+    routeName: 'listing',
+    role: 'operator'
   },
   {
     key: 'rentals',
@@ -115,7 +129,8 @@ const navigationItems = [
     icon: 'fa-light fa-key',
     activeIcon: 'fa-solid fa-key',
     route: '/rentals',
-    routeName: 'rentals'
+    routeName: 'rentals',
+    role: 'operator'
   },
   {
     key: 'sold',
@@ -123,7 +138,25 @@ const navigationItems = [
     icon: 'fa-light fa-file-invoice-dollar',
     activeIcon: 'fa-solid fa-file-invoice-dollar',
     route: '/sold',
-    routeName: 'sold'
+    routeName: 'sold',
+    role: 'operator'
+  },
+  {
+    key: 'calendar',
+    label: 'Calendar',
+    icon: 'fa-light fa-calendar-days',
+    activeIcon: 'fa-solid fa-calendar-days',
+    route: '/calendar',
+    routeName: 'calendar',
+    role: 'contractor'
+  },
+  {
+    key: 'profile',
+    label: 'Profile',
+    icon: 'fa-light fa-user',
+    activeIcon: 'fa-solid fa-user',
+    route: '/profile',
+    routeName: 'profile'
   }
 ];
 

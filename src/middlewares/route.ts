@@ -4,7 +4,7 @@ import type { NavigationGuardNext as NextRoute, RouteLocationNormalized as Route
 const nonAuthRoutes = ['getting-started', 'login', 'register', 'forgot-password'];
 
 const isTester = (email?: string) =>
-  !!email && ['armando.m.realestate@gmail.com', 'operator@improov.com'].includes(email);
+  !!email && ['armando.m.realestate@gmail.com', 'operator@improov.com', 'contractor@improov.com'].includes(email);
 
 export default async function register(to: Route, from: Route, next: NextRoute): Promise<void> {
   const store = useAuthStore();

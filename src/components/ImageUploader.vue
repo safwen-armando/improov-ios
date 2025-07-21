@@ -1,72 +1,92 @@
 <template>
-  <div>
-    <div v-if="editing !== null" class="px-1 sm:px-3">
-      <ImageEditor
-        :img="images[editing].dataUrl"
-        :name="images[editing].name"
-        @on:save="(dataUrl) => (images[editing as number].dataUrl = dataUrl)"
-        @on:close="setEditing(null)"
-      />
-    </div>
-
-    <div :class="{ hidden: editing !== null }">
-      <span v-if="showCloseBtn" class="absolute right-0 p-2 cursor-pointer" @click="emit('on:close')">
-        <FontAwesomeIcon icon="fa-duotone fa-circle-xmark" class="size-7 sm:size-8" />
-      </span>
-      <div class="flex flex-col max-h-[calc(100vh-4rem)]">
-        <div
-          v-if="hasImages"
-          :class="{ 'grid pt-2 grow grid-cols-1 pb-4 sm:grid-cols-3 gap-3': isEditable }"
-          class="border-b overflow-y-auto"
-        >
-          <div
-            v-for="(img, i) in images"
-            :key="i"
-            :class="{ 'flex border-b last:border-b-0 py-2 first:pt-0 gap-3': !isEditable }"
-          >
-            <div
-              :class="{ 'h-40 rounded-lg border bg-gray-200': isEditable, 'h-10 rounded-sm w-24': !isEditable }"
-              class="relative overflow-hidden"
-            >
-              <img :src="img.dataUrl" class="h-full rounded-lg mx-auto" alt="" />
-              <div v-if="isEditable" class="img-action">
-                <div class="text-red-500" @click="images.splice(i, 1)">Delete</div>
-                <div class="border-l border-gray-400" @click="setEditing(i)">Edit</div>
+  <div class="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-20">
+    <div class="bg-white rounded-xl shadow-lg w-[350px] sm:w-[400px] md:w-[500px] lg:w-[600px] max-w-full relative p-0">
+      <div v-if="editingImage" class="px-1 sm:px-3">
+        <ImageEditor
+          :img="editingImage.dataUrl"
+          :name="editingImage.name"
+          @on:save="
+            (dataUrl) => {
+              if (editing !== null) images[editing].dataUrl = dataUrl;
+              setEditing(null);
+            }
+          "
+          @on:close="setEditing(null)"
+        />
+      </div>
+      <div v-else>
+        <div class="flex items-center justify-between px-5 pt-5 pb-2">
+          <span class="font-semibold text-base">Add Photos for submission</span>
+          <span class="cursor-pointer" @click="emit('on:close')">
+            <FontAwesomeIcon icon="fa-regular fa-circle-xmark" class="size-6" />
+          </span>
+        </div>
+        <hr />
+        <div class="py-2">
+          <div v-if="images.length" class="px-5 pt-3 pb-2 max-h-[60vh] overflow-y-auto">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-3">
+              <div v-for="(img, i) in images" :key="i" class="relative">
+                <img
+                  :src="img.dataUrl"
+                  class="w-full h-56 object-cover rounded-lg border border-gray-200 shadow-sm"
+                  :alt="img.name"
+                />
+                <!-- Action overlay always visible -->
+                <div
+                  class="absolute bottom-0 left-0 w-full bg-white/80 backdrop-blur-sm flex justify-center gap-2 py-1 rounded-b-lg"
+                >
+                  <button
+                    @click="setEditing(i)"
+                    class="text-primary-600 hover:text-primary-800 font-semibold text-xs px-2 py-1 rounded"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    @click="images.splice(i, 1)"
+                    class="text-red-500 hover:text-red-700 font-semibold text-xs px-2 py-1 rounded"
+                  >
+                    Delete
+                  </button>
+                </div>
               </div>
             </div>
-            <div v-if="!isEditable">
-              <div class="text-xs sm:text-base">{{ img.name }}</div>
-              <div class="text-red-500 py-1" role="button" @click="images.splice(i, 1)">Delete</div>
+          </div>
+          <div class="flex flex-col gap-2 px-5 py-2">
+            <div
+              class="flex items-center gap-3 cursor-pointer py-3 rounded-lg hover:bg-gray-100"
+              @click="getPicture(true)"
+            >
+              <FontAwesomeIcon icon="fa-solid fa-camera" class="size-6" />
+              <span class="font-medium text-gray-800">Take a Picture</span>
+            </div>
+            <div
+              class="flex items-center gap-3 cursor-pointer py-3 rounded-lg hover:bg-gray-100"
+              @click="getPicture(false)"
+            >
+              <FontAwesomeIcon icon="fa-regular fa-image" class="size-6" />
+              <span class="font-medium text-gray-800">Upload from Gallery</span>
             </div>
           </div>
-        </div>
-        <template v-else>
-          <slot name="placeholder" />
-        </template>
-
-        <div class="flex" :class="{ 'py-2': hasImages, 'pt-2 pb-3': !hasImages && isEditable }">
-          <div :class="{ 'grid grid-cols-2 gap-x-3 sm:px-10': !hasImages }" class="grow">
-            <Button is-outline class="sm:px-10 sm:py-3" @click="getPicture(false)">Upload File</Button>
-            <Button :is-outline="hasImages" class="sm:px-10 sm:py-3 ms-3" @click="getPicture(true)">
-              Take a Picture
+          <div v-if="images.length" class="px-5 py-5">
+            <Button @click="save" class="w-full font-semibold py-3 rounded-lg shadow transition">
+              {{ submitText || 'Submit' }}
             </Button>
           </div>
-          <Button v-if="hasImages" class="px-3 sm:px-10" @click="save">Upload</Button>
         </div>
       </div>
     </div>
   </div>
 </template>
-<script lang="ts"></script>
 <script setup lang="ts">
-import { computed, ref } from 'vue';
-import Button from '@/components/Form/Button.vue';
-import ImageEditor from '@/components/ImageEditor.vue';
-import { blobFromUrl, blobToDataURL, dataURItoFile, type IImageObject } from '@/models/file';
+import { ref, computed } from 'vue';
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { Camera, CameraResultType, type GalleryPhoto, type Photo } from '@capacitor/camera';
-import { getIsoDate } from '@/helpers/dateFormat.ts';
 import { CapacitorException } from '@capacitor/core';
 import uniqid from 'uniqid';
+import { getIsoDate } from '@/helpers/dateFormat.ts';
+import type { IImageObject } from '@/models/file';
+import ImageEditor from '@/components/ImageEditor.vue';
+import Button from './Form/Button.vue';
 
 const emit = defineEmits<{
   (e: 'on:save', images: IImageObject[] | File[]): void;
@@ -75,23 +95,17 @@ const emit = defineEmits<{
   (e: 'on:edit-end', i: number): void;
 }>();
 
-const props = withDefaults(
-  defineProps<{
-    isEditable?: boolean;
-    showCloseBtn?: boolean;
-    resultType?: 'data-url' | 'file';
-  }>(),
-  {
-    isEditable: true,
-    showCloseBtn: true,
-    resultType: 'file'
-  }
-);
+defineProps<{
+  submitText?: string;
+}>();
 
 const images = ref<IImageObject[]>([]);
 const editing = ref<number | null>(null);
-const hasImages = computed(() => images.value.length > 0);
 const dateString = getIsoDate(new Date());
+
+const editingImage = computed(() =>
+  editing.value !== null && images.value[editing.value] ? images.value[editing.value] : null
+);
 
 function setEditing(index: number | null): void {
   if (index === null) {
@@ -129,27 +143,8 @@ function onCapacitorError(error: CapacitorException) {
 }
 
 async function save() {
-  for (const img of images.value) {
-    if (img.dataUrl.startsWith('blob:')) {
-      img.dataUrl = await blobFromUrl(img.dataUrl).then(blobToDataURL);
-    }
-  }
-
-  if (props.resultType === 'file') {
-    emit(
-      'on:save',
-      images.value.map((img) => dataURItoFile(img.dataUrl, img.name))
-    );
-  } else {
-    emit('on:save', images.value);
-  }
+  emit('on:save', images.value);
+  emit('on:close');
 }
 </script>
-<style scoped lang="scss">
-.img-action {
-  @apply absolute bottom-0 left-0 bg-white w-full backdrop-blur-sm bg-white/60 grid grid-flow-col;
-  div {
-    @apply text-center py-2 px-3 font-semibold cursor-pointer;
-  }
-}
-</style>
+<style scoped lang="scss"></style>
