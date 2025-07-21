@@ -34,6 +34,7 @@ import Dashboard from '@/views/dashboard/operator/pages/Dashboard.vue';
 import ContractList from '@/views/dashboard/common/contracts/ContractList.vue';
 import Contacts from '@/views/dashboard/common/contacts/Contacts.vue';
 import CalendarView from '@/views/dashboard/common/calendar/CalendarView.vue';
+import Profile from '@/views/dashboard/common/profile/Profile.vue';
 
 export default {
   path: '/',
@@ -221,6 +222,12 @@ export default {
         }
       ],
       meta: { layout: DashboardLayoutNew }
+    },
+    {
+      path: 'profile',
+      name: 'profile',
+      component: Profile,
+      meta: { layout: DashboardLayoutNew, title: 'Profile', backButton: true }
     },
     {
       path: 'scope-of-work/:property_id',
