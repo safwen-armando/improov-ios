@@ -25,7 +25,7 @@
     <!-- trades -->
     <section class="w-full space-y-2 max-w-4xl">
       <div class="w-full flex justify-between items-center gap-5 flex-wrap">
-        <h2 class="text-gray-500 text-sm">Phases</h2>
+        <h2 class="text-gray-500 text-sm">Phase Expenses</h2>
         <button @click="showDetails = !showDetails" class="text-xs flex items-center gap-2">
           <span class="text-primary-800">
             {{ showDetails ? 'Less Details' : 'More Details' }}
@@ -37,7 +37,7 @@
       <div class="space-y-2 md:space-y-3">
         <Accordion v-for="phase in phases" :key="phase.name">
           <template #title>
-            <div class="space-y-2">
+            <div class="space-y-2 -pb-5">
               <span class="text-sm font-medium">{{ phase.name }}</span>
               <div v-show="showDetails" class="w-full flex justify-start items-center gap-8">
                 <div class="space-y-1">
@@ -53,8 +53,7 @@
           </template>
 
           <template #content>
-            <div class="space-y-2 md:space-y-3 pl-4">
-              <h3 class="text-xs text-gray-500 font-medium">Trades</h3>
+            <div class="space-y-2 md:space-y-3">
               <div class="space-y-2 md:space-y-3">
                 <Accordion v-for="trade in phase.trades" :key="trade.name">
                   <template #title>
@@ -74,54 +73,49 @@
                   </template>
 
                   <template #content>
-                    <div class="space-y-4 text-xs">
-                      <!-- Expected Labor -->
+                    <div class="space-y-4 text-sm">
+                      <!-- Labor Row: Estimated vs Actual -->
                       <div class="flex justify-between items-center">
-                        <span class="text-gray-600">Expected Labor</span>
+                        <div class="flex items-center gap-4">
+                          <span class="text-gray-700 w-20 font-medium">Labor</span>
+                          <div class="flex items-center gap-2">
+                            <span class="text-gray-500 text-xs">Estimated:</span>
+                            <span class="font-medium">$ {{ trade.expectedLabor }}</span>
+                          </div>
+                        </div>
                         <div class="flex items-center gap-2">
-                          <span>$ {{ trade.expectedLabor }}</span>
+                          <button
+                            @click="showInvoiceListModal('Labor', trade.name)"
+                            class="text-primary-600 hover:text-primary-700 underline font-medium px-1 py-0.5 rounded hover:bg-primary-50 transition-colors"
+                          >
+                            <span class="text-xs">Actual:</span>
+                            $ {{ trade.actualLabor }}
+                          </button>
                           <button class="text-gray-400 hover:text-gray-600">
-                            <FontAwesomeIcon icon="fa-solid fa-info-circle" class="size-3" />
+                            <FontAwesomeIcon icon="fa-solid fa-info-circle" class="size-3.5" />
                           </button>
                         </div>
                       </div>
 
-                      <!-- Actual Labor -->
+                      <!-- Material Row: Estimated vs Actual -->
                       <div class="flex justify-between items-center">
-                        <button @click="showInvoiceListModal('Labor', trade.name)" class="text-primary-500 underline">
-                          Actual Labor
-                        </button>
-                        <div class="flex items-center gap-2">
-                          <span>$ {{ trade.actualLabor }}</span>
-                          <button class="text-gray-400 hover:text-gray-600">
-                            <FontAwesomeIcon icon="fa-solid fa-info-circle" class="size-3" />
-                          </button>
+                        <div class="flex items-center gap-4">
+                          <span class="text-gray-700 w-20 font-medium">Material</span>
+                          <div class="flex items-center gap-2">
+                            <span class="text-gray-500 text-xs">Estimated:</span>
+                            <span class="font-medium">$ {{ trade.expectedMaterial }}</span>
+                          </div>
                         </div>
-                      </div>
-
-                      <!-- Expected Material -->
-                      <div class="flex justify-between items-center">
-                        <span class="text-gray-600">Expected Material</span>
                         <div class="flex items-center gap-2">
-                          <span>$ {{ trade.expectedMaterial }}</span>
-                          <button class="text-gray-400 hover:text-gray-600">
-                            <FontAwesomeIcon icon="fa-solid fa-info-circle" class="size-3" />
+                          <button
+                            @click="showInvoiceListModal('Material', trade.name)"
+                            class="text-primary-600 hover:text-primary-700 underline font-medium px-1 py-0.5 rounded hover:bg-primary-50 transition-colors"
+                          >
+                            <span class="text-xs">Actual:</span>
+                            $ {{ trade.actualMaterial }}
                           </button>
-                        </div>
-                      </div>
-
-                      <!-- Actual Material -->
-                      <div class="flex justify-between items-center">
-                        <button
-                          @click="showInvoiceListModal('Material', trade.name)"
-                          class="text-primary-500 underline"
-                        >
-                          Actual Material
-                        </button>
-                        <div class="flex items-center gap-2">
-                          <span>$ {{ trade.actualMaterial }}</span>
                           <button class="text-gray-400 hover:text-gray-600">
-                            <FontAwesomeIcon icon="fa-solid fa-info-circle" class="size-3" />
+                            <FontAwesomeIcon icon="fa-solid fa-info-circle" class="size-3.5" />
                           </button>
                         </div>
                       </div>
