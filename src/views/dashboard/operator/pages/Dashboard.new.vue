@@ -188,11 +188,11 @@ const propertyData = ref({
 
 function handleAction(action: string) {
   if (action === 'sow') {
-    router.push('/construction/1/scope-of-work');
+    router.push('/renovations/1/scope-of-work');
   } else if (action === 'comps') {
-    router.push('/construction/1/comps');
+    router.push('/renovations/1/comps');
   } else if (action === 'contacts') {
-    router.push('/construction/1/contacts');
+    router.push('/renovations/1/contacts');
   }
 }
 

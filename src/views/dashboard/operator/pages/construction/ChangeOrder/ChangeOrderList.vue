@@ -94,6 +94,6 @@ const changeOrders = ref<ChangeOrder[]>([
 
 function goToChangeOrderDetails(changeOrderId: string) {
   const propertyId = route.params.id;
-  router.push(`/construction/${propertyId}/change-order/${changeOrderId}`);
+  router.push(`/renovations/${propertyId}/change-order/${changeOrderId}`);
 }
 </script>

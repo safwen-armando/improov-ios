@@ -9,7 +9,7 @@
     <div class="space-y-4">
       <div class="space-y-3 max-w-4xl">
         <router-link
-          :to="`/construction/1/scope-of-work/phase/1/trade/${trade.slug}`"
+          :to="`/renovations/1/scope-of-work/phase/1/trade/${trade.slug}`"
           v-for="trade in trades"
           :key="trade.id"
           class="bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-md hover:border-primary-300 transition-all duration-200 cursor-pointer p-4 flex items-center justify-between group"
