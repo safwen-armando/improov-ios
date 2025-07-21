@@ -229,7 +229,7 @@ const initMap = () => {
     });
   });
 
-  let nonCompIndex = 1;
+  let nonCompIndex = (props.compsData.comparables?.length || 0) + 1;
   props.compsData.non_comparables?.forEach((property) => {
     if (!property.address?.latitude || !property.address?.longitude) return;
     const marker = new google.maps.Marker({

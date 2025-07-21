@@ -76,7 +76,7 @@
                 <ul class="divide-y divide-gray-100 space-y-3">
                   <li v-for="(property, i) in sortedNonComparables" :key="property.id" :id="`property-${property.id}`">
                     <PropertyCard
-                      :index="i + 1"
+                      :index="i + sortedComps.length + 1"
                       :property="property as IPropertyLead"
                       :selected="selectedProperty?.id === property.id"
                       :isSubjectProperty="false"
