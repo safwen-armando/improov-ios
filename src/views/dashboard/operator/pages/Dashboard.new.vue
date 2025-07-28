@@ -63,19 +63,19 @@
             <div class="space-y-2">
               <div class="flex justify-between items-center">
                 <span class="text-xs text-gray-600">Target Appraisal Value</span>
-                <span class="text-xs font-medium text-black">{{ formatCurrency(propertyData.targetAppraisal) }}</span>
+                <CurrencyDisplay class="w-[5rem] text-xs font-medium" :amount="propertyData.targetAppraisal" />
               </div>
               <div class="flex justify-between items-center">
                 <span class="text-xs text-gray-600">Purchase Price</span>
-                <span class="text-xs font-medium text-black">{{ formatCurrency(propertyData.purchasePrice) }}</span>
+                <CurrencyDisplay class="w-[5rem] text-xs font-medium" :amount="propertyData.purchasePrice" />
               </div>
               <div class="flex justify-between items-center">
                 <span class="text-xs text-gray-600">Target Repair Budget</span>
-                <span class="text-xs font-medium text-black">{{ formatCurrency(propertyData.repairBudget) }}</span>
+                <CurrencyDisplay class="w-[5rem] text-xs font-medium" :amount="propertyData.repairBudget" />
               </div>
               <div class="flex justify-between items-center">
                 <span class="text-xs text-gray-600">Potential Target Operator Profit</span>
-                <span class="text-xs font-medium text-black">{{ formatCurrency(propertyData.operatorProfit) }}</span>
+                <CurrencyDisplay class="w-[5rem] text-xs font-medium" :amount="propertyData.operatorProfit" />
               </div>
             </div>
           </div>
@@ -161,17 +161,15 @@ import { useRouter } from 'vue-router';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 
 import { useAuthStore } from '@/stores/auth';
-import { useCurrencyFormatter } from '@/composables/useCurrencyFormatter.ts';
 
 import Button from '@/components/Form/Button.vue';
 import Modal from '@/components/Modal.vue';
 import Gallery from '@/views/dashboard/components/property/Gallery.vue';
+import CurrencyDisplay from '@/views/dashboard/components/CurrencyDisplay.vue';
 
 const router = useRouter();
 const store = useAuthStore();
 const showGallery = ref(false);
-
-const { formatCurrency } = useCurrencyFormatter();
 
 const propertyData = ref({
   image: [
@@ -203,7 +201,7 @@ const propertyData = ref({
   repairBudget: 85000,
   operatorProfit: 85000,
   optionPeriod: '03/11/25 - 03/15/25',
-  closingDate: '05/20/2024'
+  closingDate: '05/20/25'
 });
 
 function handleAction(action: 'sow' | 'comps' | 'contacts') {

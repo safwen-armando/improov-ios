@@ -27,11 +27,11 @@
       <div class="space-y-2 mb-4">
         <div class="flex justify-between items-center">
           <span class="text-sm text-gray-600">Target Repair Budget</span>
-          <span class="text-sm font-semibold text-black">${{ formatCurrency(property.expectedBudget) }}</span>
+          <CurrencyDisplay class="w-[6rem] font-semibold" :amount="property.expectedBudget" />
         </div>
         <div class="flex justify-between items-center">
           <span class="text-sm text-gray-600">Current Spend</span>
-          <span class="text-sm font-semibold text-black">${{ formatCurrency(property.currentBudget) }}</span>
+          <CurrencyDisplay class="w-[6rem] font-semibold" :amount="property.currentBudget" />
         </div>
       </div>
 
@@ -49,6 +49,7 @@
 <script setup lang="ts">
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import Button from '@/components/Form/Button.vue';
+import CurrencyDisplay from '@/views/dashboard/components/CurrencyDisplay.vue';
 
 interface Property {
   id: number;
@@ -63,13 +64,6 @@ interface Property {
 defineProps<{
   property: Property;
 }>();
-
-function formatCurrency(amount: number): string {
-  return amount.toLocaleString('en-US', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  });
-}
 
 function phaseButtonClass(phase: string): string {
   const phaseNumber = parseInt(phase.replace('Phase ', ''));

@@ -17,32 +17,51 @@
 
       <!-- Trade Categories List -->
       <div class="space-y-3 max-w-4xl">
-        <router-link
-          :to="`/renovations/${constructionId}/trade/${trade.slug}/change-orders`"
-          v-for="trade in trades"
-          :key="trade.id"
-          class="bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-md hover:border-primary-300 transition-all duration-200 cursor-pointer p-4 flex items-center justify-between group"
-        >
-          <div class="flex items-center space-x-3">
-            <span class="text-sm font-medium text-gray-800 group-hover:text-primary-500 transition-colors">
-              {{ trade.name }}
-            </span>
-          </div>
+        <Accordion v-for="phase in phases" :key="phase.name" :show-chevron="true" :collapsible="true">
+          <template #title>
+            <span class="text-base font-medium">{{ phase.name }}</span>
+          </template>
+          <template #content>
+            <div class="grid sm:grid-cols-2 gap-2">
+              <router-link
+                :to="`/renovations/${constructionId}/trade/${trade.slug}/change-orders`"
+                v-for="trade in phase.trades"
+                :key="trade.id"
+                class="flex items-center gap-3 text-primary-500 underline"
+              >
+                <span class="text-sm font-medium">{{ trade.name }}</span>
+              </router-link>
 
-          <FontAwesomeIcon
-            icon="fa-solid fa-chevron-right"
-            class="w-3 h-3 text-gray-400 group-hover:text-gray-600 transition-colors"
-          />
-        </router-link>
+              <router-link
+                :to="`/renovations/${constructionId}/trade/${trade.slug}/change-orders`"
+                v-for="trade in phase.trades"
+                :key="trade.id"
+                class="bg-white hidden rounded-lg border hover:shadow-md hover:border-primary-300 transition-all duration-200 cursor-pointer p-4 flex items-center justify-between group"
+              >
+                <div class="flex items-center space-x-3">
+                  <span class="text-sm font-medium text-gray-800 group-hover:text-primary-500 transition-colors">
+                    {{ trade.name }}
+                  </span>
+                </div>
+
+                <FontAwesomeIcon
+                  icon="fa-solid fa-chevron-right"
+                  class="w-3 h-3 text-gray-400 group-hover:text-gray-600 transition-colors"
+                />
+              </router-link>
+            </div>
+          </template>
+        </Accordion>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { computed, reactive } from 'vue';
 import { useRouter } from 'vue-router';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import Accordion from '@/components/Accordion.vue';
 
 const router = useRouter();
 
@@ -50,43 +69,64 @@ const constructionId = computed(() => {
   return router.currentRoute.value.params.id;
 });
 
-interface Trade {
-  id: string;
-  name: string;
-  slug: string;
-  hasNewInvoices: boolean;
-}
-
-const trades = ref<Trade[]>([
+const phases = reactive([
   {
-    id: '1',
-    name: 'Electrical',
-    slug: 'electrical',
-    hasNewInvoices: false
+    name: 'Phase 1',
+    showDetails: false,
+    trades: []
   },
   {
-    id: '2',
-    name: 'Demolition',
-    slug: 'demolition',
-    hasNewInvoices: true
+    name: 'Phase 2',
+    showDetails: false,
+    trades: []
   },
   {
-    id: '3',
-    name: 'HVAC',
-    slug: 'hvac',
-    hasNewInvoices: false
-  },
-  {
-    id: '4',
-    name: 'Framing',
-    slug: 'framing',
-    hasNewInvoices: false
-  },
-  {
-    id: '5',
-    name: 'Flooring',
-    slug: 'flooring',
-    hasNewInvoices: false
+    name: 'Phase 3',
+    showDetails: false,
+    trades: []
   }
 ]);
+
+[
+  'Demo',
+  'Framing',
+  'Electrical Rough-In',
+  'Plumbing Rough-In',
+  'HVAC Rough-In',
+  'Flatwork',
+  'Roofing',
+  'Fascia & Soffit'
+].forEach((name, i) => setTrades(0, i, name));
+
+[
+  'Insulation',
+  'Windows',
+  'Siding',
+  'Drywall',
+  'Tile & Flooring Prep',
+  'Tile Install',
+  'Flooring',
+  'Interior Paint',
+  'Exterior Power wash',
+  'Kitchen Cabinets / Vanities'
+].forEach((name, i) => setTrades(1, i, name));
+
+[
+  'Countertops',
+  'Electrical Finish Out',
+  'Plumbing Finish Out',
+  'HVAC Finish Out',
+  'Trim Carpentry',
+  'Landscaping',
+  'Garage Doors'
+].forEach((name, i) => setTrades(2, i, name));
+
+function setTrades(index: number, tradeIndex: number, name: string) {
+  phases[index].trades.push({
+    id: `${index + 1}${tradeIndex}`,
+    name: name,
+    slug: name.toLowerCase().replace(/ /g, '-'),
+    hasNewInvoices: name === 'Demolition'
+  });
+}
 </script>

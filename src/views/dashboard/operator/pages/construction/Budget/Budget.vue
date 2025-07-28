@@ -73,48 +73,54 @@
               </template>
               <template #content>
                 <div class="space-y-4 text-sm">
-                  <!-- Labor Row: Estimated vs Actual -->
-                  <div class="flex justify-between items-center">
-                    <div class="flex items-center gap-4">
-                      <span class="text-gray-700 w-20 font-medium">Labor</span>
-                      <div class="flex items-center gap-2">
-                        <span class="text-gray-500 text-xs">Estimated:</span>
-                        <span class="font-medium">$ {{ trade.expectedLabor }}</span>
-                      </div>
+                  <div class="grid grid-cols-10 gap-5">
+                    <div class="col-span-3">
+                      <span class="block text-xs text-gray-500">Est Labor:</span>
+                      <span class="block text-sm font-medium">{{ moneyFormat(trade.expectedLabor) }}</span>
                     </div>
-                    <div class="flex items-center gap-2">
-                      <button
-                        @click="showInvoiceListModal('Labor', trade.name)"
-                        class="text-primary-600 hover:text-primary-700 underline font-medium px-1 py-0.5 rounded hover:bg-primary-50 transition-colors"
-                      >
-                        <span class="text-xs">Actual:</span>
-                        $ {{ trade.actualLabor }}
-                      </button>
-                      <button class="text-gray-400 hover:text-gray-600">
-                        <FontAwesomeIcon icon="fa-solid fa-info-circle" class="size-3.5" />
-                      </button>
+                    <!-- End Col -->
+
+                    <div class="col-span-3">
+                      <span class="block text-xs text-gray-500 dark:text-neutral-500">Est Material:</span>
+                      <span class="block text-sm font-medium">{{ moneyFormat(trade.expectedMaterial) }}</span>
+                    </div>
+                    <!-- End Col -->
+
+                    <div class="col-span-4">
+                      <span class="block text-xs text-gray-500 dark:text-neutral-500 text-right">Total</span>
+                      <div class="text-right">
+                        <button
+                          @click="showInvoiceListModal('Material', trade.name)"
+                          class="inline text-primary-600 hover:text-primary-700 underline font-medium px-1 py-0.5 rounded hover:bg-primary-50 transition-colors"
+                        >
+                          {{ moneyFormat(trade.expectedLabor + trade.expectedMaterial) }}
+                        </button>
+                      </div>
                     </div>
                   </div>
-                  <!-- Material Row: Estimated vs Actual -->
-                  <div class="flex justify-between items-center">
-                    <div class="flex items-center gap-4">
-                      <span class="text-gray-700 w-20 font-medium">Material</span>
-                      <div class="flex items-center gap-2">
-                        <span class="text-gray-500 text-xs">Estimated:</span>
-                        <span class="font-medium">$ {{ trade.expectedMaterial }}</span>
-                      </div>
+                  <div class="grid grid-cols-10 gap-5">
+                    <div class="col-span-3">
+                      <span class="block text-xs text-gray-500">Actual Labor:</span>
+                      <span class="block text-sm font-medium">{{ moneyFormat(trade.actualLabor) }}</span>
                     </div>
-                    <div class="flex items-center gap-2">
-                      <button
-                        @click="showInvoiceListModal('Material', trade.name)"
-                        class="text-primary-600 hover:text-primary-700 underline font-medium px-1 py-0.5 rounded hover:bg-primary-50 transition-colors"
-                      >
-                        <span class="text-xs">Actual:</span>
-                        $ {{ trade.actualMaterial }}
-                      </button>
-                      <button class="text-gray-400 hover:text-gray-600">
-                        <FontAwesomeIcon icon="fa-solid fa-info-circle" class="size-3.5" />
-                      </button>
+                    <!-- End Col -->
+
+                    <div class="col-span-3">
+                      <span class="block text-xs text-gray-500 dark:text-neutral-500">Actual Material:</span>
+                      <span class="block text-sm font-medium">{{ moneyFormat(trade.actualMaterial) }}</span>
+                    </div>
+                    <!-- End Col -->
+
+                    <div class="col-span-4">
+                      <span class="block text-xs text-gray-500 dark:text-neutral-500 text-right">Total</span>
+                      <div class="text-right">
+                        <button
+                          @click="showInvoiceListModal('Material', trade.name)"
+                          class="inline text-primary-600 hover:text-primary-700 underline font-medium px-1 py-0.5 rounded hover:bg-primary-50 transition-colors"
+                        >
+                          {{ moneyFormat(trade.actualLabor + trade.actualMaterial) }}
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -395,6 +401,7 @@ import FileUploader from '@/components/Form/fileUploader/FileUploader.vue';
 import ConfirmationModal from '@/components/ConfirmationModal.vue';
 import TextArea from '@/components/Form/TextArea.vue';
 import { ref, reactive } from 'vue';
+import { moneyFormat } from '@/helpers/money.ts';
 
 type InvoiceResponse = {
   id: string;
@@ -570,6 +577,40 @@ const phases = reactive([
   }
 ]);
 
+[
+  'Demo',
+  'Framing',
+  'Electrical Rough-In',
+  'Plumbing Rough-In',
+  'HVAC Rough-In',
+  'Flatwork',
+  'Roofing',
+  'Fascia & Soffit'
+].forEach((name) => setTrades(0, name));
+
+[
+  'Insulation',
+  'Windows',
+  'Siding',
+  'Drywall',
+  'Tile & Flooring Prep',
+  'Tile Install',
+  'Flooring',
+  'Interior Paint',
+  'Exterior Power wash',
+  'Kitchen Cabinets / Vanities'
+].forEach((name) => setTrades(1, name));
+
+[
+  'Countertops',
+  'Electrical Finish Out',
+  'Plumbing Finish Out',
+  'HVAC Finish Out',
+  'Trim Carpentry',
+  'Landscaping',
+  'Garage Doors'
+].forEach((name) => setTrades(2, name));
+
 const expenses = [
   {
     name: 'Dumpster Fees',
@@ -629,6 +670,16 @@ const invoices = [
     description: 'Test & Inspections'
   }
 ];
+
+function setTrades(index: number, name: string) {
+  phases[index].trades.push({
+    name,
+    expectedLabor: Math.floor(Math.random() * 1000) + 1,
+    actualLabor: Math.floor(Math.random() * 1000) + 1,
+    expectedMaterial: Math.floor(Math.random() * 1000) + 1,
+    actualMaterial: Math.floor(Math.random() * 1000) + 1
+  });
+}
 
 const getTotal = (items: { amount: number }[]) => {
   return items.reduce((acc, item) => acc + item.amount, 0);

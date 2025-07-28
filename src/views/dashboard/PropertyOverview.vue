@@ -40,19 +40,19 @@
           <div class="space-y-2">
             <div class="flex justify-between items-center">
               <span class="text-xs text-gray-600">Target Appraisal Value</span>
-              <span class="text-xs font-medium text-black">${{ formatCurrency(property.targetAppraisalValue) }}</span>
+              <CurrencyDisplay class="w-[5rem] text-xs font-medium" :amount="property.targetAppraisalValue" />
             </div>
             <div class="flex justify-between items-center">
               <span class="text-xs text-gray-600">Purchase Price</span>
-              <span class="text-xs font-medium text-black">${{ formatCurrency(property.purchasePrice) }}</span>
+              <CurrencyDisplay class="w-[5rem] text-xs font-medium" :amount="property.purchasePrice" />
             </div>
             <div class="flex justify-between items-center">
               <span class="text-xs text-gray-600">Target Repair Budget</span>
-              <span class="text-xs font-medium text-black">${{ formatCurrency(property.targetRepairBudget) }}</span>
+              <CurrencyDisplay class="w-[5rem] text-xs font-medium" :amount="property.targetRepairBudget" />
             </div>
             <div class="flex justify-between items-center">
               <span class="text-xs text-gray-600">Potential Target Operator Profit</span>
-              <span class="text-xs font-medium text-black">${{ formatCurrency(property.potentialProfit) }}</span>
+              <CurrencyDisplay class="w-[5rem] text-xs font-medium" :amount="property.potentialProfit" />
             </div>
           </div>
         </div>
@@ -126,6 +126,7 @@ import { useAuthStore } from '@/stores/auth';
 import { useRouter } from 'vue-router';
 import Button from '@/components/Form/Button.vue';
 import Modal from '@/components/Modal.vue';
+import CurrencyDisplay from '@/views/dashboard/components/CurrencyDisplay.vue';
 
 const authStore = useAuthStore();
 
@@ -247,13 +248,6 @@ const property = ref({
   targetRepairBudget: 85000.0,
   potentialProfit: 85000.0
 });
-
-function formatCurrency(amount: number): string {
-  return amount.toLocaleString('en-US', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  });
-}
 
 onMounted(() => {
   const propertyId = route.params.id;
