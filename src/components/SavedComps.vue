@@ -3,26 +3,12 @@
     <Loading />
   </div>
   <div v-else class="flex flex-col w-full bg-gray-50 h-[calc(100vh-200px)]">
-    <header class="bg-white shadow-sm border-b border-gray-200">
-      <div class="container mx-auto px-4 py-3">
-        <div class="flex items-center justify-between gap-4 sm:gap-10">
-          <h1 class="text-primary-800 text-xs sm:text-sm flex-1">
-            {{ subjectProperty?.address?.address_raw }}
-          </h1>
-
-          <span class="px-2 py-1 bg-primary-100 text-primary-800 font-semibold rounded-md text-xs sm:text-sm ml-auto">
-            {{ (compsData.comparables?.length ?? 0) + (compsData.non_comparables?.length ?? 0) }} Comparables
-          </span>
-        </div>
-      </div>
-    </header>
-
     <div class="flex flex-col md:flex-row flex-1 overflow-hidden min-h-full">
       <MapView
         :comps-data="{
           comparables: sortedComps,
           non_comparables: sortedNonComparables,
-          subjectProperty
+          subject_property
         }"
         :selected-property-id="selectedProperty?.id"
         @select="selectProperty"
@@ -35,17 +21,17 @@
             <div class="h-full overflow-y-auto">
               <div class="mb-4 py-4">
                 <h3 class="font-semibold text-sm sm:text-base px-4 mb-1">Subject property</h3>
-                <div v-if="subjectProperty">
+                <div v-if="subject_property">
                   <div
-                    :id="`property-${subjectProperty.id}`"
+                    :id="`property-${subject_property.id}`"
                     class="bg-gray-100 bg-opacity-50 rounded-lg mx-2 border border-gray-100"
                   >
                     <PropertyCard
                       :index="0"
-                      :property="subjectProperty"
-                      :selected="selectedProperty?.id === subjectProperty.id"
+                      :property="subject_property"
+                      :selected="selectedProperty?.id === subject_property.id"
                       :isSubjectProperty="true"
-                      @select="selectProperty(subjectProperty as IPropertyLead)"
+                      @select="selectProperty(subject_property as IPropertyLead)"
                       @agentRemarks="showDetailsModal = true"
                     />
                   </div>
@@ -199,7 +185,7 @@ const selectedProperty = ref<IPropertyLead | null>(null);
 const showDetailsModal = ref(false);
 const activeTab = ref<'comparables' | 'non-comparables'>('comparables');
 
-const subjectProperty = computed(() => props.compsData.subjectProperty as IPropertyLead);
+const subject_property = computed(() => props.compsData.subject_property as IPropertyLead);
 
 // Set default active tab based on available data
 onMounted(() => {

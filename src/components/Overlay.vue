@@ -1,8 +1,9 @@
 <template>
-  <div class="fixed inset-0 bg-black bg-opacity-50 z-50">
+  <div class="fixed inset-0 bg-black/75 z-10">
     <slot />
   </div>
 </template>
+
 <script setup lang="ts">
 import { onMounted, onUnmounted } from 'vue';
 

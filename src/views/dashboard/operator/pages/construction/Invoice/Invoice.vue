@@ -17,29 +17,32 @@
       </div>
     </router-link>
 
-    <!-- Invoice History Section -->
     <div class="space-y-4">
       <h2 class="text-sm text-gray-500">Invoice History</h2>
 
-      <!-- Trade Categories List -->
       <div class="space-y-3 max-w-4xl">
-        <router-link
-          :to="`/renovations/${constructionId}/trade/${trade.slug}/invoices`"
-          v-for="trade in trades"
-          :key="trade.id"
-          class="bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-md hover:border-primary-300 transition-all duration-200 cursor-pointer p-4 flex items-center justify-between group"
-        >
-          <div class="flex items-center space-x-3">
-            <span class="text-sm font-medium text-gray-800 group-hover:text-primary-500 transition-colors">
-              {{ trade.name }}
-            </span>
-          </div>
-
-          <FontAwesomeIcon
-            icon="fa-solid fa-chevron-right"
-            class="w-3 h-3 text-gray-400 group-hover:text-gray-600 transition-colors"
-          />
-        </router-link>
+        <Accordion v-for="phase in phases" :key="phase.name" :title="phase.name" variant="bordered" size="md">
+          <template #content>
+            <div class="space-y-2">
+              <router-link
+                v-for="trade in phase.trades"
+                :key="trade.id"
+                :to="`/renovations/${constructionId}/trade/${trade.slug}/invoices`"
+                class="bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-md hover:border-primary-300 transition-all duration-200 cursor-pointer p-4 flex items-center justify-between group"
+              >
+                <div class="flex items-center space-x-3">
+                  <span class="text-sm font-medium text-gray-800 group-hover:text-primary-500 transition-colors">
+                    {{ trade.name }}
+                  </span>
+                </div>
+                <FontAwesomeIcon
+                  icon="fa-solid fa-chevron-right"
+                  class="w-3 h-3 text-gray-400 group-hover:text-gray-600 transition-colors"
+                />
+              </router-link>
+            </div>
+          </template>
+        </Accordion>
       </div>
     </div>
   </div>
@@ -49,6 +52,7 @@
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import Accordion from '@/components/Accordion.vue';
 
 const router = useRouter();
 
@@ -63,38 +67,53 @@ interface Trade {
   hasNewInvoices: boolean;
 }
 
+interface Phase {
+  name: string;
+  trades: Trade[];
+}
+
 const pendingInvoicesCount = ref(4);
 
-const trades = ref<Trade[]>([
+const phases = ref<Phase[]>([
   {
-    id: '1',
-    name: 'Electrical',
-    slug: 'electrical',
-    hasNewInvoices: false
+    name: 'Phase 1',
+    trades: [
+      {
+        id: '1',
+        name: 'Electrical',
+        slug: 'electrical',
+        hasNewInvoices: false
+      },
+      {
+        id: '2',
+        name: 'Demolition',
+        slug: 'demolition',
+        hasNewInvoices: true
+      },
+      {
+        id: '3',
+        name: 'HVAC',
+        slug: 'hvac',
+        hasNewInvoices: false
+      }
+    ]
   },
   {
-    id: '2',
-    name: 'Demolition',
-    slug: 'demolition',
-    hasNewInvoices: true
-  },
-  {
-    id: '3',
-    name: 'HVAC',
-    slug: 'hvac',
-    hasNewInvoices: false
-  },
-  {
-    id: '4',
-    name: 'Framing',
-    slug: 'framing',
-    hasNewInvoices: false
-  },
-  {
-    id: '5',
-    name: 'Flooring',
-    slug: 'flooring',
-    hasNewInvoices: false
+    name: 'Phase 2',
+    trades: [
+      {
+        id: '4',
+        name: 'Framing',
+        slug: 'framing',
+        hasNewInvoices: false
+      },
+      {
+        id: '5',
+        name: 'Flooring',
+        slug: 'flooring',
+        hasNewInvoices: false
+      }
+    ]
   }
 ]);
 </script>

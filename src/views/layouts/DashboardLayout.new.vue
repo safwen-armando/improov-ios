@@ -1,6 +1,6 @@
 <template>
-  <div class="flex flex-col min-h-screen bg-gray-50 pb-16 lg:pb-0 lg:ml-64">
-    <header class="bg-white px-3 py-2 shadow-md border-b space-y-2 mb-5 lg:mb-10 sticky top-0 left-0 right-0 z-10">
+  <div class="flex flex-col min-h-screen pb-16 lg:pb-0 lg:ml-64">
+    <header class="bg-white px-3 py-2 shadow-md border-b space-y-2 lg:mb-0 sticky top-0 left-0 right-0 z-10">
       <div class="w-full flex items-center justify-between gap-2">
         <router-link to="/" class="flex items-center">
           <Logo :size="24" />
@@ -27,12 +27,12 @@
       </div>
     </header>
 
-    <main class="flex-1 flex flex-col bg-gray-50">
+    <main class="flex-1 flex flex-col bg-gray-50 pt-5 lg:pt-10">
       <slot />
     </main>
 
     <nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200">
-      <div class="grid" :class="store.roleName === 'contractor' ? 'grid-cols-5' : 'grid-cols-6'">
+      <div class="grid grid-cols-5">
         <router-link
           v-for="item in computedNavigationItems"
           :key="item.key"
@@ -75,11 +75,13 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+
+import { useAuthStore } from '@/stores/auth';
+
 import Logo from '@/components/Logo.vue';
 import Avatar from '@/components/Avatar.vue';
-import { useAuthStore } from '@/stores/auth';
-import { useRoute, useRouter } from 'vue-router';
 
 const route = useRoute();
 const router = useRouter();
@@ -123,15 +125,15 @@ const navigationItems = [
     routeName: 'listing',
     role: 'operator'
   },
-  {
-    key: 'rentals',
-    label: 'Rentals',
-    icon: 'fa-light fa-key',
-    activeIcon: 'fa-solid fa-key',
-    route: '/rentals',
-    routeName: 'rentals',
-    role: 'operator'
-  },
+  // {
+  //   key: 'rentals',
+  //   label: 'Rentals',
+  //   icon: 'fa-light fa-key',
+  //   activeIcon: 'fa-solid fa-key',
+  //   route: '/rentals',
+  //   routeName: 'rentals',
+  //   role: 'operator'
+  // },
   {
     key: 'sold',
     label: 'Sold',

@@ -228,5 +228,5 @@ export interface IPropertyLead {
 export type CompData = {
   comparables?: IPropertyLead[];
   non_comparables?: IPropertyLead[];
-  subjectProperty?: Partial<IPropertyLead>;
+  subject_property?: Partial<IPropertyLead>;
 };

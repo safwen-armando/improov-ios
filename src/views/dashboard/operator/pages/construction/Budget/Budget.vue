@@ -23,107 +23,104 @@
     </div>
 
     <!-- trades -->
-    <section class="w-full space-y-2 max-w-4xl">
-      <div class="w-full flex justify-between items-center gap-5 flex-wrap">
-        <h2 class="text-gray-500 text-sm">Phase Expenses</h2>
-        <button @click="showDetails = !showDetails" class="text-xs flex items-center gap-2">
-          <span class="text-primary-800">
-            {{ showDetails ? 'Less Details' : 'More Details' }}
-          </span>
-          <FontAwesomeIcon :icon="showDetails ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'" class="size-3" />
-        </button>
-      </div>
-
-      <div class="space-y-2 md:space-y-3">
-        <Accordion v-for="phase in phases" :key="phase.name">
-          <template #title>
-            <div class="space-y-2 -pb-5">
-              <span class="text-sm font-medium">{{ phase.name }}</span>
-              <div v-show="showDetails" class="w-full flex justify-start items-center gap-8">
-                <div class="space-y-1">
-                  <p class="text-xxs text-gray-500">Expected Total</p>
-                  <p class="text-sm">$ {{ getPhaseTotal(phase.trades, 'expected') }}</p>
-                </div>
-                <div class="space-y-1">
-                  <p class="text-xxs text-gray-500">Actual Total</p>
-                  <p class="text-sm">$ {{ getPhaseTotal(phase.trades, 'actual') }}</p>
-                </div>
+    <section class="w-full space-y-4 max-w-4xl">
+      <div v-for="phase in phases" :key="phase.name" class="space-y-3 mb-6 pb-4 border-b border-gray-100">
+        <div class="w-full flex justify-between items-center gap-5 flex-wrap mb-2">
+          <h2 class="text-gray-700 text-base font-semibold tracking-tight">{{ phase.name }}</h2>
+          <button
+            @click="phase.showDetails = !phase.showDetails"
+            class="text-xs flex items-center gap-2 px-2 py-1 rounded hover:bg-primary-50 transition-colors"
+          >
+            <span class="text-primary-800">
+              {{ phase.showDetails ? 'Less Details' : 'More Details' }}
+            </span>
+            <FontAwesomeIcon :icon="phase.showDetails ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'" class="size-3" />
+          </button>
+        </div>
+        <div class="space-y-2 md:space-y-4">
+          <div class="space-y-1 -pb-5">
+            <div v-show="phase.showDetails" class="w-full flex justify-start items-center gap-8 mb-1">
+              <div class="space-y-0.5">
+                <p class="text-xxs text-gray-500">Expected Total</p>
+                <p class="text-sm font-medium">$ {{ getPhaseTotal(phase.trades, 'expected') }}</p>
+              </div>
+              <div class="space-y-0.5">
+                <p class="text-xxs text-gray-500">Actual Total</p>
+                <p class="text-sm font-medium">$ {{ getPhaseTotal(phase.trades, 'actual') }}</p>
               </div>
             </div>
-          </template>
-
-          <template #content>
-            <div class="space-y-2 md:space-y-3">
-              <div class="space-y-2 md:space-y-3">
-                <Accordion v-for="trade in phase.trades" :key="trade.name">
-                  <template #title>
-                    <div class="space-y-2">
-                      <span class="text-sm">{{ trade.name }}</span>
-                      <div v-show="showDetails" class="w-full flex justify-start items-center gap-8">
-                        <div class="space-y-1">
-                          <p class="text-xxs text-gray-500">Expected</p>
-                          <p class="text-sm">$ {{ trade.expectedLabor }}</p>
-                        </div>
-                        <div class="space-y-1">
-                          <p class="text-xxs text-gray-500">Actual</p>
-                          <p class="text-sm">$ {{ trade.actualLabor }}</p>
-                        </div>
+          </div>
+          <div class="space-y-3 md:space-y-4">
+            <Accordion
+              v-for="trade in phase.trades"
+              :key="trade.name"
+              class="rounded-lg shadow-sm border border-gray-100"
+            >
+              <template #title>
+                <div class="space-y-2">
+                  <span class="text-sm">{{ trade.name }}</span>
+                  <div v-show="phase.showDetails" class="w-full flex justify-start items-center gap-8">
+                    <div class="space-y-1">
+                      <p class="text-xxs text-gray-500">Expected</p>
+                      <p class="text-sm">$ {{ trade.expectedLabor }}</p>
+                    </div>
+                    <div class="space-y-1">
+                      <p class="text-xxs text-gray-500">Actual</p>
+                      <p class="text-sm">$ {{ trade.actualLabor }}</p>
+                    </div>
+                  </div>
+                </div>
+              </template>
+              <template #content>
+                <div class="space-y-4 text-sm">
+                  <!-- Labor Row: Estimated vs Actual -->
+                  <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-4">
+                      <span class="text-gray-700 w-20 font-medium">Labor</span>
+                      <div class="flex items-center gap-2">
+                        <span class="text-gray-500 text-xs">Estimated:</span>
+                        <span class="font-medium">$ {{ trade.expectedLabor }}</span>
                       </div>
                     </div>
-                  </template>
-
-                  <template #content>
-                    <div class="space-y-4 text-sm">
-                      <!-- Labor Row: Estimated vs Actual -->
-                      <div class="flex justify-between items-center">
-                        <div class="flex items-center gap-4">
-                          <span class="text-gray-700 w-20 font-medium">Labor</span>
-                          <div class="flex items-center gap-2">
-                            <span class="text-gray-500 text-xs">Estimated:</span>
-                            <span class="font-medium">$ {{ trade.expectedLabor }}</span>
-                          </div>
-                        </div>
-                        <div class="flex items-center gap-2">
-                          <button
-                            @click="showInvoiceListModal('Labor', trade.name)"
-                            class="text-primary-600 hover:text-primary-700 underline font-medium px-1 py-0.5 rounded hover:bg-primary-50 transition-colors"
-                          >
-                            <span class="text-xs">Actual:</span>
-                            $ {{ trade.actualLabor }}
-                          </button>
-                          <button class="text-gray-400 hover:text-gray-600">
-                            <FontAwesomeIcon icon="fa-solid fa-info-circle" class="size-3.5" />
-                          </button>
-                        </div>
-                      </div>
-
-                      <!-- Material Row: Estimated vs Actual -->
-                      <div class="flex justify-between items-center">
-                        <div class="flex items-center gap-4">
-                          <span class="text-gray-700 w-20 font-medium">Material</span>
-                          <div class="flex items-center gap-2">
-                            <span class="text-gray-500 text-xs">Estimated:</span>
-                            <span class="font-medium">$ {{ trade.expectedMaterial }}</span>
-                          </div>
-                        </div>
-                        <div class="flex items-center gap-2">
-                          <button
-                            @click="showInvoiceListModal('Material', trade.name)"
-                            class="text-primary-600 hover:text-primary-700 underline font-medium px-1 py-0.5 rounded hover:bg-primary-50 transition-colors"
-                          >
-                            <span class="text-xs">Actual:</span>
-                            $ {{ trade.actualMaterial }}
-                          </button>
-                          <button class="text-gray-400 hover:text-gray-600">
-                            <FontAwesomeIcon icon="fa-solid fa-info-circle" class="size-3.5" />
-                          </button>
-                        </div>
+                    <div class="flex items-center gap-2">
+                      <button
+                        @click="showInvoiceListModal('Labor', trade.name)"
+                        class="text-primary-600 hover:text-primary-700 underline font-medium px-1 py-0.5 rounded hover:bg-primary-50 transition-colors"
+                      >
+                        <span class="text-xs">Actual:</span>
+                        $ {{ trade.actualLabor }}
+                      </button>
+                      <button class="text-gray-400 hover:text-gray-600">
+                        <FontAwesomeIcon icon="fa-solid fa-info-circle" class="size-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                  <!-- Material Row: Estimated vs Actual -->
+                  <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-4">
+                      <span class="text-gray-700 w-20 font-medium">Material</span>
+                      <div class="flex items-center gap-2">
+                        <span class="text-gray-500 text-xs">Estimated:</span>
+                        <span class="font-medium">$ {{ trade.expectedMaterial }}</span>
                       </div>
                     </div>
-                  </template>
-                </Accordion>
-              </div>
-
+                    <div class="flex items-center gap-2">
+                      <button
+                        @click="showInvoiceListModal('Material', trade.name)"
+                        class="text-primary-600 hover:text-primary-700 underline font-medium px-1 py-0.5 rounded hover:bg-primary-50 transition-colors"
+                      >
+                        <span class="text-xs">Actual:</span>
+                        $ {{ trade.actualMaterial }}
+                      </button>
+                      <button class="text-gray-400 hover:text-gray-600">
+                        <FontAwesomeIcon icon="fa-solid fa-info-circle" class="size-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </template>
+            </Accordion>
+            <div class="pt-1">
               <Button
                 @click="showAddTradeModal = true"
                 size="md"
@@ -133,16 +130,16 @@
                 Add Trade
               </Button>
             </div>
-          </template>
-        </Accordion>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- other expenses -->
     <section class="w-full space-y-2 max-w-4xl">
       <h2 class="text-gray-500 text-sm">Other Expenses</h2>
-      <div class="space-y-2 md:space-y-3">
-        <Accordion v-for="expense in expenses" :key="expense.name">
+      <div class="space-y-3 md:space-y-4 mt-2">
+        <Accordion v-for="expense in expenses" :key="expense.name" class="rounded-lg shadow-sm border border-gray-100">
           <template #title>
             <div class="w-full inline-flex justify-between items-center gap-2">
               <span class="text-sm">{{ expense.name }}</span>
@@ -175,11 +172,12 @@
           </template>
         </Accordion>
       </div>
-
-      <Button size="md" class="text-xs bg-transparent !text-primary-500 font-normal">
-        <FontAwesomeIcon icon="fa-light fa-plus" class="size-3" />
-        Add Category
-      </Button>
+      <div class="pt-1">
+        <Button size="md" class="text-xs bg-transparent !text-primary-500 font-normal">
+          <FontAwesomeIcon icon="fa-light fa-plus" class="size-3" />
+          Add Category
+        </Button>
+      </div>
     </section>
   </div>
 
@@ -396,7 +394,7 @@ import Modal from '@/components/Modal.vue';
 import FileUploader from '@/components/Form/fileUploader/FileUploader.vue';
 import ConfirmationModal from '@/components/ConfirmationModal.vue';
 import TextArea from '@/components/Form/TextArea.vue';
-import { ref } from 'vue';
+import { ref, reactive } from 'vue';
 
 type InvoiceResponse = {
   id: string;
@@ -454,39 +452,123 @@ const emptyInvoice = {
 
 const tradeWorks = ['Electrical Rough-In'];
 
-const phases = [
+const phases = reactive([
   {
     name: 'Phase 1',
+    showDetails: false,
     trades: [
       {
-        name: 'Electrical Rough-In',
-        expectedLabor: 1600,
-        actualLabor: 0,
-        expectedMaterial: 2800,
-        actualMaterial: 0
+        name: 'Demolition',
+        expectedLabor: 2500,
+        actualLabor: 2200,
+        expectedMaterial: 800,
+        actualMaterial: 900
       },
       {
-        name: 'Plumbing Rough-In',
-        expectedLabor: 1600,
+        name: 'Site Preparation',
+        expectedLabor: 1200,
+        actualLabor: 1100,
+        expectedMaterial: 600,
+        actualMaterial: 650
+      },
+      {
+        name: 'Dumpster Rental',
+        expectedLabor: 0,
         actualLabor: 0,
-        expectedMaterial: 2800,
-        actualMaterial: 0
+        expectedMaterial: 500,
+        actualMaterial: 500
       }
     ]
   },
   {
     name: 'Phase 2',
+    showDetails: false,
     trades: [
       {
-        name: 'Tile Install',
+        name: 'Electrical Rough-In',
         expectedLabor: 1600,
-        actualLabor: 0,
+        actualLabor: 1500,
         expectedMaterial: 2800,
-        actualMaterial: 0
+        actualMaterial: 2700
+      },
+      {
+        name: 'Plumbing Rough-In',
+        expectedLabor: 1700,
+        actualLabor: 1650,
+        expectedMaterial: 2600,
+        actualMaterial: 2550
+      },
+      {
+        name: 'HVAC Rough-In',
+        expectedLabor: 1400,
+        actualLabor: 1350,
+        expectedMaterial: 2100,
+        actualMaterial: 2000
+      }
+    ]
+  },
+  {
+    name: 'Phase 3',
+    showDetails: false,
+    trades: [
+      {
+        name: 'Drywall',
+        expectedLabor: 1800,
+        actualLabor: 1750,
+        expectedMaterial: 1200,
+        actualMaterial: 1250
+      },
+      {
+        name: 'Painting',
+        expectedLabor: 1300,
+        actualLabor: 1200,
+        expectedMaterial: 700,
+        actualMaterial: 750
+      },
+      {
+        name: 'Flooring',
+        expectedLabor: 1600,
+        actualLabor: 1550,
+        expectedMaterial: 2000,
+        actualMaterial: 2100
+      },
+      {
+        name: 'Tile Install',
+        expectedLabor: 900,
+        actualLabor: 950,
+        expectedMaterial: 1100,
+        actualMaterial: 1150
+      }
+    ]
+  },
+  {
+    name: 'Phase 4',
+    showDetails: false,
+    trades: [
+      {
+        name: 'Roofing',
+        expectedLabor: 2200,
+        actualLabor: 2100,
+        expectedMaterial: 3200,
+        actualMaterial: 3300
+      },
+      {
+        name: 'Siding',
+        expectedLabor: 1800,
+        actualLabor: 1850,
+        expectedMaterial: 2500,
+        actualMaterial: 2450
+      },
+      {
+        name: 'Landscaping',
+        expectedLabor: 1000,
+        actualLabor: 950,
+        expectedMaterial: 1200,
+        actualMaterial: 1250
       }
     ]
   }
-];
+]);
 
 const expenses = [
   {

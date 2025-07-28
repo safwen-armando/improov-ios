@@ -18,13 +18,18 @@
         </div>
       </div>
       <div class="flex-1 min-w-0">
-        <h2 class="text-xs sm:text-base font-semibold mb-1">
-          <span v-if="property.lead?.lead_comps?.some((comp) => comp.is_saved) || props.isSubjectProperty">{{
-            index > 0 ? `Comp ${index}` : 'Subject'
-          }}</span>
-          <span v-else>
-            {{ index > 0 && `Non Comparable ${index}` }}
-          </span>
+        <h2 class="text-xs sm:text-base font-semibold mb-1 flex items-center gap-2">
+          <template v-if="!isSubjectProperty && property.lead?.lead_comps?.some((comp) => comp.is_saved)">
+            <span>Comp</span>
+            <MarkerIcon type="comparable" :index="index" class="inline-block align-middle mr-1" />
+          </template>
+          <template v-else-if="!isSubjectProperty && !property.lead?.lead_comps?.some((comp) => comp.is_saved)">
+            <span>Comp</span>
+            <MarkerIcon type="non-comparable" :index="index" class="inline-block align-middle mr-1" />
+          </template>
+          <template v-else-if="isSubjectProperty">
+            <span>Subject property</span>
+          </template>
           <span
             v-if="property.listing?.listing_status"
             class="ml-1 sm:ml-2 px-1.5 sm:px-2 py-0.5 text-xxs rounded"
@@ -93,6 +98,7 @@ import type { IPropertyLead } from '@/models/property';
 import Button from '@/components/Form/Button.vue';
 import Modal from '@/components/Modal.vue';
 import Gallery from '@/views/dashboard/components/property/Gallery.vue';
+import MarkerIcon from '@/components/MarkerIcon.vue';
 
 const props = defineProps<{
   property: IPropertyLead;

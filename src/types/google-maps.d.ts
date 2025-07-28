@@ -55,6 +55,7 @@ declare namespace google.maps {
     title?: string;
     animation?: Animation;
     icon?: Icon | string | null;
+    zIndex?: number;
   }
 
   interface LatLngLiteral {

@@ -26,9 +26,11 @@
     </div>
   </Overlay>
 </template>
+
 <script setup lang="ts">
-import Overlay from '@/components/Overlay.vue';
 import { nextTick, watch } from 'vue';
+
+import Overlay from '@/components/Overlay.vue';
 
 const emit = defineEmits<{
   (e: 'on:close'): void;

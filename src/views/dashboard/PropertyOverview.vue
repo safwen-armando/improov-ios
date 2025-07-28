@@ -70,7 +70,7 @@
           <Button
             v-if="role === 'contractor'"
             class="w-full py-2 border border-primary-500 rounded-lg flex items-center justify-center"
-            @click="router.push(`/construction/${propertyId}/invoice`)"
+            @click="router.push(`/renovations/${propertyId}/invoice`)"
           >
             Create invoice
           </Button>
@@ -89,24 +89,30 @@
   >
     <div class="w-full min-h-[50vh] h-auto mx-auto">
       <!-- Tools list -->
-      <div class="space-y-1 py-5">
-        <router-link
-          v-for="tool in computedTools"
-          :key="tool.id"
-          :to="`/construction/${propertyId}/${tool.route}`"
-          class="flex items-center justify-between rounded-lg hover:bg-gray-50 cursor-pointer transition-colors group p-3 shadow-sm shadow-gray-50"
-        >
-          <div class="flex items-center space-x-3">
-            <div class="w-8 h-8 flex items-center justify-center rounded-lg bg-blue-100">
-              <FontAwesomeIcon :icon="tool.icon" class="w-4 h-4 text-primary-500" />
-            </div>
-            <span class="text-sm font-medium text-gray-900">{{ tool.label }}</span>
+      <div class="space-y-4 py-5">
+        <div v-for="(tools, category, idx) in computedToolsByCategory" :key="category">
+          <h4 class="text-sm text-gray-500 mb-2 uppercase tracking-wider">{{ category }}</h4>
+          <div class="space-y-1">
+            <router-link
+              v-for="tool in tools"
+              :key="tool.id"
+              :to="`/renovations/${propertyId}/${tool.route}`"
+              class="flex items-center justify-between rounded-lg hover:bg-gray-50 cursor-pointer transition-colors group p-3 shadow-sm shadow-gray-50"
+            >
+              <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 flex items-center justify-center rounded-lg bg-blue-100">
+                  <FontAwesomeIcon :icon="tool.icon" class="w-4 h-4 text-primary-500" />
+                </div>
+                <span class="text-sm font-medium text-gray-900">{{ tool.label }}</span>
+              </div>
+              <FontAwesomeIcon
+                icon="fa-solid fa-chevron-right"
+                class="w-3 h-3 text-gray-400 group-hover:text-gray-600 transition-colors"
+              />
+            </router-link>
           </div>
-          <FontAwesomeIcon
-            icon="fa-solid fa-chevron-right"
-            class="w-3 h-3 text-gray-400 group-hover:text-gray-600 transition-colors"
-          />
-        </router-link>
+          <hr v-if="idx < Object.keys(computedToolsByCategory).length - 1" class="my-3 border-t border-gray-100" />
+        </div>
       </div>
     </div>
   </Modal>
@@ -132,8 +138,15 @@ const propertyId = ref(route.params.id);
 
 const toolsModalOpen = ref(false);
 
-const computedTools = computed(() => {
-  return tools.value.filter((tool) => !tool.role || tool.role === role.value);
+const computedToolsByCategory = computed(() => {
+  // Filter by role as before, then group by category
+  const filtered = tools.value.filter((tool) => !tool.role || tool.role === role.value);
+  const grouped: Record<string, typeof filtered> = {};
+  filtered.forEach((tool) => {
+    if (!grouped[tool.category]) grouped[tool.category] = [];
+    grouped[tool.category].push(tool);
+  });
+  return grouped;
 });
 
 const tools = ref([
@@ -141,71 +154,82 @@ const tools = ref([
     id: 1,
     label: 'Scope of Work',
     icon: 'fa-solid fa-list-check',
-    route: 'scope-of-work'
+    route: 'scope-of-work',
+    category: 'Project oversight and planning'
   },
   {
     id: 2,
     label: 'Budget',
     icon: 'fa-solid fa-calculator',
     route: 'budget',
-    role: 'operator'
+    role: 'operator',
+    category: 'Project oversight and planning'
   },
   {
     id: 3,
     label: 'Calendar',
     icon: 'fa-solid fa-calendar',
-    route: 'calendar'
+    route: 'calendar',
+    category: 'Project oversight and planning'
   },
   {
     id: 4,
     label: 'Materials',
     icon: 'fa-solid fa-hammer',
     route: 'material',
-    role: 'operator'
+    role: 'operator',
+    category: 'Materials and Financial planning'
   },
   {
     id: 5,
     label: 'Invoices',
     icon: 'fa-solid fa-receipt',
-    route: 'invoice'
+    route: 'invoice',
+    category: 'Materials and Financial planning'
   },
   {
     id: 6,
     label: 'Change Orders',
     icon: 'fa-solid fa-file-edit',
     route: 'change-order',
-    role: 'operator'
-  },
-  {
-    id: 5,
-    label: 'Inspections',
-    icon: 'fa-solid fa-search',
-    route: 'inspection'
-  },
-  {
-    id: 6,
-    label: 'Permits',
-    icon: 'fa-solid fa-file-certificate',
-    route: 'permits'
+    role: 'operator',
+    category: 'Materials and Financial planning'
   },
   {
     id: 7,
+    label: 'Inspections',
+    icon: 'fa-solid fa-search',
+    route: 'inspection',
+    category: 'Legal and compliance'
+  },
+  {
+    id: 8,
+    label: 'Permits',
+    icon: 'fa-solid fa-file-certificate',
+    route: 'permits',
+    category: 'Legal and compliance'
+  },
+  {
+    id: 9,
     label: 'Comparables',
     icon: 'fa-solid fa-chart-line',
     route: 'comps',
-    role: 'operator'
+    role: 'operator',
+    category: 'Market Analysis'
   },
   {
-    id: 8,
+    id: 10,
     label: 'Contracts',
     icon: 'fa-solid fa-file-contract',
-    route: 'contracts'
+    route: 'contracts',
+    category: 'Legal and compliance'
   },
   {
-    id: 8,
+    id: 11,
     label: 'Contacts',
     icon: 'fa-solid fa-address-book',
-    route: 'contacts'
+    route: 'contacts',
+    category: 'Team & Contacts'
   }
 ]);
 

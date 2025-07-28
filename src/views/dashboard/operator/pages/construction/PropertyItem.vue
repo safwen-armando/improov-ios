@@ -26,18 +26,18 @@
       <!-- Budget Information -->
       <div class="space-y-2 mb-4">
         <div class="flex justify-between items-center">
-          <span class="text-sm text-gray-600">Expected Budget</span>
+          <span class="text-sm text-gray-600">Target Repair Budget</span>
           <span class="text-sm font-semibold text-black">${{ formatCurrency(property.expectedBudget) }}</span>
         </div>
         <div class="flex justify-between items-center">
-          <span class="text-sm text-gray-600">Current Budget</span>
+          <span class="text-sm text-gray-600">Current Spend</span>
           <span class="text-sm font-semibold text-black">${{ formatCurrency(property.currentBudget) }}</span>
         </div>
       </div>
 
       <!-- Scope of Work -->
       <div class="flex justify-between items-center">
-        <span class="text-sm text-gray-600">Scope of Work</span>
+        <span class="text-sm text-gray-600">Current Phase</span>
         <Button :class="phaseButtonClass(property.phase)" size="md" class="!px-3 !py-1 !text-xs !rounded-full">
           {{ property.phase }}
         </Button>

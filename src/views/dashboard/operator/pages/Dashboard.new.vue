@@ -1,26 +1,26 @@
 <template>
-  <div class="px-3 sm:px-5 lg:px-10 space-y-3 md:space-y-5">
-    <h1 class="text-lg font-normal text-black">Welcome back, {{ store.user?.first_name || '' }} 👋</h1>
+  <div class="flex md:flex-1 flex-col h-full px-3 sm:px-5 lg:px-10 space-y-3 md:space-y-5">
+    <h1 class="text-lg">Welcome back, {{ store.user?.first_name || '' }} 👋</h1>
 
-    <div v-if="hasPropertyOffer" class="flex-1">
+    <div v-if="propertyData">
       <div class="mb-3">
         <h2 class="font-semibold text-gray-800 text-lg">Property Offer</h2>
       </div>
 
-      <div class="bg-white rounded-lg shadow-lg overflow-hidden mb-5 max-w-xl">
+      <div class="rounded-lg shadow-lg overflow-hidden mb-5 max-w-xl">
         <div class="relative">
           <img
-            :src="propertyData.image"
+            :src="propertyData.image[0]"
             alt="Property"
             class="w-full h-48 sm:h-72 lg:h-80 object-cover cursor-pointer"
-            @click="openGallery"
+            @click="() => toggleGallery(true)"
           />
           <!-- Photo Count Overlay -->
           <div
             class="absolute bottom-2.5 right-2.5 bg-black bg-opacity-70 text-white px-2 py-1 rounded flex items-center space-x-1"
           >
-            <FontAwesomeIcon icon="fa-light fa-image" class="w-3 h-3" />
-            <span class="text-xs">{{ propertyData.photoCount }} Photos</span>
+            <FontAwesomeIcon icon="fa-light fa-image" class="size-3" />
+            <span class="text-xs">{{ propertyData.image.length }}Photos</span>
           </div>
         </div>
 
@@ -28,27 +28,33 @@
         <div class="p-3.5">
           <!-- Address -->
           <div class="flex items-start space-x-1.5 mb-3">
-            <FontAwesomeIcon icon="fa-solid fa-location-dot" class="w-3.5 h-3.5 text-primary-500 mt-0.5" />
+            <FontAwesomeIcon icon="fa-solid fa-location-dot" class="w-3.5 h-3.5 text-primary-500" />
             <span class="text-xs text-gray-700">{{ propertyData.address }}</span>
           </div>
 
           <!-- Property Stats -->
-          <div class="flex flex-wrap items-center text-xs text-gray-600 mb-4 space-x-2">
-            <span
-              ><span class="font-semibold text-black">{{ propertyData.beds }}</span> Beds</span
-            >
+          <div class="flex flex-wrap items-center text-xs text-black mb-4 space-x-2">
+            <span>
+              <span class="font-semibold">
+                {{ propertyData.beds }}
+              </span>
+              Beds
+            </span>
             <span class="text-gray-400">•</span>
-            <span
-              ><span class="font-semibold text-black">{{ propertyData.baths }}</span> Baths</span
-            >
+            <span>
+              <span class="font-semibold text-black">{{ propertyData.baths }}</span>
+              Baths
+            </span>
             <span class="text-gray-400">•</span>
-            <span
-              ><span class="font-semibold text-black">{{ propertyData.sqft }}</span> Sqft</span
-            >
+            <span>
+              <span class="font-semibold text-black">{{ propertyData.sqft }}</span>
+              Sqft
+            </span>
             <span class="text-gray-400">•</span>
-            <span
-              ><span class="font-semibold text-black">{{ propertyData.yearBuilt }}</span> Year Built</span
-            >
+            <span>
+              <span class="font-semibold text-black">{{ propertyData.yearBuilt }}</span>
+              Year Built
+            </span>
           </div>
 
           <!-- About this investment -->
@@ -57,25 +63,19 @@
             <div class="space-y-2">
               <div class="flex justify-between items-center">
                 <span class="text-xs text-gray-600">Target Appraisal Value</span>
-                <span class="text-xs font-medium text-black"
-                  >${{ propertyData.targetAppraisal.toLocaleString() }}.00</span
-                >
+                <span class="text-xs font-medium text-black">{{ formatCurrency(propertyData.targetAppraisal) }}</span>
               </div>
               <div class="flex justify-between items-center">
                 <span class="text-xs text-gray-600">Purchase Price</span>
-                <span class="text-xs font-medium text-black"
-                  >${{ propertyData.purchasePrice.toLocaleString() }}.00</span
-                >
+                <span class="text-xs font-medium text-black">{{ formatCurrency(propertyData.purchasePrice) }}</span>
               </div>
               <div class="flex justify-between items-center">
                 <span class="text-xs text-gray-600">Target Repair Budget</span>
-                <span class="text-xs font-medium text-black">${{ propertyData.repairBudget.toLocaleString() }}.00</span>
+                <span class="text-xs font-medium text-black">{{ formatCurrency(propertyData.repairBudget) }}</span>
               </div>
               <div class="flex justify-between items-center">
                 <span class="text-xs text-gray-600">Potential Target Operator Profit</span>
-                <span class="text-xs font-medium text-black"
-                  >${{ propertyData.operatorProfit.toLocaleString() }}.00</span
-                >
+                <span class="text-xs font-medium text-black">{{ formatCurrency(propertyData.operatorProfit) }}</span>
               </div>
             </div>
           </div>
@@ -112,7 +112,7 @@
     </div>
 
     <!-- Empty State Content -->
-    <div v-else class="!mt-20 flex flex-col items-center justify-center">
+    <div v-else class="flex-1 flex flex-col items-center justify-center">
       <!-- Large placeholder area with IMPROOV logo watermark -->
       <div class="w-full max-w-xs mx-auto flex flex-col items-center justify-center mb-7">
         <!-- Watermark logo - much larger and more prominent -->
@@ -150,29 +150,49 @@
     </div>
   </div>
 
-  <Modal :show="showGallery" title="Property Photos" @on:close="closeGallery" modal-class="max-w-6xl">
-    <Gallery :images="[propertyData.image]" />
+  <Modal :show="showGallery" title="Property Photos" @on:close="toggleGallery(false)" modal-class="max-w-6xl mx-auto">
+    <Gallery :images="propertyData.image" />
   </Modal>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue';
+import { useRouter } from 'vue-router';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+
+import { useAuthStore } from '@/stores/auth';
+import { useCurrencyFormatter } from '@/composables/useCurrencyFormatter.ts';
+
 import Button from '@/components/Form/Button.vue';
 import Modal from '@/components/Modal.vue';
 import Gallery from '@/views/dashboard/components/property/Gallery.vue';
-import { useAuthStore } from '@/stores/auth';
-import { useRouter } from 'vue-router';
 
 const router = useRouter();
 const store = useAuthStore();
-const hasPropertyOffer = ref(true);
 const showGallery = ref(false);
 
+const { formatCurrency } = useCurrencyFormatter();
+
 const propertyData = ref({
-  image:
+  image: [
     'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
-  photoCount: 25,
+    'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+    'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+    'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+    'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+    'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+    'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+    'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+    'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+    'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+    'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+    'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+    'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+    'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+    'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+    'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+    'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80'
+  ],
   address: '364 Todds Lane, San Antonio, TX, 78213',
   beds: 3,
   baths: 3,
@@ -186,21 +206,21 @@ const propertyData = ref({
   closingDate: '05/20/2024'
 });
 
-function handleAction(action: string) {
-  if (action === 'sow') {
-    router.push('/renovations/1/scope-of-work');
-  } else if (action === 'comps') {
-    router.push('/renovations/1/comps');
-  } else if (action === 'contacts') {
-    router.push('/renovations/1/contacts');
+function handleAction(action: 'sow' | 'comps' | 'contacts') {
+  switch (action) {
+    case 'comps':
+      router.push('/renovations/1/comps');
+      break;
+    case 'contacts':
+      router.push('/renovations/1/contacts');
+      break;
+    case 'sow':
+      router.push('/renovations/1/scope-of-work');
+      break;
   }
 }
 
-function openGallery() {
-  showGallery.value = true;
-}
-
-function closeGallery() {
-  showGallery.value = false;
+function toggleGallery(value: boolean) {
+  showGallery.value = value;
 }
 </script>

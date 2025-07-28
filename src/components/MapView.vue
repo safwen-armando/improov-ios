@@ -165,7 +165,7 @@ const updateMarkers = () => {
   if (!markers.value.length) return;
 
   markers.value.forEach(({ marker, property, index }) => {
-    if (props.compsData.subjectProperty && property.id === props.compsData.subjectProperty.id) return;
+    if (props.compsData.subject_property && property.id === props.compsData.subject_property.id) return;
 
     const isSelected = props.selectedPropertyId === property.id;
     marker.setIcon(
@@ -200,23 +200,24 @@ const initMap = () => {
 
   markers.value = [];
 
-  if (props.compsData.subjectProperty) {
+  if (props.compsData.subject_property) {
     const marker = new google.maps.Marker({
       position: {
-        lat: parseFloat(props.compsData.subjectProperty?.address?.latitude || '0'),
-        lng: parseFloat(props.compsData.subjectProperty?.address?.longitude || '0')
+        lat: parseFloat(props.compsData.subject_property?.address?.latitude || '0'),
+        lng: parseFloat(props.compsData.subject_property?.address?.longitude || '0')
       },
       map: map.value,
-      title: `Subject: ${props.compsData.subjectProperty?.address?.address_raw}`,
+      title: `Subject: ${props.compsData.subject_property?.address?.address_raw}`,
       animation: google.maps.Animation.DROP,
-      icon: createSubjectPropertyMarker()
+      icon: createSubjectPropertyMarker(),
+      zIndex: 1000
     });
 
-    markers.value.push({ marker, property: props.compsData.subjectProperty as IPropertyLead });
+    markers.value.push({ marker, property: props.compsData.subject_property as IPropertyLead });
 
     marker.addListener('click', () => {
-      emit('select', props.compsData.subjectProperty as IPropertyLead);
-      scrollIntoView(props.compsData.subjectProperty as IPropertyLead);
+      emit('select', props.compsData.subject_property as IPropertyLead);
+      scrollIntoView(props.compsData.subject_property as IPropertyLead);
       map.value?.setZoom(12);
       map.value?.setZoom(12);
     });
@@ -232,7 +233,8 @@ const initMap = () => {
       map: map.value,
       title: `Comp ${compIndex}: ${property.address?.address_raw}`,
       animation: google.maps.Animation.DROP,
-      icon: createComparableMarker(compIndex)
+      icon: createComparableMarker(compIndex),
+      zIndex: compIndex
     });
 
     markers.value.push({ marker, property, index: compIndex });
@@ -255,7 +257,8 @@ const initMap = () => {
       map: map.value,
       title: `Non-Comp ${nonCompIndex}: ${property.address?.address_raw}`,
       animation: google.maps.Animation.DROP,
-      icon: createNonComparableMarker(nonCompIndex)
+      icon: createNonComparableMarker(nonCompIndex),
+      zIndex: nonCompIndex
     });
 
     markers.value.push({ marker, property, index: nonCompIndex });
@@ -283,7 +286,7 @@ watch(
       if (marker) {
         map.value.panTo(marker.getPosition()!);
         map.value.setZoom(14);
-        if (props.selectedPropertyId !== props.compsData.subjectProperty?.id) {
+        if (props.selectedPropertyId !== props.compsData.subject_property?.id) {
           // @ts-ignore
           marker.setAnimation(google.maps.Animation.BOUNCE);
         }
