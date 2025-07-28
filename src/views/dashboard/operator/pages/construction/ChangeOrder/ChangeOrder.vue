@@ -63,13 +63,26 @@ import { useRouter } from 'vue-router';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import Accordion from '@/components/Accordion.vue';
 
+interface Trade {
+  id: string;
+  name: string;
+  slug: string;
+  hasNewInvoices: boolean;
+}
+
 const router = useRouter();
 
 const constructionId = computed(() => {
   return router.currentRoute.value.params.id;
 });
 
-const phases = reactive([
+const phases = reactive<
+  {
+    name: string;
+    showDetails: boolean;
+    trades: Trade[];
+  }[]
+>([
   {
     name: 'Phase 1',
     showDetails: false,
