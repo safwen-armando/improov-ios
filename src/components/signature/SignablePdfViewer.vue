@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { usePDF, VuePDF } from '@tato30/vue-pdf';
-import { computed, type Ref, ref, watch, nextTick } from 'vue';
+import { computed, type Ref, ref, watch, nextTick, onMounted, onUnmounted } from 'vue';
 import Overlay from '@/components/Overlay.vue';
 import type { PDFSrc } from '@tato30/vue-pdf/src/components/types.ts';
 import { serviceUrl } from '@/helpers/uri.ts';
@@ -104,6 +104,26 @@ watch(
   }
 );
 
+// Watch for PDF loading to update container width
+watch(
+  () => loadings.value,
+  () => {
+    if (!isLoading.value) {
+      updateContainerWidth();
+    }
+  },
+  { deep: true }
+);
+
+// Update container width on window resize
+onMounted(() => {
+  window.addEventListener('resize', updateContainerWidth);
+});
+
+onUnmounted(() => {
+  window.removeEventListener('resize', updateContainerWidth);
+});
+
 function init() {
   const sources = Array.isArray(props.src) ? props.src : [props.src];
   sources.forEach((source) => addNewSource(source as string, props.raw));
@@ -132,7 +152,7 @@ function confirm() {
   if (hasUnsignedPositions.value) {
     goToNextSignatureOrInitial();
   } else {
-    busy.value = props.busyOnConfirm !== false;
+    busy.value = props.busyOnConfirm;
     emit('on:confirm');
   }
 }
@@ -191,7 +211,7 @@ function openInitialsModal(positionIdx: number) {
         localStorage.setItem('userInitials', newInitials);
         emit('on:initialsUpdated', newInitials);
 
-        initialsPositions.value.forEach((position, idx) => {
+        initialsPositions.value.forEach((_, idx) => {
           if (idx !== positionIdx && !isInitialsPositionSigned(idx)) {
             signedInitialsPositions.value[idx] = {
               signed: true,
@@ -214,22 +234,28 @@ function isInitialsPositionOnCurrentPage(position: InitialsPosition) {
   return position.page === page.value;
 }
 
-function defaultPosition(pos: SignaturePosition | InitialsPosition) {
-  return {
-    left: `${pos.x}px`,
-    top: `${pos.y * 1.116}px`,
-    fontSize: `${Math.min(fitFontSize('CLICK HERE TO SIGN ', pos.width) - 4, 16)}px`,
-    pointerEvents: 'all' as const
-  };
+// Add a ref to track the PDF container width
+const pdfContainerWidth = ref<number>(1020); // Default width
+
+// Function to update container width
+function updateContainerWidth() {
+  nextTick(() => {
+    const container = document.querySelector('.pdf-container') as HTMLElement;
+    if (container) {
+      pdfContainerWidth.value = container.offsetWidth;
+    }
+  });
 }
 
-function getAdjustedDimensions(pos: SignaturePosition | InitialsPosition) {
-  const widthPadding = Math.max(20, pos.width * 0.1);
-  const heightPadding = Math.max(15, pos.height * 0.2);
+// Computed property for scaling factor
+const scaleFactor = computed(() => pdfContainerWidth.value / 1020);
 
+function defaultPosition(pos: SignaturePosition | InitialsPosition) {
   return {
-    width: pos.width + widthPadding,
-    height: pos.height + heightPadding
+    left: `${pos.x * scaleFactor.value}px`,
+    top: `${pos.y * scaleFactor.value}px`,
+    fontSize: `${Math.min(fitFontSize('CLICK HERE TO SIGN ', pos.width * scaleFactor.value) - 4, 16)}px`,
+    pointerEvents: 'all' as const
   };
 }
 
@@ -240,26 +266,6 @@ function fitFontSize(text: string, maxWidth: number, initialSize: number = 100):
   const scale = maxWidth / measured;
 
   return initialSize * scale;
-}
-
-function isInitialBoxTooSmall(pos: InitialsPosition): boolean {
-  const adjustedDimensions = getAdjustedDimensions(pos);
-  const availableWidth = adjustedDimensions.width - 40;
-
-  const fontSize = fitFontSize('CLICK TO INITIAL', availableWidth);
-  return fontSize < 10;
-}
-
-function getInitialTextFontSize(pos: InitialsPosition): string {
-  const adjustedDimensions = getAdjustedDimensions(pos);
-
-  if (isInitialBoxTooSmall(pos)) {
-    const availableWidth = adjustedDimensions.width - 20;
-    const fontSize = Math.max(12, Math.min(fitFontSize('Initial', availableWidth), 20));
-    return `${fontSize}px`;
-  } else {
-    return `${Math.min(fitFontSize('CLICK TO INITIAL ', adjustedDimensions.width) - 4, 16)}px`;
-  }
 }
 
 function goToNextSignatureOrInitial() {
@@ -349,8 +355,8 @@ function scrollToElement(position: { x: number; y: number; type: string }) {
 }
 
 const remainingPositionsCount = computed(() => {
-  const unsignedSignatures = signaturePositions.value.filter((pos, idx) => !isPositionSigned(idx)).length;
-  const unsignedInitials = initialsPositions.value.filter((pos, idx) => !isInitialsPositionSigned(idx)).length;
+  const unsignedSignatures = signaturePositions.value.filter((_, idx) => !isPositionSigned(idx)).length;
+  const unsignedInitials = initialsPositions.value.filter((_, idx) => !isInitialsPositionSigned(idx)).length;
   return unsignedSignatures + unsignedInitials;
 });
 
@@ -447,7 +453,7 @@ function forceOpenInitialsModal(positionIdx: number) {
         timestamp: currentTimestamp
       };
 
-      initialsPositions.value.forEach((position, idx) => {
+      initialsPositions.value.forEach((_, idx) => {
         if (idx !== positionIdx) {
           const existingPosition = signedInitialsPositions.value[idx];
           if (!existingPosition?.signed || (existingPosition?.signed && existingPosition.initials === oldInitials)) {
@@ -495,7 +501,7 @@ defineExpose({ addNewSource });
         </Button>
         <Button
           v-if="additionalButtonText"
-          class="w-full bg-red-700 text-white py-1.5 cursor-pointer !rounded-none p-0"
+          class="w-full bg-red-700 text-[0.406rem] sm:text-base text-white py-0.5 sm:py-1.5 cursor-pointer !rounded-none p-0"
           :loading="busy"
           :disabled="isLoading"
           @click="additionalButtonAction"
@@ -515,24 +521,28 @@ defineExpose({ addNewSource });
                 ? '!bg-green-600 hover:!bg-green-700 disabled:!opacity-80'
                 : '!bg-blue-600 hover:!bg-blue-700'
             "
-            class="text-white font-semibold rounded-md shadow-md transition-colors flex items-center space-x-2 px-5"
+            class="text-white font-semibold rounded-md shadow-md transition-colors flex items-center space-x-2 p-0.5 sm:px-5"
           >
-            <FontAwesomeIcon :icon="allPositionsCompleted ? ['fal', 'check'] : ['fal', 'signature']" />
-            <span>{{ buttonText }}</span>
+            <FontAwesomeIcon
+              class="text-[0.406rem] sm:text-base"
+              :icon="allPositionsCompleted ? ['fal', 'check'] : ['fal', 'signature']"
+            />
+            <span class="text-[0.406rem] sm:text-base">{{ buttonText }}</span>
           </Button>
         </div>
 
         <div
           v-for="({ pdf }, i) in pdfs"
           :key="i"
-          :class="{ 'mb-10 shadow-lg border-2 mx-2 lg:mx-20': pdfs.length > 1 }"
-          class="relative"
+          ref="pdfWrapper"
+          class="pdf-container w-full max-w-6xl h-auto mx-auto relative inset-0 mb-16 mt-4 shadow border rounded dark:border-neutral-800"
+          @load="updateContainerWidth"
         >
           <div v-if="loadings[i]" class="absolute inset-0 flex items-center justify-center">
             <Loading />
           </div>
           <div v-else>
-            <VuePDF :pdf="pdf" :page="page" fit-parent />
+            <VuePDF class="z-2 w-full h-auto" :pdf="pdf" :page="page" fit-parent @load="updateContainerWidth" />
             <!-- Signature placeholders for single page mode -->
             <template v-if="isSignable && signaturePositions.length > 0">
               <div
@@ -544,35 +554,28 @@ defineExpose({ addNewSource });
               >
                 <div
                   role="button"
-                  :style="{
-                    width: `${getAdjustedDimensions(pos).width}px`,
-                    height: `${getAdjustedDimensions(pos).height}px`
-                  }"
                   :class="{
-                    'border-4 border-dashed border-blue-600 hover:border-blue-400 bg-white/90': !isPositionSigned(idx),
+                    'border sm:border-4 border-dashed border-blue-600 hover:border-blue-400 bg-white/90':
+                      !isPositionSigned(idx),
                     'border border-blue-400 bg-white': isPositionSigned(idx)
                   }"
                 >
                   <!-- Signature container -->
                   <div
                     v-if="isPositionSigned(idx)"
-                    class="w-full h-full flex flex-col items-start justify-center !min-w-fit"
+                    class="w-full h-full flex flex-col items-start justify-center"
                     @click="openSignatureModal(idx)"
                   >
                     <div class="flex-1 flex items-center justify-center w-full overflow-hidden">
-                      <img
-                        :src="getSignatureForPosition(idx)"
-                        class="h-full w-auto object-contain filter"
-                        style="max-width: 100%"
-                      />
+                      <img :src="getSignatureForPosition(idx)" class="size-7 object-contain filter" alt="Signature" />
                     </div>
                     <span class="block w-full border-b border-sky-400 py-0.5" />
                     <p
                       v-if="showTimestamp && signedPositions[idx]?.timestamp"
-                      class="text-xs text-sky-700 text-center leading-tight p-1 whitespace-nowrap"
+                      class="flex items-center gap-0.5 text-[0.406rem] sm:text-[0.563rem] text-sky-700 leading-tight p-0.5 sm:p-1 whitespace-nowrap border-t border-sky-400"
                     >
                       <span v-if="name">{{ name }}</span>
-                      <span> ({{ signedPositions[idx].timestamp }})</span>
+                      <span>({{ signedPositions[idx].timestamp }})</span>
                     </p>
                   </div>
 
@@ -582,7 +585,9 @@ defineExpose({ addNewSource });
                     class="flex flex-col items-center justify-center w-full h-full"
                     @click="openSignatureModal(idx)"
                   >
-                    <div class="w-full h-full flex items-center justify-center gap-2 cursor-pointer bg-white/60">
+                    <div
+                      class="w-full h-full flex items-center justify-center gap-2 cursor-pointer bg-white/60 !text-[0.406rem] sm:!text-[1rem]"
+                    >
                       <span class="text-blue-600 font-semibold">CLICK HERE TO SIGN</span>
                       <FontAwesomeIcon :icon="['fal', 'pen-fancy']" class="text-blue-600" />
                     </div>
@@ -592,11 +597,11 @@ defineExpose({ addNewSource });
                 <div
                   v-if="isPositionSigned(idx)"
                   :key="`edit-btn-${idx}`"
-                  class="absolute bottom-[-1.9rem]"
+                  class="absolute sm:bottom-[-1.9rem]"
                   @click.stop="forceOpenSignatureModal(idx)"
                 >
                   <div
-                    class="bg-blue-100 hover:bg-blue-200 text-blue-700 text-[9px] px-2 py-0.5 rounded cursor-pointer flex items-center gap-1 shadow-sm"
+                    class="bg-blue-100 hover:bg-blue-200 text-blue-700 text-[0.406rem] sm:text-[0.563rem] p-0.5 sm:px-2 sm:py-0.5 rounded cursor-pointer flex items-center gap-1 shadow-sm"
                   >
                     <FontAwesomeIcon :icon="['fal', 'pencil']" class="text-blue-700" style="font-size: 0.6rem" />
                     <span>Edit Signature</span>
@@ -616,12 +621,8 @@ defineExpose({ addNewSource });
               >
                 <div
                   role="button"
-                  :style="{
-                    width: `${getAdjustedDimensions(pos).width}px`,
-                    height: `${getAdjustedDimensions(pos).height}px`
-                  }"
                   :class="{
-                    'border-4 border-dashed border-blue-600 hover:border-blue-400 bg-white/90':
+                    'border sm:border-4 border-dashed border-blue-600 hover:border-blue-400 bg-white/90':
                       !isInitialsPositionSigned(idx),
                     'border border-blue-400 bg-white': isInitialsPositionSigned(idx)
                   }"
@@ -629,11 +630,11 @@ defineExpose({ addNewSource });
                   <!-- Initials container -->
                   <div v-if="isInitialsPositionSigned(idx)" class="flex flex-col h-full">
                     <div class="flex items-center justify-center overflow-hidden">
-                      <img :src="getInitialsForPosition(idx)" class="object-cover h-full" />
+                      <img :src="getInitialsForPosition(idx)" class="object-contain size-7 filter" alt="Initials" />
                     </div>
                     <p
                       v-if="showTimestamp && signedInitialsPositions[idx]?.timestamp"
-                      class="text-[9px] text-sky-700 leading-tight p-1 whitespace-nowrap border-t border-sky-400"
+                      class="text-[0.406rem] sm:text-[0.563rem] text-sky-700 leading-tight p-0.5 sm:p-1 whitespace-nowrap border-t border-sky-400"
                     >
                       <span v-if="name">{{ name }}</span>
                       <span> ({{ signedInitialsPositions[idx].timestamp }})</span>
@@ -646,15 +647,11 @@ defineExpose({ addNewSource });
                     class="flex flex-col items-center justify-center w-full h-full"
                     @click="openInitialsModal(idx)"
                   >
-                    <div class="w-full h-full flex items-center justify-center gap-2 cursor-pointer bg-white/60">
-                      <span class="text-blue-600 font-semibold" :style="{ fontSize: getInitialTextFontSize(pos) }">
-                        {{ isInitialBoxTooSmall(pos) ? 'Initial' : 'CLICK TO INITIAL' }}
-                      </span>
-                      <FontAwesomeIcon
-                        v-if="!isInitialBoxTooSmall(pos)"
-                        :icon="['fal', 'pen-fancy']"
-                        class="text-blue-600"
-                      />
+                    <div
+                      class="w-full h-full flex items-center justify-center gap-2 cursor-pointer bg-white/60 !text-[0.406rem] sm:!text-[1rem]"
+                    >
+                      <span class="text-blue-600 font-semibold">CLICK TO INITIAL</span>
+                      <FontAwesomeIcon :icon="['fal', 'pen-fancy']" class="text-blue-600" />
                     </div>
                   </div>
                 </div>
@@ -662,13 +659,13 @@ defineExpose({ addNewSource });
                 <div
                   v-if="isInitialsPositionSigned(idx)"
                   :key="`edit-initials-btn-${idx}`"
-                  class="absolute bottom-[-1.9rem]"
+                  class="absolute sm:bottom-[-1.9rem]"
                   @click.stop="forceOpenInitialsModal(idx)"
                 >
                   <div
-                    class="bg-blue-100 hover:bg-blue-200 text-blue-700 text-[9px] px-2 py-0.5 rounded cursor-pointer flex items-center gap-1 shadow-sm"
+                    class="bg-blue-100 hover:bg-blue-200 text-blue-700 text-[0.406rem] sm:text-[0.563rem] p-0.5 sm:px-2 sm:py-0.5 rounded cursor-pointer flex items-center gap-1 shadow-sm"
                   >
-                    <FontAwesomeIcon :icon="['fal', 'pencil']" class="text-blue-700" style="font-size: 0.6rem" />
+                    <FontAwesomeIcon :icon="['fal', 'pencil']" class="text-blue-700" />
                     <span>Edit Initials</span>
                   </div>
                 </div>

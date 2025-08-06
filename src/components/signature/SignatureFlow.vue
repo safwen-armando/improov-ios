@@ -145,7 +145,7 @@
   </div>
 
   <SignaturePad
-    modal-class="!w-[768px] mx-auto"
+    modal-class="sm:!w-[768px] mx-auto"
     ref="signatureEl"
     type="signature"
     title="Signature Modal"
@@ -155,7 +155,7 @@
   />
 
   <SignaturePad
-    modal-class="!w-[408px] mx-auto"
+    modal-class="sm:!w-[408px] mx-auto"
     ref="initialsEl"
     type="initials"
     title="Initials Modal"
