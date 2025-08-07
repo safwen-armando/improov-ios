@@ -54,7 +54,7 @@
         <div v-for="(tmpFile, name) in uploads" :key="name">
           <!-- Uploading File Content -->
           <div :class="minimal ? 'mb-1 flex justify-between items-center' : 'mb-2 flex justify-between items-center'">
-            <div class="flex items-center gap-x-3">
+            <div class="flex items-center gap-x-3 flex-1 min-w-0">
               <span
                 :class="
                   minimal
@@ -64,7 +64,9 @@
               >
                 <FontAwesomeIcon icon="fa-light fa-file" :class="minimal ? 'shrink-0 size-3' : 'shrink-0 size-5'" />
               </span>
-              <div>
+
+              <!-- This div will grow and shrink properly -->
+              <div class="min-w-0 flex-1">
                 <p
                   :class="[
                     minimal
@@ -72,6 +74,8 @@
                       : 'text-sm font-medium text-gray-800 dark:text-white',
                     { '!text-red-600': tmpFile.error !== undefined }
                   ]"
+                  class="truncate"
+                  :title="name"
                 >
                   {{ name }}
                 </p>
@@ -80,6 +84,7 @@
                 </p>
               </div>
             </div>
+
             <div class="inline-flex items-center gap-x-2">
               <button
                 type="button"
@@ -94,6 +99,7 @@
               </button>
             </div>
           </div>
+
           <!-- End Uploading File Content -->
 
           <!-- Progress Bar -->
