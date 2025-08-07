@@ -58,9 +58,22 @@
     <!-- Web View -->
     <div v-else-if="isWebView()">
       <main class="flex flex-col justify-center py-10 sm:px-6 lg:px-8">
+        <div class="flex justify-center mx-auto w-48 animate-bounce">
+          <img src="@/assets/images/home.svg" loading="eager" />
+        </div>
         <div class="sm:mx-auto sm:w-full sm:max-w-md text-center mb-4">
           <h2 class="mt-2 text-lg font-bold text-gray-900">Welcome back</h2>
-          <p class="mt-1 text-xs text-gray-600">Sign in to your account to continue</p>
+          <p class="mt-1 text-xs text-gray-600">
+            <FlipWords
+              :words="[
+                'Flips Direct to You',
+                'Funding automated',
+                'Construction Budgets Automated',
+                'Scopes of work automated',
+                'Sale of House Automated'
+              ]"
+            />
+          </p>
         </div>
 
         <div class="sm:mx-auto sm:w-full sm:max-w-md">
@@ -154,6 +167,7 @@ import DeviceToggle from '@/components/DeviceToggle.vue';
 import { useDeviceDetection } from '@/utils/deviceDetection';
 import type { TAlert } from '@/models/generic';
 import { FormValidator } from '@/middlewares/form';
+import FlipWords from '@/components/FlipWords.vue';
 
 const { isNativeView, isWebView } = useDeviceDetection();
 const authStore = useAuthStore();
