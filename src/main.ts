@@ -14,6 +14,8 @@ import routeGuard from '@/middlewares/route';
 import { setupCache } from 'axios-cache-interceptor';
 import { defineCustomElements } from '@ionic/pwa-elements/loader';
 import type { UserResponseInterface } from '@/models/user.ts';
+import { Capacitor } from '@capacitor/core';
+import { Keyboard, KeyboardResize } from '@capacitor/keyboard';
 
 declare global {
   interface Window {
@@ -62,6 +64,10 @@ const nonAuthRoutes = ['getting-started', 'login', 'register', 'forgot-password'
 
 defineCustomElements(window);
 setBaseURL((window.$baseURL = baseURL));
+
+if (Capacitor.isNativePlatform()) {
+  Keyboard.setResizeMode({ mode: KeyboardResize.None });
+}
 
 //
 axios

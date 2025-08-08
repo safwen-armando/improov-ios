@@ -22,3 +22,9 @@ body {
     @apply list-decimal ps-4 marker:text-gray-400;
   }
 }
+
+input,
+textarea,
+select {
+  font-size: 16px !important;
+}
